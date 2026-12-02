@@ -295,7 +295,7 @@
             "description": "The unique identifier for the OAuth client"
           }
         ],
-        "description": "Updates the specified OAuth client. Returns 202 Accepted with a client secret in the response body if a client secret is generated during the update (e.g., when adding client_secret to allowedAuthMethods). Otherwise returns 204 No Content.",
+        "description": "Updates the specified OAuth client. Returns 202 Accepted with a client secret in the response body if a client secret is generated during the update (e.g., when adding client_secret to allowedAuthMethods). Otherwise returns 204 No Content. The `remove` operation is not supported for `/accessTokenDuration` or `/refreshTokenDuration`. Requests to update either duration using an access token issued by the OAuth client being patched are rejected with `403 Forbidden`.",
         "operationId": "patchOAuthClient",
         "requestBody": {
           "content": {
@@ -603,7 +603,7 @@
             "description": "The unique identifier for an OAuth client"
           }
         ],
-        "description": "Get configuration for consent method and status.",
+        "description": "Retrieves the consent method and connection status for the OAuth client. For CIMD clients, also retrieves the token duration overrides.",
         "operationId": "readConnectionConfig",
         "x-qlik-visibility": "public",
         "x-qlik-stability": "stable",
@@ -652,7 +652,7 @@
             "description": "The unique identifier for the OAuth client"
           }
         ],
-        "description": "Updates the consent method for the specified OAuth client.",
+        "description": "Updates the consent method for the specified OAuth client. For CIMD clients, also supports updating access and refresh token duration overrides. Requests to update either duration using an access token issued by the OAuth client whose connection config is being patched are rejected with `403 Forbidden`.",
         "operationId": "patchConnectionConfig",
         "requestBody": {
           "content": {
@@ -1452,6 +1452,18 @@
               "description": "An authentication method for the client"
             },
             "description": "List of allowed authentication methods for the client"
+          },
+          "accessTokenDuration": {
+            "type": "integer",
+            "format": "int64",
+            "example": 21600,
+            "description": "Access token lifetime in seconds. Must be a positive integer within the configured minimum and maximum. Requires the configurable token expiration feature; rejected with `400 Bad Request` otherwise. Defaults to the service default when omitted."
+          },
+          "refreshTokenDuration": {
+            "type": "integer",
+            "format": "int64",
+            "example": 2592000,
+            "description": "Refresh token lifetime in seconds. Must be a positive integer within the configured minimum and maximum and greater than the effective access token lifetime. Not supported for MyQlik clients. Requires the configurable token expiration feature; rejected with `400 Bad Request` otherwise. Defaults to the service default when omitted."
           }
         },
         "description": "Request schema for OAuth client creation"
@@ -1637,7 +1649,7 @@
               "replace"
             ],
             "type": "string",
-            "description": "The operation to be performed"
+            "description": "The operation to be performed. The `remove` operation does not apply to the `/accessTokenDuration` and `/refreshTokenDuration` paths."
           },
           "path": {
             "enum": [
@@ -1674,7 +1686,7 @@
                 }
               }
             ],
-            "description": "The value to be used for this operation. Token expiration durations are integers in seconds, see the create request for the rules."
+            "description": "The value to be used for this operation. For `/accessTokenDuration` and `/refreshTokenDuration` it is an integer number of seconds within the configured minimum and maximum, and the effective refresh token duration must be greater than the effective access token duration."
           }
         },
         "description": "A JSON Patch document as defined in http://tools.ietf.org/html/rfc6902"
@@ -1711,6 +1723,64 @@
               }
             },
             "description": "Patch the consent method. Only `replace` is supported."
+          },
+          {
+            "type": "object",
+            "required": [
+              "op",
+              "path",
+              "value"
+            ],
+            "properties": {
+              "op": {
+                "enum": [
+                  "add",
+                  "replace"
+                ],
+                "type": "string"
+              },
+              "path": {
+                "enum": [
+                  "/accessTokenDuration"
+                ],
+                "type": "string"
+              },
+              "value": {
+                "type": "integer",
+                "format": "int64",
+                "description": "Positive access token lifetime in seconds."
+              }
+            },
+            "description": "Patch the access token expiration duration override. Only supported for CIMD clients."
+          },
+          {
+            "type": "object",
+            "required": [
+              "op",
+              "path",
+              "value"
+            ],
+            "properties": {
+              "op": {
+                "enum": [
+                  "add",
+                  "replace"
+                ],
+                "type": "string"
+              },
+              "path": {
+                "enum": [
+                  "/refreshTokenDuration"
+                ],
+                "type": "string"
+              },
+              "value": {
+                "type": "integer",
+                "format": "int64",
+                "description": "Positive refresh token lifetime in seconds. Must be greater than the access token duration."
+              }
+            },
+            "description": "Patch the refresh token expiration duration override. Only supported for CIMD clients."
           }
         ],
         "required": [

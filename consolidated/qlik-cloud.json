@@ -3,7 +3,7 @@
   "info": {
     "title": "Qlik Cloud",
     "description": "Consolidated OpenAPI specification for published Qlik Cloud APIs.\n\nSee [withdave/qc-specs](https://github.com/withdave/qc-specs) for detailed configuration steps.\n\n## Authentication\n\nEndpoints on the  path in this collection support authentication via API key or OAuth2. Use API key authentication if you want to get started fast or access content as your interactive user, or OAuth2 Machine-to-Machine authentication for the best security and deeper integration.",
-    "version": "1.0.83",
+    "version": "1.0.84",
     "contact": {
       "name": "Dave Channon",
       "url": "https://github.com/withdave/qc-specs"
@@ -24841,7 +24841,7 @@
                 }
               }
             },
-            "description": "Per-item results are returned. Individual items may have succeeded or failed. Per-item error codes (`code`, with `updateStatus: ERROR`):\n\n  - DCI-001: activation or reactivation of an unavailable Trust Score dimension.\n  - DCI-002: Trust Score service unavailable on activation.\n  - DCI-003: unknown expectation name; an update of an expectation that was never activated.\n  - DCI-005: unexpected error; also returned for every item submitted to a transaction rolled back by an unresolved write conflict, after any retries finish.\n  - DCI-009: Catalog service unavailable on a `dataProfile` activation or reactivation.\n  - DCI-010: no Trust Score computed for the dataset on activation."
+            "description": "Per-item results are returned. Individual items may have succeeded or failed. Per-item error codes (`code`, with `updateStatus: ERROR`):\n\n  - DCI-001: activation or reactivation of an unavailable Trust Score dimension.\n  - DCI-002: Trust Score service unavailable on activation.\n  - DCI-003: unknown expectation name; an update of an expectation that was never activated.\n  - DCI-005: unexpected error; also returned for every item submitted to a transaction rolled back by an unresolved write conflict, after any retries finish.\n  - DCI-009: Catalog service unavailable on a `dataProfile` activation or reactivation.\n  - DCI-010: no Trust Score computed for the dataset on activation.\n  - DCI-017: data-quality service unavailable on a `schema` activation or reactivation; nothing is created."
           },
           "400": {
             "content": {
@@ -28157,6 +28157,24 @@
               }
             },
             "description": "User does not have access to the resource."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Number of seconds to wait before retrying."
+              }
+            },
+            "description": "A downstream service is rate limiting requests. Retry later."
           },
           "500": {
             "content": {
@@ -45048,6 +45066,17 @@
                 }
               }
             },
+            "headers": {
+              "link": {
+                "$ref": "#/components/headers/booleanFieldsDeprecationLink"
+              },
+              "sunset": {
+                "$ref": "#/components/headers/booleanFieldsSunset"
+              },
+              "deprecation": {
+                "$ref": "#/components/headers/booleanFieldsDeprecation"
+              }
+            },
             "description": "`OK`"
           },
           "400": {
@@ -45076,6 +45105,9 @@
           }
         },
         "parameters": [
+          {
+            "$ref": "#/components/parameters/booleanFieldsApiVersion"
+          },
           {
             "$ref": "#/components/parameters/deploymentId"
           }
@@ -46049,6 +46081,15 @@
               }
             },
             "headers": {
+              "link": {
+                "$ref": "#/components/headers/booleanFieldsDeprecationLink"
+              },
+              "sunset": {
+                "$ref": "#/components/headers/booleanFieldsSunset"
+              },
+              "deprecation": {
+                "$ref": "#/components/headers/booleanFieldsDeprecation"
+              },
               "Content-Location": {
                 "schema": {
                   "type": "string",
@@ -46086,6 +46127,9 @@
           }
         },
         "parameters": [
+          {
+            "$ref": "#/components/parameters/booleanFieldsApiVersion"
+          },
           {
             "$ref": "#/components/parameters/deploymentId"
           },
@@ -46618,7 +46662,7 @@
             "$ref": "#/components/parameters/offset"
           }
         ],
-        "description": "Retrieves a list of experiments based on provided filter and sort\nparameters.\n",
+        "description": "Retrieves a list of experiments based on provided filter and sort\nparameters.\nUse `filter=useCase pr` to return only experiments that have a use\ncase (experimental).\n",
         "operationId": "getExperiments",
         "x-qlik-visibility": "public",
         "x-qlik-stability": "stable",
@@ -46986,6 +47030,17 @@
                 }
               }
             },
+            "headers": {
+              "link": {
+                "$ref": "#/components/headers/booleanFieldsDeprecationLink"
+              },
+              "sunset": {
+                "$ref": "#/components/headers/booleanFieldsSunset"
+              },
+              "deprecation": {
+                "$ref": "#/components/headers/booleanFieldsDeprecation"
+              }
+            },
             "description": "`OK`"
           },
           "400": {
@@ -47005,6 +47060,9 @@
           }
         },
         "parameters": [
+          {
+            "$ref": "#/components/parameters/booleanFieldsApiVersion"
+          },
           {
             "$ref": "#/components/parameters/experimentId"
           },
@@ -47429,6 +47487,17 @@
                 }
               }
             },
+            "headers": {
+              "link": {
+                "$ref": "#/components/headers/booleanFieldsDeprecationLink"
+              },
+              "sunset": {
+                "$ref": "#/components/headers/booleanFieldsSunset"
+              },
+              "deprecation": {
+                "$ref": "#/components/headers/booleanFieldsDeprecation"
+              }
+            },
             "description": "`OK`"
           },
           "202": {
@@ -47473,6 +47542,11 @@
             "$ref": "#/components/responses/FailureDefault"
           }
         },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/booleanFieldsApiVersion"
+          }
+        ],
         "description": "Starts creating profile insights for an experiment dataset.\nThis is an asynchronous operation. A `202 Accepted` response indicates\nthat the process has started successfully. Use the link in the response\nto check the status.\n",
         "operationId": "postProfileInsights",
         "requestBody": {
@@ -47506,6 +47580,17 @@
                 "schema": {
                   "$ref": "#/components/schemas/ProfileInsightsGetResponse"
                 }
+              }
+            },
+            "headers": {
+              "link": {
+                "$ref": "#/components/headers/booleanFieldsDeprecationLink"
+              },
+              "sunset": {
+                "$ref": "#/components/headers/booleanFieldsSunset"
+              },
+              "deprecation": {
+                "$ref": "#/components/headers/booleanFieldsDeprecation"
               }
             },
             "description": "`OK`"
@@ -47544,6 +47629,9 @@
             },
             "required": false,
             "description": "The optional experimentVersionId query parameter for profile-insights\nGET requests. When provided after a version has been trained, it gets\nthe profile insights snapshot used in previous versions rather than\nnew results.\n"
+          },
+          {
+            "$ref": "#/components/parameters/booleanFieldsApiVersion"
           },
           {
             "$ref": "#/components/parameters/dataSetId"
@@ -48060,7 +48148,7 @@
             "description": "The unique identifier for the OAuth client"
           }
         ],
-        "description": "Updates the specified OAuth client. Returns 202 Accepted with a client secret in the response body if a client secret is generated during the update (e.g., when adding client_secret to allowedAuthMethods). Otherwise returns 204 No Content.",
+        "description": "Updates the specified OAuth client. Returns 202 Accepted with a client secret in the response body if a client secret is generated during the update (e.g., when adding client_secret to allowedAuthMethods). Otherwise returns 204 No Content. The `remove` operation is not supported for `/accessTokenDuration` or `/refreshTokenDuration`. Requests to update either duration using an access token issued by the OAuth client being patched are rejected with `403 Forbidden`.",
         "operationId": "patchOAuthClient",
         "requestBody": {
           "content": {
@@ -48368,7 +48456,7 @@
             "description": "The unique identifier for an OAuth client"
           }
         ],
-        "description": "Get configuration for consent method and status.",
+        "description": "Retrieves the consent method and connection status for the OAuth client. For CIMD clients, also retrieves the token duration overrides.",
         "operationId": "readConnectionConfig",
         "x-qlik-visibility": "public",
         "x-qlik-stability": "stable",
@@ -48417,7 +48505,7 @@
             "description": "The unique identifier for the OAuth client"
           }
         ],
-        "description": "Updates the consent method for the specified OAuth client.",
+        "description": "Updates the consent method for the specified OAuth client. For CIMD clients, also supports updating access and refresh token duration overrides. Requests to update either duration using an access token issued by the OAuth client whose connection config is being patched are rejected with `403 Forbidden`.",
         "operationId": "patchConnectionConfig",
         "requestBody": {
           "content": {
@@ -82646,11 +82734,12 @@
           "TRUST_SCORE_EVENT",
           "INITIALISATION",
           "MANUAL",
-          "CATALOG_EVENT"
+          "CATALOG_EVENT",
+          "DATA_QUALITY_EVENT"
         ],
         "type": "string",
         "example": "TRUST_SCORE_EVENT",
-        "description": "What triggered the evaluation. `PROFILE_EVENT`: a new data profile was computed for the dataset. `TRUST_SCORE_EVENT`: a new data quality (Trust Score) result was computed for the dataset. `INITIALISATION`: the expectation was activated. `MANUAL`: an on-demand evaluation requested through the evaluate endpoint. `CATALOG_EVENT`: Catalog reported a change to the dataset."
+        "description": "What triggered the evaluation. `PROFILE_EVENT`: a new data profile was computed for the dataset. `TRUST_SCORE_EVENT`: a new data quality (Trust Score) result was computed for the dataset. `INITIALISATION`: the expectation was activated. `MANUAL`: an on-demand evaluation requested through the evaluate endpoint."
       },
       "ExpectationLastEvaluation": {
         "type": "object",
@@ -95689,6 +95778,64 @@
           }
         }
       },
+      "ColumnUseCase": {
+        "type": "object",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ExperimentUseCaseBase"
+          },
+          {
+            "type": "object",
+            "required": [
+              "dataSourceId"
+            ],
+            "properties": {
+              "targetType": {
+                "enum": [
+                  "COLUMN"
+                ],
+                "type": "string"
+              },
+              "validationOutcome": {
+                "enum": [
+                  "VALIDATED",
+                  "WARNING"
+                ],
+                "type": "string"
+              }
+            },
+            "description": "COLUMN target - dataset-bound; requires dataSourceId and a target-variable entry in questionPath, and constrains validationOutcome to VALIDATED or WARNING."
+          }
+        ],
+        "example": {
+          "entryType": "STATED_GOAL",
+          "targetType": "COLUMN",
+          "validatedAt": "2026-09-04T12:34:56Z",
+          "dataSourceId": "665f1e5f0f26b7b48a0c8d40",
+          "questionPath": [
+            {
+              "answer": "churned",
+              "questionId": "target-variable"
+            },
+            {
+              "answer": "The customer places no order in the next 30 days",
+              "questionId": "target-definition"
+            },
+            {
+              "answer": "next 30 days",
+              "questionId": "horizon"
+            },
+            {
+              "answer": "Retention team intervention planning.",
+              "questionId": "intended-action"
+            }
+          ],
+          "schemaVersion": 1,
+          "predictionGoal": "Predict which customers will place no order in the next 30 days.",
+          "validationOutcome": "VALIDATED"
+        },
+        "description": "Dataset-bound target variant of the validated use case."
+      },
       "CorrId": {
         "type": "string",
         "description": "The ID of a correlated resource of corrType"
@@ -95700,6 +95847,47 @@
         ],
         "type": "string",
         "description": "Types names of correlated resources (batch 'prediction' and\nexperiment_version)\n"
+      },
+      "CostValueProfile": {
+        "type": "object",
+        "properties": {
+          "tier": {
+            "enum": [
+              "QUANTIFIED",
+              "RELATIVE",
+              "DIRECTIONAL",
+              "BALANCED_DEFAULT"
+            ],
+            "type": "string",
+            "example": "RELATIVE",
+            "description": "Precision level of the captured cost and value preferences."
+          },
+          "defaultApplied": {
+            "type": "boolean",
+            "default": false,
+            "description": "Whether Sonar applied the balanced default profile."
+          },
+          "falseNegativeCost": {
+            "type": "string",
+            "example": "Lost renewal opportunity",
+            "maxLength": 1024,
+            "minLength": 1,
+            "description": "User-provided cost or relative weight for false negative outcomes."
+          },
+          "falsePositiveCost": {
+            "type": "string",
+            "example": "Low intervention cost",
+            "maxLength": 1024,
+            "minLength": 1,
+            "description": "User-provided cost or relative weight for false positive outcomes."
+          },
+          "trueNegativeZeroCostAssumption": {
+            "type": "boolean",
+            "default": true,
+            "description": "Whether the validation assumed true negatives have no action cost."
+          }
+        },
+        "additionalProperties": false
       },
       "CreatedAt": {
         "type": "string",
@@ -96234,6 +96422,9 @@
           "spaceId": {
             "$ref": "#/components/schemas/SpaceId"
           },
+          "useCase": {
+            "$ref": "#/components/schemas/ExperimentUseCase"
+          },
           "tenantId": {
             "$ref": "#/components/schemas/TenantId"
           },
@@ -96354,6 +96545,9 @@
                   },
                   "spaceId": {
                     "$ref": "#/components/schemas/SpaceId"
+                  },
+                  "useCase": {
+                    "$ref": "#/components/schemas/ExperimentUseCase"
                   },
                   "description": {
                     "$ref": "#/components/schemas/EntityDescription"
@@ -96546,6 +96740,130 @@
         "type": "string",
         "description": "Experiment type"
       },
+      "ExperimentUseCase": {
+        "type": "object",
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/ColumnUseCase"
+          },
+          {
+            "$ref": "#/components/schemas/SpecificationUseCase"
+          }
+        ],
+        "description": "Validated use case payload, discriminated on targetType into a dataset-bound COLUMN target or a dataset-free SPECIFICATION target.",
+        "discriminator": {
+          "mapping": {
+            "COLUMN": "#/components/schemas/ColumnUseCase",
+            "SPECIFICATION": "#/components/schemas/SpecificationUseCase"
+          },
+          "propertyName": "targetType"
+        }
+      },
+      "ExperimentUseCaseBase": {
+        "type": "object",
+        "required": [
+          "schemaVersion",
+          "targetType",
+          "predictionGoal",
+          "entryType",
+          "validationOutcome",
+          "questionPath",
+          "validatedAt"
+        ],
+        "properties": {
+          "entryType": {
+            "enum": [
+              "SUGGESTION_ROLE",
+              "SUGGESTION_DATASET",
+              "STATED_GOAL",
+              "REUSED_USE_CASE"
+            ],
+            "type": "string",
+            "example": "STATED_GOAL",
+            "description": "How the use case entered validation. SUGGESTION_ROLE - Suggestion Mode from a role or industry. SUGGESTION_DATASET - Suggestion Mode from a dataset schema. STATED_GOAL - the user stated the goal. REUSED_USE_CASE - the user reused a prior use case."
+          },
+          "targetType": {
+            "enum": [
+              "COLUMN",
+              "SPECIFICATION"
+            ],
+            "type": "string",
+            "example": "COLUMN",
+            "description": "Discriminates the confirmed target shape. COLUMN binds the target to a dataset field (dataSourceId set, and a target-variable entry in questionPath). SPECIFICATION is a dataset-free business target (dataSourceId and the target-variable entry omitted). Set whenever a target is confirmed."
+          },
+          "validatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2026-09-04T12:34:56Z",
+            "description": "Time when Sonar produced the retained use case."
+          },
+          "dataSourceId": {
+            "type": "string",
+            "example": "665f1e5f0f26b7b48a0c8d40",
+            "maxLength": 255,
+            "minLength": 1,
+            "description": "Dataset that owns the target column. Required when targetType is COLUMN; omitted when targetType is SPECIFICATION."
+          },
+          "questionPath": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UseCaseQuestionAnswer"
+            },
+            "example": [
+              {
+                "answer": "Sales",
+                "questionId": "industry-domain"
+              },
+              {
+                "answer": "Predict customer churn",
+                "questionId": "candidate-use-case"
+              },
+              {
+                "answer": "churned",
+                "questionId": "target-variable"
+              },
+              {
+                "answer": "The customer places no order in the next 30 days",
+                "questionId": "target-definition"
+              },
+              {
+                "answer": "30 days",
+                "questionId": "horizon"
+              }
+            ],
+            "maxItems": 32,
+            "minItems": 1,
+            "description": "Final answer per questionId as of validatedAt (one entry per questionId); does not retain prior answers the user revised during the conversation. It always has a target-definition entry. A COLUMN use case also has a target-variable entry that holds only the column name, and a SPECIFICATION use case has none."
+          },
+          "schemaVersion": {
+            "type": "integer",
+            "example": 1,
+            "minimum": 1,
+            "description": "Version of the use case payload schema."
+          },
+          "predictionGoal": {
+            "type": "string",
+            "example": "Predict which customers will place no order in the next 30 days.",
+            "maxLength": 1024,
+            "minLength": 1,
+            "description": "Specific prediction question validated by Sonar, synthesized once from the final questionPath answers at validatedAt; not recomputed if the conversation later revisits a prior answer."
+          },
+          "costValueProfile": {
+            "$ref": "#/components/schemas/CostValueProfile"
+          },
+          "validationOutcome": {
+            "enum": [
+              "VALIDATED",
+              "WARNING",
+              "CONDITIONALLY_VALIDATED"
+            ],
+            "type": "string",
+            "example": "VALIDATED",
+            "description": "Final validation result, frozen at validatedAt (iteration 1 writes it to the experiment at training start, not at validatedAt). VALIDATED — dataset bound, all checks passed. WARNING — dataset bound, a non-blocking risk was found and the user accepted it; rejecting a warning routes to revise an answer or drop the dataset, and dropping it persists as CONDITIONALLY_VALIDATED, not WARNING. CONDITIONALLY_VALIDATED — no dataset is bound (targetType SPECIFICATION); goal-level checks passed but data-bound checks are deferred to Epic 2."
+          }
+        },
+        "additionalProperties": false
+      },
       "ExperimentVersion": {
         "type": "object",
         "required": [
@@ -96631,6 +96949,12 @@
           "lastBatchNum": {
             "type": "integer",
             "description": "Number of the last batch"
+          },
+          "baseVersionId": {
+            "type": "string",
+            "format": "uuid",
+            "example": "f51611b6-1b61-4b44-abf3-5f0f22a11781",
+            "description": "ID of the version this version was derived from."
           },
           "datasetOrigin": {
             "$ref": "#/components/schemas/DatasetOrigin"
@@ -96812,6 +97136,12 @@
                   },
                   "featuresList": {
                     "$ref": "#/components/schemas/FeaturesList"
+                  },
+                  "baseVersionId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "example": "f51611b6-1b61-4b44-abf3-5f0f22a11781",
+                    "description": "ID of the version this version was derived from. Must\nbelong to the same experiment. Required when\n`datasetOrigin` is `same`.\n"
                   },
                   "datasetOrigin": {
                     "$ref": "#/components/schemas/DatasetOrigin"
@@ -97796,11 +98126,22 @@
             "type": "object",
             "required": [
               "outputFiles",
-              "isScheduled"
+              "isScheduled",
+              "scheduled"
             ],
             "properties": {
+              "scheduled": {
+                "type": "boolean",
+                "description": "Whether the prediction job was scheduled."
+              },
               "isScheduled": {
-                "type": "boolean"
+                "type": "boolean",
+                "deprecated": true,
+                "description": "Whether the prediction job was scheduled. Deprecated. Use scheduled instead.",
+                "x-qlik-deprecated": true,
+                "x-qlik-deprecated-sunset": "2027-11",
+                "x-qlik-deprecated-version": "2026-11",
+                "x-qlik-deprecated-description": "Use scheduled instead."
               },
               "outputFiles": {
                 "type": "array",
@@ -97980,6 +98321,10 @@
             },
             "description": "List of feature insights object, one per feature in the dataset\n"
           },
+          "largeCsv": {
+            "type": "boolean",
+            "description": "Whether this is a CSV dataset > 1GB."
+          },
           "tenantId": {
             "$ref": "#/components/schemas/TenantId"
           },
@@ -97992,7 +98337,12 @@
           },
           "isLargeCsv": {
             "type": "boolean",
-            "description": "Is this a CSV dataset > 1GB?"
+            "deprecated": true,
+            "description": "Is this a CSV dataset > 1GB? Deprecated. Use largeCsv instead.",
+            "x-qlik-deprecated": true,
+            "x-qlik-deprecated-sunset": "2027-11",
+            "x-qlik-deprecated-version": "2026-11",
+            "x-qlik-deprecated-description": "Use largeCsv instead."
           },
           "sizeInBytes": {
             "type": "integer",
@@ -98276,6 +98626,70 @@
         "description": "Space ID for this entity (empty string for personal space)",
         "x-qlik-filterable": true
       },
+      "SpecificationUseCase": {
+        "type": "object",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ExperimentUseCaseBase"
+          },
+          {
+            "not": {
+              "type": "object",
+              "required": [
+                "dataSourceId"
+              ],
+              "description": "A dataset-free target has no dataSourceId."
+            },
+            "type": "object",
+            "properties": {
+              "targetType": {
+                "enum": [
+                  "SPECIFICATION"
+                ],
+                "type": "string"
+              },
+              "validationOutcome": {
+                "enum": [
+                  "CONDITIONALLY_VALIDATED"
+                ],
+                "type": "string"
+              }
+            },
+            "description": "SPECIFICATION target - dataset-free; forbids dataSourceId and a target-variable entry in questionPath, and pins validationOutcome to CONDITIONALLY_VALIDATED."
+          }
+        ],
+        "example": {
+          "entryType": "SUGGESTION_ROLE",
+          "targetType": "SPECIFICATION",
+          "validatedAt": "2026-09-04T12:34:56Z",
+          "questionPath": [
+            {
+              "answer": "Customer success",
+              "questionId": "industry-domain"
+            },
+            {
+              "answer": "Predict customer churn",
+              "questionId": "candidate-use-case"
+            },
+            {
+              "answer": "Customers who place no order within 30 days",
+              "questionId": "target-definition"
+            },
+            {
+              "answer": "next 30 days",
+              "questionId": "horizon"
+            },
+            {
+              "answer": "Retention team intervention planning.",
+              "questionId": "intended-action"
+            }
+          ],
+          "schemaVersion": 1,
+          "predictionGoal": "Predict which customers will place no order in the next 30 days.",
+          "validationOutcome": "CONDITIONALLY_VALIDATED"
+        },
+        "description": "Dataset-free target variant of the validated use case."
+      },
       "TenantId": {
         "type": "string",
         "format": "uuid",
@@ -98309,6 +98723,30 @@
       "UpdatedAt": {
         "type": "string",
         "description": "Timestamp when this was updated"
+      },
+      "UseCaseQuestionAnswer": {
+        "type": "object",
+        "required": [
+          "questionId",
+          "answer"
+        ],
+        "properties": {
+          "answer": {
+            "type": "string",
+            "example": "churned",
+            "maxLength": 1024,
+            "minLength": 1,
+            "description": "User answer captured for the validation prompt."
+          },
+          "questionId": {
+            "type": "string",
+            "example": "target-variable",
+            "maxLength": 64,
+            "minLength": 1,
+            "description": "Stable identifier for the validation prompt."
+          }
+        },
+        "additionalProperties": false
       },
       "ConfigReasonCode": {
         "enum": [
@@ -99046,6 +99484,18 @@
               "description": "An authentication method for the client"
             },
             "description": "List of allowed authentication methods for the client"
+          },
+          "accessTokenDuration": {
+            "type": "integer",
+            "format": "int64",
+            "example": 21600,
+            "description": "Access token lifetime in seconds. Must be a positive integer within the configured minimum and maximum. Requires the configurable token expiration feature; rejected with `400 Bad Request` otherwise. Defaults to the service default when omitted."
+          },
+          "refreshTokenDuration": {
+            "type": "integer",
+            "format": "int64",
+            "example": 2592000,
+            "description": "Refresh token lifetime in seconds. Must be a positive integer within the configured minimum and maximum and greater than the effective access token lifetime. Not supported for MyQlik clients. Requires the configurable token expiration feature; rejected with `400 Bad Request` otherwise. Defaults to the service default when omitted."
           }
         },
         "description": "Request schema for OAuth client creation"
@@ -99231,7 +99681,7 @@
               "replace"
             ],
             "type": "string",
-            "description": "The operation to be performed"
+            "description": "The operation to be performed. The `remove` operation does not apply to the `/accessTokenDuration` and `/refreshTokenDuration` paths."
           },
           "path": {
             "enum": [
@@ -99268,7 +99718,7 @@
                 }
               }
             ],
-            "description": "The value to be used for this operation. Token expiration durations are integers in seconds, see the create request for the rules."
+            "description": "The value to be used for this operation. For `/accessTokenDuration` and `/refreshTokenDuration` it is an integer number of seconds within the configured minimum and maximum, and the effective refresh token duration must be greater than the effective access token duration."
           }
         },
         "description": "A JSON Patch document as defined in http://tools.ietf.org/html/rfc6902"
@@ -99305,6 +99755,64 @@
               }
             },
             "description": "Patch the consent method. Only `replace` is supported."
+          },
+          {
+            "type": "object",
+            "required": [
+              "op",
+              "path",
+              "value"
+            ],
+            "properties": {
+              "op": {
+                "enum": [
+                  "add",
+                  "replace"
+                ],
+                "type": "string"
+              },
+              "path": {
+                "enum": [
+                  "/accessTokenDuration"
+                ],
+                "type": "string"
+              },
+              "value": {
+                "type": "integer",
+                "format": "int64",
+                "description": "Positive access token lifetime in seconds."
+              }
+            },
+            "description": "Patch the access token expiration duration override. Only supported for CIMD clients."
+          },
+          {
+            "type": "object",
+            "required": [
+              "op",
+              "path",
+              "value"
+            ],
+            "properties": {
+              "op": {
+                "enum": [
+                  "add",
+                  "replace"
+                ],
+                "type": "string"
+              },
+              "path": {
+                "enum": [
+                  "/refreshTokenDuration"
+                ],
+                "type": "string"
+              },
+              "value": {
+                "type": "integer",
+                "format": "int64",
+                "description": "Positive refresh token lifetime in seconds. Must be greater than the access token duration."
+              }
+            },
+            "description": "Patch the refresh token expiration duration override. Only supported for CIMD clients."
           }
         ],
         "required": [

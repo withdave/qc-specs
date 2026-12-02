@@ -424,7 +424,7 @@
                 }
               }
             },
-            "description": "Per-item results are returned. Individual items may have succeeded or failed. Per-item error codes (`code`, with `updateStatus: ERROR`):\n\n  - DCI-001: activation or reactivation of an unavailable Trust Score dimension.\n  - DCI-002: Trust Score service unavailable on activation.\n  - DCI-003: unknown expectation name; an update of an expectation that was never activated.\n  - DCI-005: unexpected error; also returned for every item submitted to a transaction rolled back by an unresolved write conflict, after any retries finish.\n  - DCI-009: Catalog service unavailable on a `dataProfile` activation or reactivation.\n  - DCI-010: no Trust Score computed for the dataset on activation."
+            "description": "Per-item results are returned. Individual items may have succeeded or failed. Per-item error codes (`code`, with `updateStatus: ERROR`):\n\n  - DCI-001: activation or reactivation of an unavailable Trust Score dimension.\n  - DCI-002: Trust Score service unavailable on activation.\n  - DCI-003: unknown expectation name; an update of an expectation that was never activated.\n  - DCI-005: unexpected error; also returned for every item submitted to a transaction rolled back by an unresolved write conflict, after any retries finish.\n  - DCI-009: Catalog service unavailable on a `dataProfile` activation or reactivation.\n  - DCI-010: no Trust Score computed for the dataset on activation.\n  - DCI-017: data-quality service unavailable on a `schema` activation or reactivation; nothing is created."
           },
           "400": {
             "content": {
@@ -976,11 +976,12 @@
           "TRUST_SCORE_EVENT",
           "INITIALISATION",
           "MANUAL",
-          "CATALOG_EVENT"
+          "CATALOG_EVENT",
+          "DATA_QUALITY_EVENT"
         ],
         "type": "string",
         "example": "TRUST_SCORE_EVENT",
-        "description": "What triggered the evaluation. `PROFILE_EVENT`: a new data profile was computed for the dataset. `TRUST_SCORE_EVENT`: a new data quality (Trust Score) result was computed for the dataset. `INITIALISATION`: the expectation was activated. `MANUAL`: an on-demand evaluation requested through the evaluate endpoint. `CATALOG_EVENT`: Catalog reported a change to the dataset."
+        "description": "What triggered the evaluation. `PROFILE_EVENT`: a new data profile was computed for the dataset. `TRUST_SCORE_EVENT`: a new data quality (Trust Score) result was computed for the dataset. `INITIALISATION`: the expectation was activated. `MANUAL`: an on-demand evaluation requested through the evaluate endpoint."
       },
       "ExpectationLastEvaluation": {
         "type": "object",
