@@ -51,6 +51,24 @@
             },
             "description": "User does not have access to the resource."
           },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Number of seconds to wait before retrying."
+              }
+            },
+            "description": "A downstream service is rate limiting requests. Retry later."
+          },
           "500": {
             "content": {
               "application/json": {
