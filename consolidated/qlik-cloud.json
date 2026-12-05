@@ -3,7 +3,7 @@
   "info": {
     "title": "Qlik Cloud",
     "description": "Consolidated OpenAPI specification for published Qlik Cloud APIs.\n\nSee [withdave/qc-specs](https://github.com/withdave/qc-specs) for detailed configuration steps.\n\n## Authentication\n\nEndpoints on the  path in this collection support authentication via API key or OAuth2. Use API key authentication if you want to get started fast or access content as your interactive user, or OAuth2 Machine-to-Machine authentication for the best security and deeper integration.",
-    "version": "1.0.84",
+    "version": "1.0.85",
     "contact": {
       "name": "Dave Channon",
       "url": "https://github.com/withdave/qc-specs"
@@ -3835,7 +3835,7 @@
             "description": "Identifier of the app."
           }
         ],
-        "description": "Retrieves the data model and reload statistics metadata of an app.\nAn empty metadata structure is returned if the metadata is not available in the app.",
+        "description": "Retrieves the data model and reload statistics metadata of an app.\nAn empty metadata structure is returned if the metadata is not available in the app.\nFor an app with section access, reload access to the app is required.",
         "x-qlik-access-control": [
           "read"
         ],
@@ -26814,7 +26814,7 @@
         "summary": "Assign types to fields",
         "responses": {
           "204": {
-            "description": "The requested field types were assigned successfully. The response body is empty."
+            "description": "The requested types and/or emptyValidity policies were updated successfully. The response body is empty."
           },
           "400": {
             "content": {
@@ -26844,7 +26844,7 @@
                 }
               }
             },
-            "description": "User does not have access to the resource."
+            "description": "User does not have dataset access or a permission required by the supplied properties: dataquality:update for types, dataquality:configure for dataset or field emptyValidity, or both for a mixed request. No changes are applied.\n"
           },
           "404": {
             "content": {
@@ -26877,7 +26877,7 @@
             "description": "Requested service is not available."
           }
         },
-        "description": "Assigns a standard or semantic type, an `emptyValidity` policy, or both, to one or more fields in a\ndataset, and/or sets the dataset-level default `emptyValidity`. This is a partial update: only the\nfields and properties included in the request are modified; anything not included keeps its\ncurrent value unchanged.\n",
+        "description": "Assigns a standard or semantic type, an `emptyValidity` policy, or both, to one or more fields in a\ndataset, and/or sets the dataset-level default `emptyValidity`. This is a partial update: only the\nfields and properties included in the request are modified; anything not included keeps its\ncurrent value unchanged.\n\nPermissions depend on the properties supplied in the request. Assigning a type requires\n`dataquality:update`. Setting `emptyValidity` at dataset level or on any field requires\n`dataquality:configure`, including when setting EMPTY or supplying the current value again.\nRequests that only set `emptyValidity` do not require `dataquality:update`. Requests that assign\ntypes and set `emptyValidity` require both permissions. Dataset read access is required in all\ncases. An empty request with no types or policies retains the `dataquality:update` requirement.\nIf any required permission is missing, the entire request is rejected without applying any changes.\n",
         "operationId": "updateFieldsStructures",
         "requestBody": {
           "content": {
@@ -26888,7 +26888,7 @@
             }
           },
           "required": true,
-          "description": "The `datasetId` of the target dataset and the list of fields to update, each with the standard or\nsemantic type to assign. Only the fields present in this list are affected.\n"
+          "description": "The `datasetId` of the target dataset, an optional dataset-level `emptyValidity`, and the list\nof fields to update with a type, an `emptyValidity` policy, or both. Use an empty `fields` list\nto update only the dataset-level default. Only the supplied properties are modified.\n"
         },
         "x-qlik-stability": "stable",
         "x-qlik-visibility": "public",
@@ -28600,8 +28600,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponseCopy",
-                  "x-qlik-merge-conflict": true
+                  "$ref": "#/components/schemas/ErrorResponse"
                 }
               }
             },
@@ -28611,8 +28610,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponseCopy",
-                  "x-qlik-merge-conflict": true
+                  "$ref": "#/components/schemas/ErrorResponse"
                 }
               }
             },
@@ -28622,8 +28620,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponseCopy",
-                  "x-qlik-merge-conflict": true
+                  "$ref": "#/components/schemas/ErrorResponse"
                 }
               }
             },
@@ -28633,8 +28630,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponseCopy",
-                  "x-qlik-merge-conflict": true
+                  "$ref": "#/components/schemas/ErrorResponse"
                 }
               }
             },
@@ -28644,8 +28640,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponseCopy",
-                  "x-qlik-merge-conflict": true
+                  "$ref": "#/components/schemas/ErrorResponse"
                 }
               }
             },
@@ -28655,8 +28650,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponseCopy",
-                  "x-qlik-merge-conflict": true
+                  "$ref": "#/components/schemas/ErrorResponse"
                 }
               }
             },
@@ -28666,8 +28660,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponseCopy",
-                  "x-qlik-merge-conflict": true
+                  "$ref": "#/components/schemas/ErrorResponse"
                 }
               }
             },
@@ -28707,8 +28700,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponseCopy",
-                  "x-qlik-merge-conflict": true
+                  "$ref": "#/components/schemas/ErrorResponse"
                 }
               }
             },
@@ -28718,8 +28710,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponseCopy",
-                  "x-qlik-merge-conflict": true
+                  "$ref": "#/components/schemas/ErrorResponse"
                 }
               }
             },
@@ -28729,8 +28720,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponseCopy",
-                  "x-qlik-merge-conflict": true
+                  "$ref": "#/components/schemas/ErrorResponse"
                 }
               }
             },
@@ -28740,8 +28730,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponseCopy",
-                  "x-qlik-merge-conflict": true
+                  "$ref": "#/components/schemas/ErrorResponse"
                 }
               }
             },
@@ -28751,8 +28740,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponseCopy",
-                  "x-qlik-merge-conflict": true
+                  "$ref": "#/components/schemas/ErrorResponse"
                 }
               }
             },
@@ -28762,8 +28750,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponseCopy",
-                  "x-qlik-merge-conflict": true
+                  "$ref": "#/components/schemas/ErrorResponse"
                 }
               }
             },
@@ -28773,8 +28760,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponseCopy",
-                  "x-qlik-merge-conflict": true
+                  "$ref": "#/components/schemas/ErrorResponse"
                 }
               }
             },
@@ -28822,8 +28808,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponseCopy",
-                  "x-qlik-merge-conflict": true
+                  "$ref": "#/components/schemas/ErrorResponse"
                 }
               }
             },
@@ -28833,8 +28818,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponseCopy",
-                  "x-qlik-merge-conflict": true
+                  "$ref": "#/components/schemas/ErrorResponse"
                 }
               }
             },
@@ -28844,8 +28828,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponseCopy",
-                  "x-qlik-merge-conflict": true
+                  "$ref": "#/components/schemas/ErrorResponse"
                 }
               }
             },
@@ -28855,8 +28838,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponseCopy",
-                  "x-qlik-merge-conflict": true
+                  "$ref": "#/components/schemas/ErrorResponse"
                 }
               }
             },
@@ -28866,8 +28848,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponseCopy",
-                  "x-qlik-merge-conflict": true
+                  "$ref": "#/components/schemas/ErrorResponse"
                 }
               }
             },
@@ -28877,8 +28858,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponseCopy",
-                  "x-qlik-merge-conflict": true
+                  "$ref": "#/components/schemas/ErrorResponse"
                 }
               }
             },
@@ -28888,8 +28868,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponseCopy",
-                  "x-qlik-merge-conflict": true
+                  "$ref": "#/components/schemas/ErrorResponse"
                 }
               }
             },
@@ -28958,8 +28937,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponseCopy",
-                  "x-qlik-merge-conflict": true
+                  "$ref": "#/components/schemas/ErrorResponse"
                 }
               }
             },
@@ -28969,8 +28947,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponseCopy",
-                  "x-qlik-merge-conflict": true
+                  "$ref": "#/components/schemas/ErrorResponse"
                 }
               }
             },
@@ -28980,8 +28957,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponseCopy",
-                  "x-qlik-merge-conflict": true
+                  "$ref": "#/components/schemas/ErrorResponse"
                 }
               }
             },
@@ -28991,8 +28967,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponseCopy",
-                  "x-qlik-merge-conflict": true
+                  "$ref": "#/components/schemas/ErrorResponse"
                 }
               }
             },
@@ -29002,8 +28977,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponseCopy",
-                  "x-qlik-merge-conflict": true
+                  "$ref": "#/components/schemas/ErrorResponse"
                 }
               }
             },
@@ -29013,8 +28987,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponseCopy",
-                  "x-qlik-merge-conflict": true
+                  "$ref": "#/components/schemas/ErrorResponse"
                 }
               }
             },
@@ -29024,8 +28997,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponseCopy",
-                  "x-qlik-merge-conflict": true
+                  "$ref": "#/components/schemas/ErrorResponse"
                 }
               }
             },
@@ -29086,8 +29058,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponseCopy",
-                  "x-qlik-merge-conflict": true
+                  "$ref": "#/components/schemas/ErrorResponse"
                 }
               }
             },
@@ -29097,8 +29068,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponseCopy",
-                  "x-qlik-merge-conflict": true
+                  "$ref": "#/components/schemas/ErrorResponse"
                 }
               }
             },
@@ -29108,8 +29078,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponseCopy",
-                  "x-qlik-merge-conflict": true
+                  "$ref": "#/components/schemas/ErrorResponse"
                 }
               }
             },
@@ -29119,8 +29088,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponseCopy",
-                  "x-qlik-merge-conflict": true
+                  "$ref": "#/components/schemas/ErrorResponse"
                 }
               }
             },
@@ -29130,8 +29098,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponseCopy",
-                  "x-qlik-merge-conflict": true
+                  "$ref": "#/components/schemas/ErrorResponse"
                 }
               }
             },
@@ -29141,8 +29108,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponseCopy",
-                  "x-qlik-merge-conflict": true
+                  "$ref": "#/components/schemas/ErrorResponse"
                 }
               }
             },
@@ -29152,8 +29118,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponseCopy",
-                  "x-qlik-merge-conflict": true
+                  "$ref": "#/components/schemas/ErrorResponse"
                 }
               }
             },
@@ -29222,7 +29187,8 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/ErrorResponseCopy",
+                  "x-qlik-merge-conflict": true
                 }
               }
             },
@@ -29232,7 +29198,8 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/ErrorResponseCopy",
+                  "x-qlik-merge-conflict": true
                 }
               }
             },
@@ -29242,7 +29209,8 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/ErrorResponseCopy",
+                  "x-qlik-merge-conflict": true
                 }
               }
             },
@@ -29252,7 +29220,8 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/ErrorResponseCopy",
+                  "x-qlik-merge-conflict": true
                 }
               }
             },
@@ -29262,7 +29231,8 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/ErrorResponseCopy",
+                  "x-qlik-merge-conflict": true
                 }
               }
             },
@@ -29272,7 +29242,8 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/ErrorResponseCopy",
+                  "x-qlik-merge-conflict": true
                 }
               }
             },
@@ -29282,7 +29253,8 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/ErrorResponseCopy",
+                  "x-qlik-merge-conflict": true
                 }
               }
             },
@@ -45909,6 +45881,17 @@
                 }
               }
             },
+            "headers": {
+              "link": {
+                "$ref": "#/components/headers/booleanFieldsDeprecationLink"
+              },
+              "sunset": {
+                "$ref": "#/components/headers/booleanFieldsSunset"
+              },
+              "deprecation": {
+                "$ref": "#/components/headers/booleanFieldsDeprecation"
+              }
+            },
             "description": "`OK`"
           },
           "400": {
@@ -45942,6 +45925,9 @@
           },
           {
             "$ref": "#/components/parameters/batchPredictionId"
+          },
+          {
+            "$ref": "#/components/parameters/booleanFieldsApiVersion"
           }
         ],
         "operationId": "getBatchPrediction",
@@ -83460,7 +83446,7 @@
               "unpublishedFromPipeline"
             ],
             "type": "string",
-            "description": "`removedFromCatalog` is a removal applied by the system after a catalog event (dataset updated or\ndeleted), as opposed to `remove`, which is a removal deliberately performed by a user.\n`update` is a partial modification of an existing entity, applied when a user synchronizes the semantic\nmodel with the dataset schema changes detected in the catalog, and attributed to that user. It is\ncurrently only used with the `/semanticModel/tables` path, where the value describes the fields added\nto and removed from a table, and the new name of the table when it was renamed after its dataset.\n`unpublishedFromPipeline` is a removal applied by the system when \"publish to catalog\" is turned off.\n"
+            "description": "`removedFromCatalog` is a removal applied by the system after a catalog event (dataset updated or\ndeleted), as opposed to `remove`, which is a removal deliberately performed by a user.\n`update` is a partial modification of an existing entity, attributed to the user who made it. It is\napplied when a user synchronizes the semantic model with the dataset schema changes detected in the\ncatalog, applies a Catalog field selection to a table, adds a field to or deletes a field from a table,\nor undoes or redoes one of these changes. It is currently only used with the `/semanticModel/tables`\npath, where the value describes the fields added to and removed from a table, and the new name of the\ntable when it was renamed after its dataset.\n`unpublishedFromPipeline` is a removal applied by the system when \"publish to catalog\" is turned off.\n`add` on `/semanticModel/tables` records tables added to the semantic model by a user; the value is the\narray of the identifiers of the tables created by a single request.\n"
           }
         }
       },
@@ -83493,7 +83479,7 @@
             "description": "Identifiers of the fields removed from the table. Empty when no field was removed."
           }
         },
-        "description": "Fields added to and removed from a semantic model table, and its new name when it was renamed, by a dataset\nschema change.\n"
+        "description": "Fields added to and removed from a semantic model table, and its new name when it was renamed, by a dataset\nschema change, a Catalog field selection, the addition or deletion of a field, or the undo or redo of one of\nthese.\n"
       },
       "ComputationResponse": {
         "type": "object",
@@ -83704,7 +83690,7 @@
           },
           "mainId": {
             "type": "string",
-            "description": "Primary identifier used for main data product reference."
+            "description": "Id of the main data product. Only set on a copy."
           },
           "readMe": {
             "type": "string",
@@ -83783,6 +83769,10 @@
             "items": {
               "$ref": "#/components/schemas/KeyContact"
             }
+          },
+          "activatedCopyId": {
+            "type": "string",
+            "description": "Id of the published copy of this data product, created when it was activated. Only set on an activated main data product; absent on a copy and on a main data product that is not activated. The copy can be in a space the caller cannot access."
           },
           "pendingChangesCount": {
             "type": "integer",
@@ -84066,7 +84056,7 @@
             "items": {
               "$ref": "#/components/schemas/AssignTypeRequest"
             },
-            "description": "List of fields to update with their assigned types."
+            "description": "List of fields to update with a type, an emptyValidity policy, or both. May be empty for a dataset-only update."
           },
           "datasetId": {
             "$ref": "#/components/schemas/DatasetIdType"
@@ -86060,13 +86050,15 @@
             "readOnly": true
           },
           "orphan": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "Optional; omitted when not provided, which means unknown (not false). The producer is responsible for setting it. To set an omitted flag via JSON Patch use \"add\" rather than \"replace\"."
           },
           "dataType": {
             "$ref": "#/components/schemas/FieldDataType"
           },
           "nullable": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "Optional; omitted when not provided, which means unknown (not false). The producer is responsible for setting it. To set an omitted flag via JSON Patch use \"add\" rather than \"replace\"."
           },
           "userTags": {
             "type": "array",
@@ -86077,13 +86069,16 @@
             "uniqueItems": true
           },
           "encrypted": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "Optional; omitted when not provided, which means unknown (not false). The producer is responsible for setting it. To set an omitted flag via JSON Patch use \"add\" rather than \"replace\"."
           },
           "sensitive": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "Optional; omitted when not provided, which means unknown (not false). The producer is responsible for setting it. To set an omitted flag via JSON Patch use \"add\" rather than \"replace\"."
           },
           "primaryKey": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "Optional; omitted when not provided, which means unknown (not false). The producer is responsible for setting it. To set an omitted flag via JSON Patch use \"add\" rather than \"replace\"."
           },
           "properties": {
             "type": "object",
@@ -86257,11 +86252,6 @@
         "properties": {
           "code": {
             "type": "string"
-          },
-          "meta": {
-            "type": "object",
-            "description": "Optional free-form metadata associated with the error.",
-            "additionalProperties": true
           },
           "title": {
             "type": "string"
@@ -95732,6 +95722,41 @@
         },
         "description": "Sets which files, file names, and spaces are used to write results of\nbatch predictions (output files) to the catalog.\n\nNote that for predictions based on time series models, `dstShapName`\nand `dstCoordShapName` do not apply and will be ignored if set.\n"
       },
+      "BiasEvaluation": {
+        "type": "object",
+        "properties": {
+          "metrics": {
+            "type": "object",
+            "description": "Per-feature bias metrics. The structure depends on the metric.",
+            "additionalProperties": true
+          },
+          "threshold": {
+            "type": "object",
+            "description": "Threshold configuration keyed by metric.",
+            "additionalProperties": true
+          },
+          "metricToDisplay": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "thresholdRecommendations": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "selectedSensitiveFeatures": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "description": "Bias evaluation results for the sensitive features selected on an experiment version.\n",
+        "additionalProperties": false
+      },
       "BinaryImbalanceSampling": {
         "type": "object",
         "properties": {
@@ -96907,6 +96932,9 @@
             "example": "TargetColumn",
             "description": "The target field in the dataset"
           },
+          "dataBias": {
+            "$ref": "#/components/schemas/BiasEvaluation"
+          },
           "pipeline": {
             "$ref": "#/components/schemas/Pipeline"
           },
@@ -97469,6 +97497,9 @@
           },
           "createdAt": {
             "$ref": "#/components/schemas/CreatedAt"
+          },
+          "modelBias": {
+            "$ref": "#/components/schemas/BiasEvaluation"
           },
           "updatedAt": {
             "$ref": "#/components/schemas/UpdatedAt"
@@ -98943,12 +98974,14 @@
           "accessTokenDuration": {
             "type": "integer",
             "format": "int64",
+            "minimum": 900,
             "readOnly": true,
             "description": "Overrides the OAuth client's access token lifetime in seconds for this connection. Only supported for CIMD clients."
           },
           "refreshTokenDuration": {
             "type": "integer",
             "format": "int64",
+            "minimum": 3600,
             "readOnly": true,
             "description": "Overrides the OAuth client's refresh token lifetime in seconds for this connection. Only supported for CIMD clients."
           },
@@ -99353,11 +99386,13 @@
           "accessTokenDuration": {
             "type": "integer",
             "format": "int64",
+            "minimum": 900,
             "description": "Effective access token lifetime in seconds - the configured value, or the default when not configured."
           },
           "refreshTokenDuration": {
             "type": "integer",
             "format": "int64",
+            "minimum": 3600,
             "description": "Effective refresh token lifetime in seconds - the configured value, or the default when not configured."
           },
           "hashedCIMDSecurityFields": {
@@ -99489,12 +99524,14 @@
             "type": "integer",
             "format": "int64",
             "example": 21600,
+            "minimum": 900,
             "description": "Access token lifetime in seconds. Must be a positive integer within the configured minimum and maximum. Requires the configurable token expiration feature; rejected with `400 Bad Request` otherwise. Defaults to the service default when omitted."
           },
           "refreshTokenDuration": {
             "type": "integer",
             "format": "int64",
             "example": 2592000,
+            "minimum": 3600,
             "description": "Refresh token lifetime in seconds. Must be a positive integer within the configured minimum and maximum and greater than the effective access token lifetime. Not supported for MyQlik clients. Requires the configurable token expiration feature; rejected with `400 Bad Request` otherwise. Defaults to the service default when omitted."
           }
         },
@@ -99780,6 +99817,7 @@
               "value": {
                 "type": "integer",
                 "format": "int64",
+                "minimum": 900,
                 "description": "Positive access token lifetime in seconds."
               }
             },
@@ -99809,6 +99847,7 @@
               "value": {
                 "type": "integer",
                 "format": "int64",
+                "minimum": 3600,
                 "description": "Positive refresh token lifetime in seconds. Must be greater than the access token duration."
               }
             },
