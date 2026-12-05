@@ -852,12 +852,14 @@
           "accessTokenDuration": {
             "type": "integer",
             "format": "int64",
+            "minimum": 900,
             "readOnly": true,
             "description": "Overrides the OAuth client's access token lifetime in seconds for this connection. Only supported for CIMD clients."
           },
           "refreshTokenDuration": {
             "type": "integer",
             "format": "int64",
+            "minimum": 3600,
             "readOnly": true,
             "description": "Overrides the OAuth client's refresh token lifetime in seconds for this connection. Only supported for CIMD clients."
           },
@@ -1321,11 +1323,13 @@
           "accessTokenDuration": {
             "type": "integer",
             "format": "int64",
+            "minimum": 900,
             "description": "Effective access token lifetime in seconds - the configured value, or the default when not configured."
           },
           "refreshTokenDuration": {
             "type": "integer",
             "format": "int64",
+            "minimum": 3600,
             "description": "Effective refresh token lifetime in seconds - the configured value, or the default when not configured."
           },
           "hashedCIMDSecurityFields": {
@@ -1457,12 +1461,14 @@
             "type": "integer",
             "format": "int64",
             "example": 21600,
+            "minimum": 900,
             "description": "Access token lifetime in seconds. Must be a positive integer within the configured minimum and maximum. Requires the configurable token expiration feature; rejected with `400 Bad Request` otherwise. Defaults to the service default when omitted."
           },
           "refreshTokenDuration": {
             "type": "integer",
             "format": "int64",
             "example": 2592000,
+            "minimum": 3600,
             "description": "Refresh token lifetime in seconds. Must be a positive integer within the configured minimum and maximum and greater than the effective access token lifetime. Not supported for MyQlik clients. Requires the configurable token expiration feature; rejected with `400 Bad Request` otherwise. Defaults to the service default when omitted."
           }
         },
@@ -1748,6 +1754,7 @@
               "value": {
                 "type": "integer",
                 "format": "int64",
+                "minimum": 900,
                 "description": "Positive access token lifetime in seconds."
               }
             },
@@ -1777,6 +1784,7 @@
               "value": {
                 "type": "integer",
                 "format": "int64",
+                "minimum": 3600,
                 "description": "Positive refresh token lifetime in seconds. Must be greater than the access token duration."
               }
             },

@@ -984,6 +984,17 @@
                 }
               }
             },
+            "headers": {
+              "link": {
+                "$ref": "#/components/headers/booleanFieldsDeprecationLink"
+              },
+              "sunset": {
+                "$ref": "#/components/headers/booleanFieldsSunset"
+              },
+              "deprecation": {
+                "$ref": "#/components/headers/booleanFieldsDeprecation"
+              }
+            },
             "description": "`OK`"
           },
           "400": {
@@ -1017,6 +1028,9 @@
           },
           {
             "$ref": "#/components/parameters/batchPredictionId"
+          },
+          {
+            "$ref": "#/components/parameters/booleanFieldsApiVersion"
           }
         ],
         "operationId": "getBatchPrediction",
@@ -4104,6 +4118,41 @@
         },
         "description": "Sets which files, file names, and spaces are used to write results of\nbatch predictions (output files) to the catalog.\n\nNote that for predictions based on time series models, `dstShapName`\nand `dstCoordShapName` do not apply and will be ignored if set.\n"
       },
+      "BiasEvaluation": {
+        "type": "object",
+        "properties": {
+          "metrics": {
+            "type": "object",
+            "description": "Per-feature bias metrics. The structure depends on the metric.",
+            "additionalProperties": true
+          },
+          "threshold": {
+            "type": "object",
+            "description": "Threshold configuration keyed by metric.",
+            "additionalProperties": true
+          },
+          "metricToDisplay": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "thresholdRecommendations": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "selectedSensitiveFeatures": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "description": "Bias evaluation results for the sensitive features selected on an experiment version.\n",
+        "additionalProperties": false
+      },
       "BinaryImbalanceSampling": {
         "type": "object",
         "properties": {
@@ -5329,6 +5378,9 @@
             "example": "TargetColumn",
             "description": "The target field in the dataset"
           },
+          "dataBias": {
+            "$ref": "#/components/schemas/BiasEvaluation"
+          },
           "pipeline": {
             "$ref": "#/components/schemas/Pipeline"
           },
@@ -6012,6 +6064,9 @@
           },
           "createdAt": {
             "$ref": "#/components/schemas/CreatedAt"
+          },
+          "modelBias": {
+            "$ref": "#/components/schemas/BiasEvaluation"
           },
           "updatedAt": {
             "$ref": "#/components/schemas/UpdatedAt"
