@@ -1444,13 +1444,15 @@
             "readOnly": true
           },
           "orphan": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "Optional; omitted when not provided, which means unknown (not false). The producer is responsible for setting it. To set an omitted flag via JSON Patch use \"add\" rather than \"replace\"."
           },
           "dataType": {
             "$ref": "#/components/schemas/FieldDataType"
           },
           "nullable": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "Optional; omitted when not provided, which means unknown (not false). The producer is responsible for setting it. To set an omitted flag via JSON Patch use \"add\" rather than \"replace\"."
           },
           "userTags": {
             "type": "array",
@@ -1461,13 +1463,16 @@
             "uniqueItems": true
           },
           "encrypted": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "Optional; omitted when not provided, which means unknown (not false). The producer is responsible for setting it. To set an omitted flag via JSON Patch use \"add\" rather than \"replace\"."
           },
           "sensitive": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "Optional; omitted when not provided, which means unknown (not false). The producer is responsible for setting it. To set an omitted flag via JSON Patch use \"add\" rather than \"replace\"."
           },
           "primaryKey": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "Optional; omitted when not provided, which means unknown (not false). The producer is responsible for setting it. To set an omitted flag via JSON Patch use \"add\" rather than \"replace\"."
           },
           "properties": {
             "type": "object",

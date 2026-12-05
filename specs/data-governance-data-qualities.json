@@ -414,7 +414,7 @@
         "summary": "Assign types to fields",
         "responses": {
           "204": {
-            "description": "The requested field types were assigned successfully. The response body is empty."
+            "description": "The requested types and/or emptyValidity policies were updated successfully. The response body is empty."
           },
           "400": {
             "content": {
@@ -444,7 +444,7 @@
                 }
               }
             },
-            "description": "User does not have access to the resource."
+            "description": "User does not have dataset access or a permission required by the supplied properties: dataquality:update for types, dataquality:configure for dataset or field emptyValidity, or both for a mixed request. No changes are applied.\n"
           },
           "404": {
             "content": {
@@ -477,7 +477,7 @@
             "description": "Requested service is not available."
           }
         },
-        "description": "Assigns a standard or semantic type, an `emptyValidity` policy, or both, to one or more fields in a\ndataset, and/or sets the dataset-level default `emptyValidity`. This is a partial update: only the\nfields and properties included in the request are modified; anything not included keeps its\ncurrent value unchanged.\n",
+        "description": "Assigns a standard or semantic type, an `emptyValidity` policy, or both, to one or more fields in a\ndataset, and/or sets the dataset-level default `emptyValidity`. This is a partial update: only the\nfields and properties included in the request are modified; anything not included keeps its\ncurrent value unchanged.\n\nPermissions depend on the properties supplied in the request. Assigning a type requires\n`dataquality:update`. Setting `emptyValidity` at dataset level or on any field requires\n`dataquality:configure`, including when setting EMPTY or supplying the current value again.\nRequests that only set `emptyValidity` do not require `dataquality:update`. Requests that assign\ntypes and set `emptyValidity` require both permissions. Dataset read access is required in all\ncases. An empty request with no types or policies retains the `dataquality:update` requirement.\nIf any required permission is missing, the entire request is rejected without applying any changes.\n",
         "operationId": "updateFieldsStructures",
         "requestBody": {
           "content": {
@@ -488,7 +488,7 @@
             }
           },
           "required": true,
-          "description": "The `datasetId` of the target dataset and the list of fields to update, each with the standard or\nsemantic type to assign. Only the fields present in this list are affected.\n"
+          "description": "The `datasetId` of the target dataset, an optional dataset-level `emptyValidity`, and the list\nof fields to update with a type, an `emptyValidity` policy, or both. Use an empty `fields` list\nto update only the dataset-level default. Only the supplied properties are modified.\n"
         },
         "x-qlik-stability": "stable",
         "x-qlik-visibility": "public",
@@ -902,7 +902,7 @@
             "items": {
               "$ref": "#/components/schemas/AssignTypeRequest"
             },
-            "description": "List of fields to update with their assigned types."
+            "description": "List of fields to update with a type, an emptyValidity policy, or both. May be empty for a dataset-only update."
           },
           "datasetId": {
             "$ref": "#/components/schemas/DatasetIdType"
