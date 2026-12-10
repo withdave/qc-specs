@@ -3,7 +3,7 @@
   "info": {
     "title": "Qlik Cloud",
     "description": "Consolidated OpenAPI specification for published Qlik Cloud APIs.\n\nSee [withdave/qc-specs](https://github.com/withdave/qc-specs) for detailed configuration steps.\n\n## Authentication\n\nEndpoints on the  path in this collection support authentication via API key or OAuth2. Use API key authentication if you want to get started fast or access content as your interactive user, or OAuth2 Machine-to-Machine authentication for the best security and deeper integration.",
-    "version": "1.0.85",
+    "version": "1.0.86",
     "contact": {
       "name": "Dave Channon",
       "url": "https://github.com/withdave/qc-specs"
@@ -1276,6 +1276,16 @@
             },
             "description": "Forbidden, the requesting JWT does not allow retrieval of Adaptive Cards (error code: OWL-003)."
           },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Errors"
+                }
+              }
+            },
+            "description": "The Followed feed was requested (`tab=followed`) but metric following is not enabled for the tenant."
+          },
           "500": {
             "content": {
               "application/json": {
@@ -1541,6 +1551,20 @@
           },
           {
             "in": "query",
+            "name": "tab",
+            "schema": {
+              "enum": [
+                "explore",
+                "followed"
+              ],
+              "type": "string",
+              "default": "explore"
+            },
+            "required": false,
+            "description": "Selects which feed to return. Defaults to Explore. Followed combines the caller's active metric follows and matches from active filter-follow bundles, then applies supported request filters before ranking by distinct matched bundles plus a metric-follow point."
+          },
+          {
+            "in": "query",
             "name": "timeRangeEnd",
             "schema": {
               "type": "string",
@@ -1585,7 +1609,7 @@
             "description": "JWT containing tenant credentials."
           }
         ],
-        "description": "Retrieves Adaptive Cards for in-app metrics. Supports fetching a single card by metric ID or multiple cards by a list of metric IDs. Supports filtering by app IDs, measures, dimensions, categories, breakdown dimensions, analysis types, and triggered time range. When filtering by measures, use the `appIds` parameter to scope results to specific apps, as the same measure expression can exist across multiple apps.\n\nWhen called without any filter parameters, only the top-ranked result per metric is returned. When any filtering parameter is supplied (`metricIds`, `dimensions`, `measures`, `appIds`, `breakdowns`, `analysisTypes`, `comparisonPeriods`, `timeRangeStart`, `timeRangeEnd`), ranking is not applied and all matching results are returned.\n",
+        "description": "Retrieves Adaptive Cards for in-app metrics. Supports fetching a single card by metric ID or multiple cards by a list of metric IDs. Supports filtering by app IDs, measures, dimensions, categories, breakdown dimensions, analysis types, and triggered time range. When filtering by measures, use the `appIds` parameter to scope results to specific apps, as the same measure expression can exist across multiple apps.\n\nThe `tab` parameter selects the Explore or Followed feed. It defaults to `explore`; `followed` combines results for metrics the caller actively follows (inactive follows are excluded) with results matching the caller's active filter-follow bundles. Supported request filters other than `metricIds` apply to that combined set. `metricIds` narrows only the followed-metric results to the requested metrics that the caller follows; results matching a filter follow are not narrowed by it, so they are returned whether or not their metric is listed. The `categories`, `glossaryId` and `measureName` filters are parsed but not currently applied; `dimensions`, `measures`, `appIds`, `breakdowns`, `analysisTypes`, `comparisonPeriods`, `timeRangeStart` and `timeRangeEnd` still apply. Within a bundle, values in each facet are ORed and populated facets are ANDed; matching bundles are ORed. Each result scores one point per distinct matching bundle plus one point for a followed-metric match. Results are ordered by score descending, then end time descending and ID descending for stable cursor pagination. Results of every rank are returned, for followed metrics and filter-follow bundles alike; the default `rank <= 1` filter of Explore does not apply. Followed requires the `TLV_1877_DISCOVERY_AGENT_FOLLOW` feature flag; when disabled or absent, `tab=followed` returns 404. Explore remains available regardless of the flag.\n\nWhen called without any filter parameters, only the top-ranked result per metric is returned. When any filtering parameter is supplied (`metricIds`, `dimensions`, `measures`, `appIds`, `breakdowns`, `analysisTypes`, `comparisonPeriods`, `timeRangeStart`, `timeRangeEnd`), ranking is not applied and all matching results are returned.\n",
         "operationId": "getAdaptiveCards",
         "x-qlik-stability": "stable",
         "x-qlik-visibility": "public",
@@ -2901,6 +2925,613 @@
         "x-qlik-tier": {
           "tier": "1",
           "limit": 1000
+        }
+      }
+    },
+    "/api/analytics/reloads": {
+      "get": {
+        "tags": [
+          "reloads"
+        ],
+        "summary": "Find and return reloads",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Reloads"
+                }
+              }
+            },
+            "description": "Expected response to a valid request."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Errors"
+                }
+              }
+            },
+            "description": "Bad request."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Errors"
+                }
+              }
+            },
+            "description": "Unauthorized, JWT invalid or not provided."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Errors"
+                }
+              }
+            },
+            "description": "Forbidden, the requesting JWT does not allow for retrieval of this reload(error code: RELOADS-003)."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Errors"
+                }
+              }
+            },
+            "description": "The specified app could not be found."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Errors"
+                }
+              }
+            },
+            "description": "Internal server error."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Errors"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds to wait before retrying."
+              }
+            },
+            "description": "Service unavailable. The service is draining in-flight reloads before shutdown. Retry after the delay given in the Retry-After header."
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "name": "appId",
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "description": "The UUID formatted string used to search for an app's reload history entries. Required unless the caller is a TenantAdmin, who may omit it to list all reload history in the tenant."
+          },
+          {
+            "in": "query",
+            "name": "filter",
+            "schema": {
+              "type": "string"
+            },
+            "example": "(status eq \"FAILED\" or status eq \"EXCEEDED_LIMIT\") and partial eq \"false\" and type eq \"chronos\"\n",
+            "required": false,
+            "description": "SCIM filter expression used to search for reloads.\nThe filter syntax is defined in RFC 7644 section 3.4.2.2\n\nSupported attributes:\n- status: see #schemas/Status\n- partial: see #schemas/Partial\n- type: see #schemas/Type\n\nSupported operators:\n- eq\n"
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 10,
+              "maximum": 100,
+              "minimum": 1
+            },
+            "required": false,
+            "description": "The maximum number of resources to return for a request. The limit must be an integer between 1 and 100 (inclusive)."
+          },
+          {
+            "in": "query",
+            "name": "log",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            },
+            "required": false,
+            "description": "The boolean value used to include the log field or not, set log=true to include the log field."
+          },
+          {
+            "in": "query",
+            "name": "next",
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "description": "The cursor to the next page of resources. Provide either the next or prev cursor, but not both."
+          },
+          {
+            "in": "query",
+            "name": "partial",
+            "schema": {
+              "type": "boolean"
+            },
+            "required": false,
+            "description": "The boolean value used to search for a reload is partial or not."
+          },
+          {
+            "in": "query",
+            "name": "prev",
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "description": "The cursor to the previous page of resources. Provide either the next or prev cursor, but not both."
+          },
+          {
+            "in": "query",
+            "name": "sort",
+            "schema": {
+              "enum": [
+                "creationTime",
+                "+creationTime",
+                "-creationTime",
+                "status",
+                "+status",
+                "-status",
+                "startTime",
+                "+startTime",
+                "-startTime",
+                "endTime",
+                "+endTime",
+                "-endTime"
+              ],
+              "type": "string",
+              "default": "-creationTime"
+            },
+            "required": false,
+            "description": "The field to sort by, with +/- prefix indicating sort order"
+          },
+          {
+            "in": "header",
+            "name": "Authorization",
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "description": "JWT containing tenant credentials."
+          }
+        ],
+        "description": "Finds and returns the reloads that the user has access to. Without `appId`, `admin.reload:list` is required. With `appId`, either `admin.reload:list` or reload permission on the app is required; `app:reload` for apps in shared or managed spaces, `app.private:reload` for apps in a personal space.",
+        "operationId": "getReloads",
+        "x-qlik-stability": "stable",
+        "x-qlik-visibility": "public",
+        "x-qlik-deprecated": false,
+        "x-qlik-replaces": [
+          {
+            "namespace": "",
+            "uniqueIdentifier": "GET:/v1/reloads"
+          }
+        ],
+        "x-qlik-tier": {
+          "tier": "1",
+          "limit": 1000
+        }
+      },
+      "post": {
+        "tags": [
+          "reloads"
+        ],
+        "summary": "Reload an app",
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Reload"
+                }
+              }
+            },
+            "description": "Expected response to a valid request."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Errors"
+                }
+              }
+            },
+            "description": "Bad request."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Errors"
+                }
+              }
+            },
+            "description": "Unauthorized, JWT invalid or not provided."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Errors"
+                }
+              }
+            },
+            "description": "Forbidden, the requesting JWT does not allow for execution of this reload(error code: RELOADS-003) or the reload frequency quota has been met.(error code: RELOADS-013)."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Errors"
+                }
+              }
+            },
+            "description": "The specified app could not be found."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Errors"
+                }
+              }
+            },
+            "description": "a pending reload request already exists for this app."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Errors"
+                }
+              }
+            },
+            "description": "Internal server error."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Errors"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds to wait before retrying."
+              }
+            },
+            "description": "Service unavailable. The service is draining in-flight reloads before shutdown. Retry after the delay given in the Retry-After header."
+          }
+        },
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Authorization",
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "description": "JWT containing tenant credentials."
+          }
+        ],
+        "description": "Reloads an app specified by an app ID. The reload is queued and executed asynchronously; poll the returned reload for its status. `partial` defaults to `false`.",
+        "operationId": "createReload",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReloadRequest"
+              }
+            }
+          },
+          "required": true,
+          "description": "Request body specifying ID of app to be reloaded."
+        },
+        "x-qlik-stability": "stable",
+        "x-qlik-visibility": "public",
+        "x-qlik-deprecated": false,
+        "x-qlik-replaces": [
+          {
+            "namespace": "",
+            "uniqueIdentifier": "POST:/v1/reloads"
+          }
+        ],
+        "x-qlik-tier": {
+          "tier": "special",
+          "limit": 100
+        }
+      }
+    },
+    "/api/analytics/reloads/{reloadId}": {
+      "get": {
+        "tags": [
+          "reloads"
+        ],
+        "summary": "Get reload record",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Reload"
+                }
+              }
+            },
+            "description": "Expected response to a valid request."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Errors"
+                }
+              }
+            },
+            "description": "Bad request."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Errors"
+                }
+              }
+            },
+            "description": "Unauthorized, JWT invalid or not provided."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Errors"
+                }
+              }
+            },
+            "description": "Forbidden, the requesting JWT does not allow to find or get a reload(error code: RELOADS-003)."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Errors"
+                }
+              }
+            },
+            "description": "Not found."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Errors"
+                }
+              }
+            },
+            "description": "Internal server error."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Errors"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds to wait before retrying."
+              }
+            },
+            "description": "Service unavailable. The service is draining in-flight reloads before shutdown. Retry after the delay given in the Retry-After header."
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "reloadId",
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "description": "The unique identifier of the reload."
+          },
+          {
+            "in": "header",
+            "name": "Authorization",
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "description": "JWT containing tenant credentials."
+          }
+        ],
+        "description": "Finds and returns a reload record. Requires `admin.reload:list`, or reload permission on the reload's app (`app:reload` for shared or managed spaces, `app.private:reload` for a personal space).",
+        "operationId": "getReloadById",
+        "x-qlik-stability": "stable",
+        "x-qlik-visibility": "public",
+        "x-qlik-deprecated": false,
+        "x-qlik-replaces": [
+          {
+            "namespace": "",
+            "uniqueIdentifier": "GET:/v1/reloads/{reloadId}"
+          }
+        ],
+        "x-qlik-tier": {
+          "tier": "1",
+          "limit": 1000
+        }
+      }
+    },
+    "/api/analytics/reloads/{reloadId}/actions/cancel": {
+      "post": {
+        "tags": [
+          "reloads"
+        ],
+        "summary": "Cancel a reload",
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReloadStatus"
+                }
+              }
+            },
+            "headers": {
+              "location": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Location where the result can be retreived"
+              }
+            },
+            "description": "Reload is being cancelled."
+          },
+          "204": {
+            "description": "Reload has been cancelled."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Errors"
+                }
+              }
+            },
+            "description": "Bad request."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Errors"
+                }
+              }
+            },
+            "description": "Unauthorized, JWT invalid or not provided."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Errors"
+                }
+              }
+            },
+            "description": "Forbidden, the requesting JWT does not allow to cancel a reload(error code: RELOADS-003)."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Errors"
+                }
+              }
+            },
+            "description": "The specified reload record could not be found."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Errors"
+                }
+              }
+            },
+            "description": "Reload is not in a cancellable state."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Errors"
+                }
+              }
+            },
+            "description": "Internal server error."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Errors"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds to wait before retrying."
+              }
+            },
+            "description": "Service unavailable. The service is draining in-flight reloads before shutdown. Retry after the delay given in the Retry-After header."
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "reloadId",
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "description": "The unique identifier of the reload."
+          },
+          {
+            "in": "header",
+            "name": "Authorization",
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "description": "JWT containing tenant credentials."
+          }
+        ],
+        "description": "Cancels a reload that is in progress or has been queued. Returns 202 while the cancellation is in progress and 204 once the reload is cancelled. Repeating the request on a reload that is being cancelled returns 202 again, and on a cancelled reload returns 204 again. A reload that has already succeeded or failed returns 409.",
+        "operationId": "cancelReload",
+        "x-qlik-stability": "stable",
+        "x-qlik-visibility": "public",
+        "x-qlik-deprecated": false,
+        "x-qlik-replaces": [
+          {
+            "namespace": "",
+            "uniqueIdentifier": "POST:/v1/reloads/{reloadId}/actions/cancel"
+          }
+        ],
+        "x-qlik-tier": {
+          "tier": "special",
+          "limit": 100
         }
       }
     },
@@ -50179,6 +50810,12 @@
         "x-qlik-stability": "stable",
         "x-qlik-visibility": "public",
         "x-qlik-deprecated": false,
+        "x-qlik-replaced-by": [
+          {
+            "namespace": "analytics",
+            "uniqueIdentifier": "GET:/analytics/reloads"
+          }
+        ],
         "x-qlik-tier": {
           "tier": "1",
           "limit": 1000
@@ -50295,6 +50932,12 @@
         "x-qlik-stability": "stable",
         "x-qlik-visibility": "public",
         "x-qlik-deprecated": false,
+        "x-qlik-replaced-by": [
+          {
+            "namespace": "analytics",
+            "uniqueIdentifier": "POST:/analytics/reloads"
+          }
+        ],
         "x-qlik-tier": {
           "tier": "special",
           "limit": 50
@@ -50411,6 +51054,12 @@
         "x-qlik-stability": "stable",
         "x-qlik-visibility": "public",
         "x-qlik-deprecated": false,
+        "x-qlik-replaced-by": [
+          {
+            "namespace": "analytics",
+            "uniqueIdentifier": "GET:/analytics/reloads/{reloadId}"
+          }
+        ],
         "x-qlik-tier": {
           "tier": "1",
           "limit": 1000
@@ -50540,6 +51189,12 @@
         "x-qlik-stability": "stable",
         "x-qlik-visibility": "public",
         "x-qlik-deprecated": false,
+        "x-qlik-replaced-by": [
+          {
+            "namespace": "analytics",
+            "uniqueIdentifier": "POST:/analytics/reloads/{reloadId}/actions/cancel"
+          }
+        ],
         "x-qlik-tier": {
           "tier": "special",
           "limit": 50
@@ -58736,7 +59391,7 @@
             "description": "Unexpected error."
           }
         },
-        "description": "Creates a tenant in the requested region, linked to the provided license key. You must use a regional OAuth client generated via the [My Qlik portal](https://account.myqlik.qlik.com/account) to call this endpoint. Tenant creation, deactivation, and reactivation requests must be sent to the register endpoint in the relevant Qlik Cloud region, e.g. `https://register.us.qlikcloud.com/api/v1/tenants` if interacting with tenants in the `us` region.",
+        "description": "Creates a tenant in the requested region, linked to the provided license key. Use an organization-level OAuth client created in [Qlik Cloud Console](https://console.qlikcloud.com/admin/oauth) to call this endpoint. Existing region-level OAuth clients remain supported until their removal. Tenant creation, deactivation, and reactivation requests must be sent to the register endpoint in the relevant Qlik Cloud region, e.g. `https://register.us.qlikcloud.com/api/v1/tenants` if interacting with tenants in the `us` region.",
         "operationId": "createTenant",
         "requestBody": {
           "content": {
@@ -59014,7 +59669,7 @@
             "description": "A confirmation string that should match the hostname associated with the tenant resource to be deactivated. Example: unicorn.eu.qlikcloud.com"
           }
         ],
-        "description": "Deactivates a specific tenant. Once deactivated, tenant will be deleted on or after `estimatedPurgeDate`. Tenant can be reactivated using `/v1/tenants/{tenantId}/actions/reactivate` until this date. You must use a regional OAuth client generated via the [My Qlik portal](https://account.myqlik.qlik.com/account) to call this endpoint. Tenant creation, deactivation, and reactivation requests must be sent to the register endpoint in the relevant Qlik Cloud region, e.g. `https://register.us.qlikcloud.com/api/v1/tenants/{tenantId}/actions/deactivate` if interacting with tenants in the `us` region.",
+        "description": "Deactivates a specific tenant. Once deactivated, tenant will be deleted on or after `estimatedPurgeDate`. Tenant can be reactivated using `/v1/tenants/{tenantId}/actions/reactivate` until this date. Use an organization-level OAuth client created in [Qlik Cloud Console](https://console.qlikcloud.com/admin/oauth) to call this endpoint. Existing region-level OAuth clients remain supported until their removal. Tenant creation, deactivation, and reactivation requests must be sent to the register endpoint in the relevant Qlik Cloud region, e.g. `https://register.us.qlikcloud.com/api/v1/tenants/{tenantId}/actions/deactivate` if interacting with tenants in the `us` region.",
         "operationId": "deactivateTenantById",
         "requestBody": {
           "content": {
@@ -59125,7 +59780,7 @@
             "description": "A confirmation string that should match one of the hostnames of the tenant resource to be reactivated. Example: unicorn.eu.qlikcloud.com"
           }
         ],
-        "description": "Reactivates a deactivated tenant. Tenants can be reactivated until the `estimatedPurgeDate` provided at time of deactivation. You must use a regional OAuth client generated via the [My Qlik portal](https://account.myqlik.qlik.com/account) to call this endpoint. Tenant creation, deactivation, and reactivation requests must be sent to the register endpoint in the relevant Qlik Cloud region, e.g. `https://register.us.qlikcloud.com/api/v1/tenants/{tenantId}/actions/reactivate` if interacting with tenants in the `us` region.",
+        "description": "Reactivates a deactivated tenant. Tenants can be reactivated until the `estimatedPurgeDate` provided at time of deactivation. Use an organization-level OAuth client created in [Qlik Cloud Console](https://console.qlikcloud.com/admin/oauth) to call this endpoint. Existing region-level OAuth clients remain supported until their removal. Tenant creation, deactivation, and reactivation requests must be sent to the register endpoint in the relevant Qlik Cloud region, e.g. `https://register.us.qlikcloud.com/api/v1/tenants/{tenantId}/actions/reactivate` if interacting with tenants in the `us` region.",
         "operationId": "reactivateTenantById",
         "requestBody": {
           "content": {
@@ -69165,6 +69820,255 @@
           }
         },
         "description": "An object that defines the properties of ODAG settings to be modified."
+      },
+      "PageLink": {
+        "type": "object",
+        "properties": {
+          "next": {
+            "$ref": "#/components/schemas/Href"
+          },
+          "prev": {
+            "$ref": "#/components/schemas/Href"
+          },
+          "self": {
+            "$ref": "#/components/schemas/Href"
+          }
+        }
+      },
+      "Partial": {
+        "type": "boolean",
+        "example": false,
+        "description": "The boolean value used to present the reload is partial or not."
+      },
+      "Reload": {
+        "type": "object",
+        "required": [
+          "id",
+          "appId",
+          "tenantId",
+          "userId",
+          "type",
+          "status",
+          "creationTime"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "5be59decca62aa00097268a4",
+            "description": "The ID of the reload."
+          },
+          "log": {
+            "type": "string",
+            "example": "ReloadID: 5be59decca62aa00097268a4\\nStarted loading\\n(A detailed script progress log can be downloaded when the reload is finished)\\nApp saved\\nFinished successfully\\n",
+            "description": "The log describing the result of the latest reload execution from the request."
+          },
+          "type": {
+            "$ref": "#/components/schemas/Type"
+          },
+          "appId": {
+            "type": "string",
+            "example": "116dbfae-7fb9-4983-8e23-5ccd8c508722",
+            "description": "The ID of the app."
+          },
+          "links": {
+            "$ref": "#/components/schemas/ReloadLinks"
+          },
+          "status": {
+            "$ref": "#/components/schemas/Status"
+          },
+          "userId": {
+            "type": "string",
+            "example": "FyPG6xWp6prDU6BXQ3g7LY9gWR_YRkkx",
+            "description": "The ID of the user who created the reload."
+          },
+          "weight": {
+            "$ref": "#/components/schemas/Weight"
+          },
+          "endTime": {
+            "type": "string",
+            "example": "2020-11-03T17:00:11.865Z",
+            "description": "The time the reload job finished."
+          },
+          "partial": {
+            "$ref": "#/components/schemas/Partial"
+          },
+          "tenantId": {
+            "type": "string",
+            "example": "efSCcpNYuayTysONkUcE3F80zYQ_LV9w",
+            "description": "The ID of the tenant who owns the reload."
+          },
+          "errorCode": {
+            "type": "string",
+            "example": "EngineConnectionError",
+            "description": "The error code when the status is FAILED."
+          },
+          "startTime": {
+            "type": "string",
+            "example": "2020-11-03T17:00:06.351Z",
+            "description": "The time the reload job was consumed from the queue."
+          },
+          "engineTime": {
+            "type": "string",
+            "example": "2020-11-03T17:00:07.048Z",
+            "description": "The timestamp returned from the Sense engine upon successful reload."
+          },
+          "resourceId": {
+            "$ref": "#/components/schemas/ResourceId"
+          },
+          "creationTime": {
+            "type": "string",
+            "example": "2020-11-03T17:00:00.164Z",
+            "description": "The time the reload job was created."
+          },
+          "errorMessage": {
+            "type": "string",
+            "example": "failed to complete reload: unexpected EOF",
+            "maxLength": 1024,
+            "description": "The error message when the status is FAILED. Plain text without markup or control characters; a longer message is truncated and ends with \"…\"."
+          },
+          "resourceType": {
+            "$ref": "#/components/schemas/ResourceType"
+          }
+        }
+      },
+      "ReloadRequest": {
+        "required": [
+          "appId"
+        ],
+        "properties": {
+          "appId": {
+            "type": "string",
+            "example": "116dbfae-7fb9-4983-8e23-5ccd8c508722",
+            "description": "The ID of the app to be reloaded."
+          },
+          "weight": {
+            "$ref": "#/components/schemas/Weight"
+          },
+          "partial": {
+            "type": "boolean",
+            "example": false,
+            "description": "The boolean value used to present the reload is partial or not"
+          },
+          "variables": {
+            "type": "object",
+            "example": {
+              "var1": "value1",
+              "var2": "value2"
+            },
+            "description": "The variables to be used in the load script. Maximum of 20 variables allowed with a maximum length of 256 characters for each name/value.",
+            "maxProperties": 20,
+            "additionalProperties": {
+              "type": "string",
+              "maxLength": 256
+            }
+          },
+          "resourceId": {
+            "$ref": "#/components/schemas/ResourceId"
+          },
+          "resourceType": {
+            "$ref": "#/components/schemas/ResourceType"
+          }
+        }
+      },
+      "Reloads": {
+        "type": "object",
+        "required": [
+          "data",
+          "links"
+        ],
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Reload"
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/ReloadsLinks"
+          }
+        }
+      },
+      "ReloadStatus": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "enum": [
+              "QUEUED",
+              "RELOADING",
+              "CANCELING",
+              "SUCCEEDED",
+              "FAILED",
+              "CANCELED",
+              "EXCEEDED_LIMIT"
+            ],
+            "type": "string",
+            "example": "RELOADING",
+            "description": "The status of the reload."
+          }
+        }
+      },
+      "ResourceId": {
+        "type": "string",
+        "example": "5be59decca62aa00097268a4",
+        "description": "The String field identifying the specific resource ID within that service"
+      },
+      "ResourceType": {
+        "enum": [
+          "api",
+          "reload-tasks",
+          "tasks",
+          "automate"
+        ],
+        "type": "string",
+        "example": "api",
+        "description": "The String field identifying the service type that triggered the reload, e.g. \"api\""
+      },
+      "SelfLink": {
+        "type": "object",
+        "required": [
+          "self"
+        ],
+        "properties": {
+          "self": {
+            "$ref": "#/components/schemas/Href"
+          }
+        }
+      },
+      "Status": {
+        "enum": [
+          "QUEUED",
+          "RELOADING",
+          "CANCELING",
+          "SUCCEEDED",
+          "FAILED",
+          "CANCELED",
+          "EXCEEDED_LIMIT"
+        ],
+        "type": "string",
+        "example": "FAILED",
+        "description": "The status of the reload. There are seven statuses. `QUEUED`, `RELOADING`, `CANCELING` are the active statuses. `SUCCEEDED`, `FAILED`, `CANCELED`, `EXCEEDED_LIMIT` are the end statuses."
+      },
+      "Type": {
+        "enum": [
+          "hub",
+          "external",
+          "chronos",
+          "automations",
+          "data-refresh",
+          "choreographer"
+        ],
+        "type": "string",
+        "example": "chronos",
+        "description": "What initiated the reload: hub = one-time reload manually triggered in hub, chronos = time based scheduled reload triggered by chronos, external = reload triggered via external API request, automations = reload triggered in automation, data-refresh = reload triggered by refresh of data, choreographer = reload triggered by choreographer."
+      },
+      "Weight": {
+        "type": "integer",
+        "default": 1,
+        "maximum": 10,
+        "minimum": 1,
+        "description": "The weight of the reload for the same tenant. The higher the weight, the sooner the reload will be scheduled relative to other reloads for the same tenant. The personal app will be always set as 1.\n",
+        "x-qlik-stability": "stable",
+        "x-qlik-visibility": "public"
       },
       "api-key-page": {
         "type": "object",
@@ -100929,17 +101833,6 @@
           }
         ]
       },
-      "SelfLink": {
-        "type": "object",
-        "required": [
-          "self"
-        ],
-        "properties": {
-          "self": {
-            "$ref": "#/components/schemas/Href"
-          }
-        }
-      },
       "Task": {
         "type": "object",
         "required": [
@@ -101087,164 +101980,11 @@
           }
         }
       },
-      "Partial": {
-        "type": "boolean",
-        "example": false,
-        "description": "The boolean value used to present the reload is partial or not."
-      },
-      "Reload": {
-        "type": "object",
-        "required": [
-          "id",
-          "appId",
-          "tenantId",
-          "userId",
-          "type",
-          "status",
-          "creationTime"
-        ],
-        "properties": {
-          "id": {
-            "type": "string",
-            "example": "5be59decca62aa00097268a4",
-            "description": "The ID of the reload."
-          },
-          "log": {
-            "type": "string",
-            "example": "ReloadID: 5be59decca62aa00097268a4\\nStarted loading\\n(A detailed script progress log can be downloaded when the reload is finished)\\nApp saved\\nFinished successfully\\n",
-            "description": "The log describing the result of the latest reload execution from the request."
-          },
-          "type": {
-            "$ref": "#/components/schemas/Type"
-          },
-          "appId": {
-            "type": "string",
-            "example": "116dbfae-7fb9-4983-8e23-5ccd8c508722",
-            "description": "The ID of the app."
-          },
-          "links": {
-            "$ref": "#/components/schemas/ReloadLinks"
-          },
-          "status": {
-            "$ref": "#/components/schemas/Status"
-          },
-          "userId": {
-            "type": "string",
-            "example": "FyPG6xWp6prDU6BXQ3g7LY9gWR_YRkkx",
-            "description": "The ID of the user who created the reload."
-          },
-          "weight": {
-            "$ref": "#/components/schemas/Weight"
-          },
-          "endTime": {
-            "type": "string",
-            "example": "2020-11-03T17:00:11.865Z",
-            "description": "The time the reload job finished."
-          },
-          "partial": {
-            "$ref": "#/components/schemas/Partial"
-          },
-          "tenantId": {
-            "type": "string",
-            "example": "efSCcpNYuayTysONkUcE3F80zYQ_LV9w",
-            "description": "The ID of the tenant who owns the reload."
-          },
-          "errorCode": {
-            "type": "string",
-            "example": "EngineConnectionError",
-            "description": "The error code when the status is FAILED."
-          },
-          "startTime": {
-            "type": "string",
-            "example": "2020-11-03T17:00:06.351Z",
-            "description": "The time the reload job was consumed from the queue."
-          },
-          "engineTime": {
-            "type": "string",
-            "example": "2020-11-03T17:00:07.048Z",
-            "description": "The timestamp returned from the Sense engine upon successful reload."
-          },
-          "resourceId": {
-            "$ref": "#/components/schemas/ResourceId"
-          },
-          "creationTime": {
-            "type": "string",
-            "example": "2020-11-03T17:00:00.164Z",
-            "description": "The time the reload job was created."
-          },
-          "errorMessage": {
-            "type": "string",
-            "example": "failed to complete reload: unexpected EOF",
-            "maxLength": 1024,
-            "description": "The error message when the status is FAILED. Plain text without markup or control characters; a longer message is truncated and ends with \"…\"."
-          },
-          "resourceType": {
-            "$ref": "#/components/schemas/ResourceType"
-          }
-        }
-      },
       "ReloadLinks": {
         "type": "object",
         "properties": {
           "self": {
             "$ref": "#/components/schemas/Href"
-          }
-        }
-      },
-      "ReloadRequest": {
-        "required": [
-          "appId"
-        ],
-        "properties": {
-          "appId": {
-            "type": "string",
-            "example": "116dbfae-7fb9-4983-8e23-5ccd8c508722",
-            "description": "The ID of the app to be reloaded."
-          },
-          "weight": {
-            "$ref": "#/components/schemas/Weight"
-          },
-          "partial": {
-            "type": "boolean",
-            "example": false,
-            "description": "The boolean value used to present the reload is partial or not"
-          },
-          "variables": {
-            "type": "object",
-            "example": {
-              "var1": "value1",
-              "var2": "value2"
-            },
-            "description": "The variables to be used in the load script. Maximum of 20 variables allowed with a maximum length of 256 characters for each name/value.",
-            "maxProperties": 20,
-            "additionalProperties": {
-              "type": "string",
-              "maxLength": 256
-            }
-          },
-          "resourceId": {
-            "$ref": "#/components/schemas/ResourceId"
-          },
-          "resourceType": {
-            "$ref": "#/components/schemas/ResourceType"
-          }
-        }
-      },
-      "Reloads": {
-        "type": "object",
-        "required": [
-          "data",
-          "links"
-        ],
-        "properties": {
-          "data": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Reload"
-            }
-          },
-          "links": {
-            "$ref": "#/components/schemas/ReloadsLinks"
           }
         }
       },
@@ -101265,77 +102005,6 @@
             }
           }
         ]
-      },
-      "ReloadStatus": {
-        "type": "object",
-        "properties": {
-          "status": {
-            "enum": [
-              "QUEUED",
-              "RELOADING",
-              "CANCELING",
-              "SUCCEEDED",
-              "FAILED",
-              "CANCELED",
-              "EXCEEDED_LIMIT"
-            ],
-            "type": "string",
-            "example": "RELOADING",
-            "description": "The status of the reload."
-          }
-        }
-      },
-      "ResourceId": {
-        "type": "string",
-        "example": "5be59decca62aa00097268a4",
-        "description": "The String field identifying the specific resource ID within that service"
-      },
-      "ResourceType": {
-        "enum": [
-          "api",
-          "reload-tasks",
-          "tasks",
-          "automate"
-        ],
-        "type": "string",
-        "example": "api",
-        "description": "The String field identifying the service type that triggered the reload, e.g. \"api\""
-      },
-      "Status": {
-        "enum": [
-          "QUEUED",
-          "RELOADING",
-          "CANCELING",
-          "SUCCEEDED",
-          "FAILED",
-          "CANCELED",
-          "EXCEEDED_LIMIT"
-        ],
-        "type": "string",
-        "example": "FAILED",
-        "description": "The status of the reload. There are seven statuses. `QUEUED`, `RELOADING`, `CANCELING` are the active statuses. `SUCCEEDED`, `FAILED`, `CANCELED`, `EXCEEDED_LIMIT` are the end statuses."
-      },
-      "Type": {
-        "enum": [
-          "hub",
-          "external",
-          "chronos",
-          "automations",
-          "data-refresh",
-          "choreographer"
-        ],
-        "type": "string",
-        "example": "chronos",
-        "description": "What initiated the reload: hub = one-time reload manually triggered in hub, chronos = time based scheduled reload triggered by chronos, external = reload triggered via external API request, automations = reload triggered in automation, data-refresh = reload triggered by refresh of data, choreographer = reload triggered by choreographer."
-      },
-      "Weight": {
-        "type": "integer",
-        "default": 1,
-        "maximum": 10,
-        "minimum": 1,
-        "description": "The weight of the reload for the same tenant. The higher the weight, the sooner the reload will be scheduled relative to other reloads for the same tenant. The personal app will be always set as 1.\n",
-        "x-qlik-stability": "stable",
-        "x-qlik-visibility": "public"
       },
       "CreateTemplateRequest": {
         "type": "object",
@@ -101739,7 +102408,7 @@
         "properties": {
           "code": {
             "type": "string",
-            "description": "The unique code for the error\n\n- \"REP-400000\" Bad request. The server could not understand the request due to invalid syntax.\n- \"REP-400008\" Selections error.\n- \"REP-400009\" Maximum 16384 columns limit exceeded. Download data in a visualization can't generate an .xlsx file due to limitations to the number of columns you can download.\n- \"REP-400010\" Maximum 1048566 rows limit exceeded. Download data in a visualization can't generate an .xlsx file due to limitations to the number of rows you can download.\n- \"REP-400011\" The size of the downloaded Excel file exceed 100 MB limit. Download data in a visualization can't generate an .xlsx file due to limitations to the amount of data you can download.\n- \"REP-400015\" Bad request in enigma request. The patch value has invalid JSON format.\n- \"REP-400017\" Static App size exceeded.\n- \"REP-400018\" Excel string length exceeded.\n- \"REP-400020\" Invalid Issuer.\n- \"REP-400024\" Cannot extract claims from JWT.\n- \"REP-400028\" Invalid Tags.\n- \"REP-400029\" Reload Entitlement Limit Reached.\n- \"REP-400035\" Multiple selections detected in a field having OneAndOnlyone attribute.\n- \"REP-400036\" No selection detected in a field having OneAndOnlyone attribute.\n- \"REP-400037\" Max number of images exceeded in a report.\n- \"REP-400038\" Max number of nested levels exceeded in report.\n- \"REP-400039\" Max number of objects exceeded in a report.\n- \"REP-400040\" Max number of templates exceeded in a report.\n- \"REP-400041\" Unsupported dimension type for level tag.\n- \"REP-400050\" Error retrieving outputs.\n- \"REP-400052\" Report Request Aborted from internal error.\n- \"REP-400054\" The number of generated cycle reports exceeds the maximum allowed.\n- \"REP-400055\" Export options not allowed for this object.\n- \"REP-400057\" The sense object has an empty GenericType.\n- \"REP-400102\" Image rendering invalid strategy error on Sense client.\n- \"REP-400240\" Engine Client Global generic closure error\n- \"REP-400260\" Engine Client generic closure error.\n- \"REP-400280\" Engine Client proxy generic closure error.\n- \"REP-401000\" Unauthorized. The client must authenticate itself to get the requested response.\n- \"REP-401001\" Unauthorized, bad JWT.\n- \"REP-403000\" Forbidden. The client does not have access rights to the content.\n- \"REP-403001\" App forbidden, the user does not have read permission on the app.\n- \"REP-403002\" Chart type not supported.\n- \"REP-403019\" Export is not available for app with enabled directQuery feature.\n- \"REP-403025\" No entitlement to perform the operation.\n- \"REP-403026\" No entitlement to perform the operation. Export capability is off.\n- \"REP-403027\" Object without Hypercube or unsupported object type.\n- \"REP-403048\" Forbidden. User does not have permission to export the report (access control usePermission)\n- \"REP-403065\" Forbidden. User does not have permission to read or update the report status or outputs (access control)\n- \"REP-404000\" Not found. The server can not find the requested resource.\n- \"REP-404001\" App not found, the app does not exist or it has been deleted.\n- \"REP-404002\" Chart not found, the chart does not exist or it has been deleted.\n- \"REP-404003\" Sheet not found, the sheet does not exist or it has been deleted or it is unavailable.\n- \"REP-404004\" Story not found, the story does not exist or it has been deleted or it is unavailable.\n- \"REP-409001\" App conflict.\n- \"REP-409021\" Reload timestamp constraint not met.\n- \"REP-409046\" Report aborted due to app reload.\n- \"REP-422030\" Apply variables error.\n- \"REP-422051\" There is no report to produce due to empty dataset or missing fields (the measure/dimension was removed or omitted in Section Access)\n- \"REP-429000\" Too many request. The user has sent too many requests in a given amount of time (\"rate limiting\").\n- \"REP-429012\" Exceeded max session tenant quota. A tenant has opened too many different sessions at the same time.\n- \"REP-429014\" The export could not be completed within the requested deadline.\n- \"REP-429016\" Exceeded max session tenant quota per day.\n- \"REP-429022\" Enigma generic abort.\n- \"REP-400064\" Missing Bookmark \n- \"REP-500000\" Fail to resolve resource.\n- \"REP-500006\" Fail to get report session parameters.\n- \"REP-500014\" The app did not open within 10 minutes.\n- \"REP-500023\" Validate Report Request Tags failure.\n- \"REP-500045\" Failure setting Bookmark timestamp.\n- \"REP-500047\" Error setting GroupState.\n- \"REP-500053\" Unexpected number of generated cycle reports.\n- \"REP-500059\" The App is corrupt.\n- \"REP-500061\" Engine Memory limit reached.\n- \"REP-500062\" Too many resolution attempts for a task.\n- \"REP-500063\" Engine terminated\n- \"REP-500100\" Image rendering generic error on Sense client.\n- \"REP-500101\" Image rendering could not set cookies error on Sense client.\n- \"REP-500103\" Image rendering JS timeout error on Sense client.\n- \"REP-500104\" Image rendering load URL timeout error on Sense client.\n- \"REP-500105\" Image rendering max paint attempts exceeded error on Sense client.\n- \"REP-500106\" Image rendering max JS attempts exceeded error on Sense client.\n- \"REP-500107\" Image rendering render timeout error on Sense client.\n- \"REP-500108\" Image rendering JS failure due to timeout error on Sense client.\n- \"REP-500109\" Image rendering generic JS failure error on Sense client.\n- \"REP-500200\" Report Generator error.\n- \"REP-500240\" Engine Global generic closure error.\n- \"REP-500260\" Engine Websocket generic closure error.\n- \"REP-500280\" Engine proxy generic closure error.\n- \"REP-503001\" Rest Engine Error.\n- \"REP-503005\" Engine unavailable, qix-sessions error no engines available.\n- \"REP-503013\" Session unavailable. The engine session used to create the report is unavailable.\n- \"REP-503060\" Engine Service unavailable.\n"
+            "description": "The unique code for the error\n\n- \"REP-400000\" Bad request. The server could not understand the request due to invalid syntax.\n- \"REP-400008\" Selections error.\n- \"REP-400009\" Maximum 16384 columns limit exceeded. Download data in a visualization can't generate an .xlsx file due to limitations to the number of columns you can download.\n- \"REP-400010\" Maximum 1048566 rows limit exceeded. Download data in a visualization can't generate an .xlsx file due to limitations to the number of rows you can download.\n- \"REP-400011\" The size of the downloaded Excel file exceed 100 MB limit. Download data in a visualization can't generate an .xlsx file due to limitations to the amount of data you can download.\n- \"REP-400015\" Bad request in enigma request. The patch value has invalid JSON format.\n- \"REP-400017\" Static App size exceeded.\n- \"REP-400018\" Excel string length exceeded.\n- \"REP-400020\" Invalid Issuer.\n- \"REP-400024\" Cannot extract claims from JWT.\n- \"REP-400028\" Invalid Tags.\n- \"REP-400029\" Reload Entitlement Limit Reached.\n- \"REP-400035\" Multiple selections detected in a field having OneAndOnlyone attribute.\n- \"REP-400036\" No selection detected in a field having OneAndOnlyone attribute.\n- \"REP-400037\" Max number of images exceeded in a report.\n- \"REP-400038\" Max number of nested levels exceeded in report.\n- \"REP-400039\" Max number of objects exceeded in a report.\n- \"REP-400040\" Max number of templates exceeded in a report.\n- \"REP-400041\" Unsupported dimension type for level tag.\n- \"REP-400050\" Error retrieving outputs.\n- \"REP-400052\" Report Request Aborted from internal error.\n- \"REP-400054\" The number of generated cycle reports exceeds the maximum allowed.\n- \"REP-400055\" Export options not allowed for this object.\n- \"REP-400057\" The sense object has an empty GenericType.\n- \"REP-400102\" Image rendering invalid strategy error on Sense client.\n- \"REP-400110\" Image rendering request rejected: the render parameters are not valid.\n- \"REP-400240\" Engine Client Global generic closure error\n- \"REP-400260\" Engine Client generic closure error.\n- \"REP-400280\" Engine Client proxy generic closure error.\n- \"REP-401000\" Unauthorized. The client must authenticate itself to get the requested response.\n- \"REP-401001\" Unauthorized, bad JWT.\n- \"REP-403000\" Forbidden. The client does not have access rights to the content.\n- \"REP-403001\" App forbidden, the user does not have read permission on the app.\n- \"REP-403002\" Chart type not supported.\n- \"REP-403019\" Export is not available for app with enabled directQuery feature.\n- \"REP-403025\" No entitlement to perform the operation.\n- \"REP-403026\" No entitlement to perform the operation. Export capability is off.\n- \"REP-403027\" Object without Hypercube or unsupported object type.\n- \"REP-403048\" Forbidden. User does not have permission to export the report (access control usePermission)\n- \"REP-403065\" Forbidden. User does not have permission to read or update the report status or outputs (access control)\n- \"REP-404000\" Not found. The server can not find the requested resource.\n- \"REP-404001\" App not found, the app does not exist or it has been deleted.\n- \"REP-404002\" Chart not found, the chart does not exist or it has been deleted.\n- \"REP-404003\" Sheet not found, the sheet does not exist or it has been deleted or it is unavailable.\n- \"REP-404004\" Story not found, the story does not exist or it has been deleted or it is unavailable.\n- \"REP-409001\" App conflict.\n- \"REP-409021\" Reload timestamp constraint not met.\n- \"REP-409046\" Report aborted due to app reload.\n- \"REP-422030\" Apply variables error.\n- \"REP-422051\" There is no report to produce due to empty dataset or missing fields (the measure/dimension was removed or omitted in Section Access)\n- \"REP-429000\" Too many request. The user has sent too many requests in a given amount of time (\"rate limiting\").\n- \"REP-429012\" Exceeded max session tenant quota. A tenant has opened too many different sessions at the same time.\n- \"REP-429014\" The export could not be completed within the requested deadline.\n- \"REP-429016\" Exceeded max session tenant quota per day.\n- \"REP-429022\" Enigma generic abort.\n- \"REP-400064\" Missing Bookmark \n- \"REP-500000\" Fail to resolve resource.\n- \"REP-500006\" Fail to get report session parameters.\n- \"REP-500014\" The app did not open within 10 minutes.\n- \"REP-500023\" Validate Report Request Tags failure.\n- \"REP-500045\" Failure setting Bookmark timestamp.\n- \"REP-500047\" Error setting GroupState.\n- \"REP-500053\" Unexpected number of generated cycle reports.\n- \"REP-500059\" The App is corrupt.\n- \"REP-500061\" Engine Memory limit reached.\n- \"REP-500062\" Too many resolution attempts for a task.\n- \"REP-500063\" Engine terminated\n- \"REP-500066\" qix-sessions rejected the engine session request. The qix-sessions errors (QSS codes) follow in the export errors.\n- \"REP-500100\" Image rendering generic error on Sense client.\n- \"REP-500101\" Image rendering could not set cookies error on Sense client.\n- \"REP-500103\" Image rendering JS timeout error on Sense client.\n- \"REP-500104\" Image rendering load URL timeout error on Sense client.\n- \"REP-500105\" Image rendering max paint attempts exceeded error on Sense client.\n- \"REP-500106\" Image rendering max JS attempts exceeded error on Sense client.\n- \"REP-500107\" Image rendering render timeout error on Sense client.\n- \"REP-500108\" Image rendering JS failure due to timeout error on Sense client.\n- \"REP-500109\" Image rendering generic JS failure error on Sense client.\n- \"REP-500200\" Report Generator error.\n- \"REP-500240\" Engine Global generic closure error.\n- \"REP-500260\" Engine Websocket generic closure error.\n- \"REP-500280\" Engine proxy generic closure error.\n- \"REP-503001\" Rest Engine Error.\n- \"REP-503005\" Engine unavailable, qix-sessions error no engines available.\n- \"REP-503013\" Session unavailable. The engine session used to create the report is unavailable.\n- \"REP-503060\" Engine Service unavailable.\n"
           },
           "meta": {
             "$ref": "#/components/schemas/MetaExportError"
