@@ -1,0 +1,13 @@
+# Redocly lint configuration used by lint-openapi.sh. The built-in "minimal"
+# ruleset includes full structural (schema) validation of the document; rules
+# that catch merge defects are raised to errors.
+extends:
+  - minimal
+rules:
+  struct: error
+  no-unresolved-refs: error
+  path-parameters-defined: error
+  operation-operationId-unique: error
+  operation-parameters-unique: error
+  security-defined: error
+  no-identical-paths: error

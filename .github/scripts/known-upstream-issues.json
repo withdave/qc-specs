@@ -1,0 +1,16 @@
+[
+  {
+    "rule": "path-parameters-defined",
+    "pointer": "#/paths/~1api~1v1~1apps~1{appId}~1reloads~1metadata~1{reloadId}/get/parameters",
+    "source": "apps",
+    "sourcePointer": "#/paths/~1api~1v1~1apps~1{appId}~1reloads~1metadata~1{reloadId}/get/parameters",
+    "reason": "Upstream apps.json uses {reloadId} in the path template without declaring the path parameter."
+  },
+  {
+    "rule": "no-unresolved-refs",
+    "pointer": "#/components/schemas/data-governance-data-contracts_GetExpectationItem/discriminator/mapping/schema",
+    "source": "data-governance-data-contracts",
+    "sourcePointer": "#/components/schemas/GetExpectationItem/discriminator/mapping/schema",
+    "reason": "Upstream data-governance-data-contracts.json maps the discriminator to GetSchemaExpectationItem, which it does not define."
+  }
+]
