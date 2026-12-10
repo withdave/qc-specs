@@ -1,0 +1,96 @@
+name: Validate consolidated spec
+
+on:
+  pull_request:
+    paths:
+      - "specs/**"
+      - "consolidated/**"
+      - ".github/scripts/**"
+      - ".github/workflows/validate-specs.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      statuses: write # dispatched runs report a "validate" commit status
+    env:
+      # get-specs dispatches this workflow on its PR branch, because PRs it
+      # opens with GITHUB_TOKEN do not start pull_request runs. A dispatched
+      # run is not linked to the PR, so it also posts a "validate" commit
+      # status, which the PR shows and branch protection can require (the
+      # same name as this job's check on other PRs).
+      POST_STATUS: ${{ github.event_name == 'workflow_dispatch' }}
+      GH_TOKEN: ${{ github.token }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - name: Report pending status
+        if: env.POST_STATUS == 'true'
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA" \
+            -f state=pending -f context=validate -f target_url="$RUN_URL" \
+            -f description="Validating consolidated spec" > /dev/null
+
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+
+      - name: Install OpenAPI to Postman converter
+        run: npm install -g openapi-to-postmanv2@6.4.6
+
+      - name: Run consolidation and changelog regression tests
+        run: |
+          .github/scripts/tests/test-consolidate.sh
+          .github/scripts/tests/test-changelog.sh
+
+      - name: Check consolidated spec matches the specs it was built from
+        run: |
+          set -euo pipefail
+          regenerated=$(mktemp)
+          rm -f "$regenerated"
+          .github/scripts/consolidate-openapi.sh specs "$regenerated"
+          if ! diff <(jq -S 'del(.info.version)' consolidated/qlik-cloud.json) <(jq -S 'del(.info.version)' "$regenerated") > /dev/null; then
+            echo "ERROR: consolidated/qlik-cloud.json is out of date; run .github/scripts/consolidate-openapi.sh" >&2
+            exit 1
+          fi
+
+      - name: Validate consolidated spec
+        run: .github/scripts/validate-openapi.sh consolidated/qlik-cloud.json
+
+      - name: Lint consolidated spec with Redocly
+        run: .github/scripts/lint-openapi.sh consolidated/qlik-cloud.json
+
+      - name: Convert and check Postman collection
+        run: |
+          .github/scripts/generate-postman.sh consolidated/qlik-cloud.json postman.json
+          .github/scripts/check-postman.sh postman.json consolidated/qlik-cloud.json
+
+      - name: Upload Postman collection
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: postman-collection
+          path: postman.json
+          if-no-files-found: ignore
+
+      - name: Report final status
+        if: always() && env.POST_STATUS == 'true'
+        env:
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          if [ "$JOB_STATUS" = "success" ]; then
+            state=success; description="Consolidated spec is valid"
+          else
+            state=failure; description="Validation ${JOB_STATUS}"
+          fi
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA" \
+            -f state="$state" -f context=validate -f target_url="$RUN_URL" \
+            -f description="$description" > /dev/null

@@ -1,0 +1,73 @@
+{
+  "openapi": "3.0.0",
+  "info": {"title": "alpha", "version": ""},
+  "servers": [{"url": "https://{tenant}.{region}.qlikcloud.com"}],
+  "security": [{"ApiKey": []}],
+  "paths": {
+    "/api/v1/alpha/items": {
+      "get": {
+        "operationId": "listItems",
+        "parameters": [{"$ref": "#/components/parameters/Limit"}],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "headers": {"x-request-id": {"$ref": "#/components/headers/RequestId"}},
+            "content": {"application/json": {
+              "schema": {"type": "array", "items": {"$ref": "#/components/schemas/Filter"}},
+              "examples": {"one": {"$ref": "#/components/examples/FilterExample"}}
+            }},
+            "links": {"self": {"operationId": "getItem", "parameters": {"itemId": "$response.body#/0/id"}}}
+          },
+          "404": {"$ref": "#/components/responses/NotFound"}
+        }
+      }
+    },
+    "/api/v1/alpha/items/{itemId}": {
+      "parameters": [{"$ref": "#/components/parameters/ItemId"}],
+      "get": {
+        "operationId": "getItem",
+        "security": [],
+        "responses": {
+          "200": {"description": "OK", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Shape"}}}},
+          "default": {"$ref": "#/components/responses/NotFound"}
+        }
+      }
+    },
+    "/api/v1/shared": {
+      "get": {
+        "operationId": "getShared",
+        "responses": {"200": {"description": "OK", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Filter/properties/name"}}}}}
+      }
+    },
+    "/login/alpha": {
+      "get": {
+        "operationId": "alphaLogin",
+        "responses": {"200": {"description": "OK"}}
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {"ApiKey": {"type": "apiKey", "in": "header", "name": "x-api-key"}},
+    "schemas": {
+      "Filter": {"type": "object", "required": ["id", "name"], "properties": {"id": {"type": "string"}, "name": {"type": "string"}}},
+      "Errors": {"type": "array", "items": {"$ref": "#/components/schemas/Error"}},
+      "Error": {"type": "object", "properties": {"code": {"type": "string"}}},
+      "Shape": {"oneOf": [{"$ref": "#/components/schemas/Circle"}, {"$ref": "#/components/schemas/Square"}], "discriminator": {"propertyName": "kind"}},
+      "Circle": {"type": "object", "properties": {"kind": {"type": "string"}, "radius": {"type": "number"}}},
+      "Square": {"type": "object", "properties": {"kind": {"type": "string"}, "side": {"type": "number"}}}
+    },
+    "parameters": {
+      "Limit": {"name": "limit", "in": "query", "schema": {"type": "integer", "maximum": 100}},
+      "ItemId": {"name": "itemId", "in": "path", "required": true, "schema": {"type": "string"}}
+    },
+    "responses": {
+      "NotFound": {
+        "description": "Not found",
+        "headers": {"x-request-id": {"$ref": "#/components/headers/RequestId"}},
+        "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Errors"}}}
+      }
+    },
+    "headers": {"RequestId": {"description": "alpha request id", "schema": {"type": "string"}}},
+    "examples": {"FilterExample": {"value": [{"id": "1", "name": "first"}]}}
+  }
+}

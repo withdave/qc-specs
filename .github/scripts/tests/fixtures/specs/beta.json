@@ -1,0 +1,56 @@
+{
+  "openapi": "3.0.0",
+  "info": {"title": "beta", "version": ""},
+  "servers": [{"url": "https://{tenant}.{region}.qlikcloud.com"}],
+  "paths": {
+    "/api/v1/beta/things": {
+      "get": {
+        "operationId": "listItems",
+        "parameters": [{"$ref": "#/components/parameters/Limit"}],
+        "responses": {
+          "200": {"description": "OK", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Filter"}}}},
+          "404": {"$ref": "#/components/responses/NotFound"}
+        }
+      },
+      "post": {
+        "operationId": "getThing",
+        "responses": {"201": {"description": "Created"}}
+      }
+    },
+    "/api/v1/beta/things/copy": {
+      "post": {
+        "operationId": "getThing",
+        "responses": {"201": {"description": "Created"}}
+      }
+    },
+    "/api/v1/shared": {
+      "post": {
+        "operationId": "postShared",
+        "responses": {"201": {"description": "Created", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Errors"}}}}}
+      }
+    },
+    "/oauth/beta/token": {
+      "post": {
+        "operationId": "betaToken",
+        "responses": {"200": {"description": "OK"}}
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Filter": {"type": "object", "properties": {"filter": {"type": "string"}}},
+      "Errors": {"type": "object", "required": ["errors"], "properties": {"errors": {"type": "array", "items": {"type": "object"}}}}
+    },
+    "parameters": {
+      "Limit": {"name": "limit", "in": "query", "schema": {"type": "integer", "maximum": 1000}}
+    },
+    "responses": {
+      "NotFound": {
+        "description": "Beta not found",
+        "headers": {"x-request-id": {"$ref": "#/components/headers/RequestId"}},
+        "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Errors"}}}
+      }
+    },
+    "headers": {"RequestId": {"description": "beta request id", "schema": {"type": "integer"}}}
+  }
+}
