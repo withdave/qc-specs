@@ -188,6 +188,12 @@
         "x-qlik-stability": "stable",
         "x-qlik-visibility": "public",
         "x-qlik-deprecated": false,
+        "x-qlik-replaced-by": [
+          {
+            "namespace": "analytics",
+            "uniqueIdentifier": "GET:/analytics/reloads"
+          }
+        ],
         "x-qlik-tier": {
           "tier": "1",
           "limit": 1000
@@ -304,6 +310,12 @@
         "x-qlik-stability": "stable",
         "x-qlik-visibility": "public",
         "x-qlik-deprecated": false,
+        "x-qlik-replaced-by": [
+          {
+            "namespace": "analytics",
+            "uniqueIdentifier": "POST:/analytics/reloads"
+          }
+        ],
         "x-qlik-tier": {
           "tier": "special",
           "limit": 50
@@ -420,6 +432,12 @@
         "x-qlik-stability": "stable",
         "x-qlik-visibility": "public",
         "x-qlik-deprecated": false,
+        "x-qlik-replaced-by": [
+          {
+            "namespace": "analytics",
+            "uniqueIdentifier": "GET:/analytics/reloads/{reloadId}"
+          }
+        ],
         "x-qlik-tier": {
           "tier": "1",
           "limit": 1000
@@ -549,6 +567,12 @@
         "x-qlik-stability": "stable",
         "x-qlik-visibility": "public",
         "x-qlik-deprecated": false,
+        "x-qlik-replaced-by": [
+          {
+            "namespace": "analytics",
+            "uniqueIdentifier": "POST:/analytics/reloads/{reloadId}/actions/cancel"
+          }
+        ],
         "x-qlik-tier": {
           "tier": "special",
           "limit": 50

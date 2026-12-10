@@ -51,6 +51,16 @@
             },
             "description": "Forbidden, the requesting JWT does not allow retrieval of Adaptive Cards (error code: OWL-003)."
           },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Errors"
+                }
+              }
+            },
+            "description": "The Followed feed was requested (`tab=followed`) but metric following is not enabled for the tenant."
+          },
           "500": {
             "content": {
               "application/json": {
@@ -316,6 +326,20 @@
           },
           {
             "in": "query",
+            "name": "tab",
+            "schema": {
+              "enum": [
+                "explore",
+                "followed"
+              ],
+              "type": "string",
+              "default": "explore"
+            },
+            "required": false,
+            "description": "Selects which feed to return. Defaults to Explore. Followed combines the caller's active metric follows and matches from active filter-follow bundles, then applies supported request filters before ranking by distinct matched bundles plus a metric-follow point."
+          },
+          {
+            "in": "query",
             "name": "timeRangeEnd",
             "schema": {
               "type": "string",
@@ -360,7 +384,7 @@
             "description": "JWT containing tenant credentials."
           }
         ],
-        "description": "Retrieves Adaptive Cards for in-app metrics. Supports fetching a single card by metric ID or multiple cards by a list of metric IDs. Supports filtering by app IDs, measures, dimensions, categories, breakdown dimensions, analysis types, and triggered time range. When filtering by measures, use the `appIds` parameter to scope results to specific apps, as the same measure expression can exist across multiple apps.\n\nWhen called without any filter parameters, only the top-ranked result per metric is returned. When any filtering parameter is supplied (`metricIds`, `dimensions`, `measures`, `appIds`, `breakdowns`, `analysisTypes`, `comparisonPeriods`, `timeRangeStart`, `timeRangeEnd`), ranking is not applied and all matching results are returned.\n",
+        "description": "Retrieves Adaptive Cards for in-app metrics. Supports fetching a single card by metric ID or multiple cards by a list of metric IDs. Supports filtering by app IDs, measures, dimensions, categories, breakdown dimensions, analysis types, and triggered time range. When filtering by measures, use the `appIds` parameter to scope results to specific apps, as the same measure expression can exist across multiple apps.\n\nThe `tab` parameter selects the Explore or Followed feed. It defaults to `explore`; `followed` combines results for metrics the caller actively follows (inactive follows are excluded) with results matching the caller's active filter-follow bundles. Supported request filters other than `metricIds` apply to that combined set. `metricIds` narrows only the followed-metric results to the requested metrics that the caller follows; results matching a filter follow are not narrowed by it, so they are returned whether or not their metric is listed. The `categories`, `glossaryId` and `measureName` filters are parsed but not currently applied; `dimensions`, `measures`, `appIds`, `breakdowns`, `analysisTypes`, `comparisonPeriods`, `timeRangeStart` and `timeRangeEnd` still apply. Within a bundle, values in each facet are ORed and populated facets are ANDed; matching bundles are ORed. Each result scores one point per distinct matching bundle plus one point for a followed-metric match. Results are ordered by score descending, then end time descending and ID descending for stable cursor pagination. Results of every rank are returned, for followed metrics and filter-follow bundles alike; the default `rank <= 1` filter of Explore does not apply. Followed requires the `TLV_1877_DISCOVERY_AGENT_FOLLOW` feature flag; when disabled or absent, `tab=followed` returns 404. Explore remains available regardless of the flag.\n\nWhen called without any filter parameters, only the top-ranked result per metric is returned. When any filtering parameter is supplied (`metricIds`, `dimensions`, `measures`, `appIds`, `breakdowns`, `analysisTypes`, `comparisonPeriods`, `timeRangeStart`, `timeRangeEnd`), ranking is not applied and all matching results are returned.\n",
         "operationId": "getAdaptiveCards",
         "x-qlik-stability": "stable",
         "x-qlik-visibility": "public",
@@ -717,7 +741,11 @@
           "code": {
             "type": "string",
             "example": "OWL-001",
-            "description": "The error code is in the form of 'OWL-xxx', ranges from 'OWL-001' to 'OWL-016'."
+            "description": "The error code is in the form of 'OWL-xxx', ranges from 'OWL-001' to 'OWL-020'."
+          },
+          "meta": {
+            "type": "object",
+            "description": "Structured details of some errors. OWL-020 lists the filters without triggerIds in `invalidFields`."
           },
           "title": {
             "type": "string"
@@ -760,6 +788,25 @@
               "code": "OWL-016",
               "title": "Too many breakdown values.",
               "detail": ""
+            },
+            {
+              "code": "OWL-019",
+              "title": "Trigger is not active.",
+              "detail": "The trigger is inactive. Activate it before requesting an analysis."
+            },
+            {
+              "code": "OWL-020",
+              "meta": {
+                "invalidFields": [
+                  {
+                    "type": "measure",
+                    "appId": "6d3a1c0e-0000-0000-0000-000000000000",
+                    "value": "Revenue"
+                  }
+                ]
+              },
+              "title": "Missing trigger IDs.",
+              "detail": "One or more selected filters have no triggerIds."
             }
           ]
         },
