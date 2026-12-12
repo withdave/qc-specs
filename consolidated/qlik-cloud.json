@@ -3,7 +3,7 @@
   "info": {
     "title": "Qlik Cloud",
     "description": "Consolidated OpenAPI specification for published Qlik Cloud APIs.\n\nSee [withdave/qc-specs](https://github.com/withdave/qc-specs) for detailed configuration steps.\n\n## Authentication\n\nEndpoints on the `/api` path in this collection support authentication via API key or OAuth2. Use API key authentication if you want to get started fast or access content as your interactive user, or OAuth2 Machine-to-Machine authentication for the best security and deeper integration.",
-    "version": "1.0.87",
+    "version": "1.0.88",
     "contact": {
       "name": "Dave Channon",
       "url": "https://github.com/withdave/qc-specs"
@@ -5172,9 +5172,17 @@
             "headers": {},
             "description": "Bad Request"
           },
+          "403": {
+            "headers": {},
+            "description": "Forbidden"
+          },
           "404": {
             "headers": {},
             "description": "Not Found"
+          },
+          "405": {
+            "headers": {},
+            "description": "Method Not Allowed"
           }
         },
         "parameters": [
@@ -49619,7 +49627,7 @@
                 }
               }
             },
-            "description": "The identity provider is temporarily unavailable while refreshing the token, or another refresh for the same session is in progress. Retry later with the same refresh token."
+            "description": "The identity provider is temporarily unavailable while refreshing the token, or another refresh for the same session is in progress (OAUTH-49; retry later with the same refresh token). For QSM authorization-code exchanges, an Intune app protection dependency or configuration failure returns OAUTH-51 with meta.reason (start a new login)."
           }
         },
         "description": "Allows a client to perform an OAuth flow to obtain a token set.",
@@ -59428,9 +59436,12 @@
           },
           "required": true
         },
+        "x-qlik-deprecated": true,
+        "x-qlik-deprecated-version": "2026-11",
+        "x-qlik-deprecated-description": "This endpoint is deprecated. Use Qlik Cloud Console or `POST /api/onboarding/tenants/actions/create-tenant-workflow`. If your subscription does not support these options, keep using this endpoint. No removal date is set.",
         "x-qlik-visibility": "public",
         "x-qlik-stability": "stable",
-        "x-qlik-deprecated": false,
+        "x-qlik-deprecated-sunset": "",
         "x-qlik-tier": {
           "tier": "2",
           "limit": 100
@@ -86149,7 +86160,8 @@
           "INITIALISATION",
           "MANUAL",
           "CATALOG_EVENT",
-          "DATA_QUALITY_EVENT"
+          "DATA_QUALITY_EVENT",
+          "SEMANTIC_TYPE_EVENT"
         ],
         "type": "string",
         "example": "TRUST_SCORE_EVENT",
@@ -86814,6 +86826,27 @@
         },
         "nullable": true
       },
+      "data-governance-data-products_ChangelogImportEntityCounts": {
+        "type": "object",
+        "required": [
+          "created",
+          "updated"
+        ],
+        "properties": {
+          "created": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "description": "Number of entities reported as NEW."
+          },
+          "updated": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "description": "Number of existing entities whose content changed during the import, regardless of report status.\nTable updates include changes to their fields and to catalog dataset or field descriptions.\n"
+          }
+        }
+      },
       "data-governance-data-products_ChangelogOperation": {
         "type": "object",
         "properties": {
@@ -86859,8 +86892,7 @@
                 "description": "value is expected to be null or an array of object if the path is /keyContacts."
               },
               {
-                "nullable": true,
-                "description": "Value is always null if the path is /semanticModel."
+                "$ref": "#/components/schemas/data-governance-data-products_ChangelogSemanticModelImport"
               }
             ]
           },
@@ -86871,12 +86903,38 @@
               "remove",
               "removedFromCatalog",
               "update",
-              "unpublishedFromPipeline"
+              "unpublishedFromPipeline",
+              "ossieSemanticModelImport"
             ],
             "type": "string",
-            "description": "`removedFromCatalog` is a removal applied by the system after a catalog event (dataset updated or\ndeleted), as opposed to `remove`, which is a removal deliberately performed by a user.\n`update` is a partial modification of an existing entity, attributed to the user who made it. It is\napplied when a user synchronizes the semantic model with the dataset schema changes detected in the\ncatalog, applies a Catalog field selection to a table, adds a field to or deletes a field from a table,\nor undoes or redoes one of these changes. It is currently only used with the `/semanticModel/tables`\npath, where the value describes the fields added to and removed from a table, and the new name of the\ntable when it was renamed after its dataset.\n`unpublishedFromPipeline` is a removal applied by the system when \"publish to catalog\" is turned off.\n`add` on `/semanticModel/tables` records tables added to the semantic model by a user; the value is the\narray of the identifiers of the tables created by a single request.\n"
+            "description": "`removedFromCatalog` is a removal applied by the system after a catalog event (dataset updated or\ndeleted), as opposed to `remove`, which is a removal deliberately performed by a user.\n`update` is a partial modification of an existing entity, attributed to the user who made it. It is\napplied when a user synchronizes the semantic model with the dataset schema changes detected in the\ncatalog, applies a Catalog field selection to a table, adds a field to or deletes a field from a table,\nor undoes or redoes one of these changes. It is currently only used with the `/semanticModel/tables`\npath, where the value describes the fields added to and removed from a table, and the new name of the\ntable when it was renamed after its dataset.\n`unpublishedFromPipeline` is a removal applied by the system when \"publish to catalog\" is turned off.\n`add` on `/semanticModel/tables` records tables added to the semantic model by a user; the value is the\narray of the identifiers of the tables created by a single request.\n`ossieSemanticModelImport` on `/semanticModel` records one successful OSSIE import, including imports that\ncreated or updated no entities. It is not used for dry runs or failed imports.\n"
           }
         }
+      },
+      "data-governance-data-products_ChangelogSemanticModelImport": {
+        "type": "object",
+        "nullable": true,
+        "required": [
+          "tables",
+          "relationships",
+          "measures",
+          "dimensions"
+        ],
+        "properties": {
+          "tables": {
+            "$ref": "#/components/schemas/data-governance-data-products_ChangelogImportEntityCounts"
+          },
+          "measures": {
+            "$ref": "#/components/schemas/data-governance-data-products_ChangelogImportEntityCounts"
+          },
+          "dimensions": {
+            "$ref": "#/components/schemas/data-governance-data-products_ChangelogImportEntityCounts"
+          },
+          "relationships": {
+            "$ref": "#/components/schemas/data-governance-data-products_ChangelogImportEntityCounts"
+          }
+        },
+        "description": "Counts of tables, relationships, measures, and dimensions created or overwritten in a successful OSSIE import."
       },
       "data-governance-data-products_ChangelogTableUpdate": {
         "type": "object",
@@ -102776,64 +102834,6 @@
           }
         }
       },
-      "ml_ColumnUseCase": {
-        "type": "object",
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/ml_ExperimentUseCaseBase"
-          },
-          {
-            "type": "object",
-            "required": [
-              "dataSourceId"
-            ],
-            "properties": {
-              "targetType": {
-                "enum": [
-                  "COLUMN"
-                ],
-                "type": "string"
-              },
-              "validationOutcome": {
-                "enum": [
-                  "VALIDATED",
-                  "WARNING"
-                ],
-                "type": "string"
-              }
-            },
-            "description": "COLUMN target - dataset-bound; requires dataSourceId and a target-variable entry in questionPath, and constrains validationOutcome to VALIDATED or WARNING."
-          }
-        ],
-        "example": {
-          "entryType": "STATED_GOAL",
-          "targetType": "COLUMN",
-          "validatedAt": "2026-09-04T12:34:56Z",
-          "dataSourceId": "665f1e5f0f26b7b48a0c8d40",
-          "questionPath": [
-            {
-              "answer": "churned",
-              "questionId": "target-variable"
-            },
-            {
-              "answer": "The customer places no order in the next 30 days",
-              "questionId": "target-definition"
-            },
-            {
-              "answer": "next 30 days",
-              "questionId": "horizon"
-            },
-            {
-              "answer": "Retention team intervention planning.",
-              "questionId": "intended-action"
-            }
-          ],
-          "schemaVersion": 1,
-          "predictionGoal": "Predict which customers will place no order in the next 30 days.",
-          "validationOutcome": "VALIDATED"
-        },
-        "description": "Dataset-bound target variant of the validated use case."
-      },
       "ml_CorrId": {
         "type": "string",
         "description": "The ID of a correlated resource of corrType"
@@ -102845,47 +102845,6 @@
         ],
         "type": "string",
         "description": "Types names of correlated resources (batch 'prediction' and\nexperiment_version)\n"
-      },
-      "ml_CostValueProfile": {
-        "type": "object",
-        "properties": {
-          "tier": {
-            "enum": [
-              "QUANTIFIED",
-              "RELATIVE",
-              "DIRECTIONAL",
-              "BALANCED_DEFAULT"
-            ],
-            "type": "string",
-            "example": "RELATIVE",
-            "description": "Precision level of the captured cost and value preferences."
-          },
-          "defaultApplied": {
-            "type": "boolean",
-            "default": false,
-            "description": "Whether Sonar applied the balanced default profile."
-          },
-          "falseNegativeCost": {
-            "type": "string",
-            "example": "Lost renewal opportunity",
-            "maxLength": 1024,
-            "minLength": 1,
-            "description": "User-provided cost or relative weight for false negative outcomes."
-          },
-          "falsePositiveCost": {
-            "type": "string",
-            "example": "Low intervention cost",
-            "maxLength": 1024,
-            "minLength": 1,
-            "description": "User-provided cost or relative weight for false positive outcomes."
-          },
-          "trueNegativeZeroCostAssumption": {
-            "type": "boolean",
-            "default": true,
-            "description": "Whether the validation assumed true negatives have no action cost."
-          }
-        },
-        "additionalProperties": false
       },
       "ml_CreatedAt": {
         "type": "string",
@@ -103457,9 +103416,6 @@
           "spaceId": {
             "$ref": "#/components/schemas/ml_SpaceId"
           },
-          "useCase": {
-            "$ref": "#/components/schemas/ml_ExperimentUseCase"
-          },
           "tenantId": {
             "$ref": "#/components/schemas/ml_TenantId"
           },
@@ -103580,9 +103536,6 @@
                   },
                   "spaceId": {
                     "$ref": "#/components/schemas/ml_SpaceId"
-                  },
-                  "useCase": {
-                    "$ref": "#/components/schemas/ml_ExperimentUseCase"
                   },
                   "description": {
                     "$ref": "#/components/schemas/ml_EntityDescription"
@@ -103774,130 +103727,6 @@
         ],
         "type": "string",
         "description": "Experiment type"
-      },
-      "ml_ExperimentUseCase": {
-        "type": "object",
-        "oneOf": [
-          {
-            "$ref": "#/components/schemas/ml_ColumnUseCase"
-          },
-          {
-            "$ref": "#/components/schemas/ml_SpecificationUseCase"
-          }
-        ],
-        "description": "Validated use case payload, discriminated on targetType into a dataset-bound COLUMN target or a dataset-free SPECIFICATION target.",
-        "discriminator": {
-          "mapping": {
-            "COLUMN": "#/components/schemas/ml_ColumnUseCase",
-            "SPECIFICATION": "#/components/schemas/ml_SpecificationUseCase"
-          },
-          "propertyName": "targetType"
-        }
-      },
-      "ml_ExperimentUseCaseBase": {
-        "type": "object",
-        "required": [
-          "schemaVersion",
-          "targetType",
-          "predictionGoal",
-          "entryType",
-          "validationOutcome",
-          "questionPath",
-          "validatedAt"
-        ],
-        "properties": {
-          "entryType": {
-            "enum": [
-              "SUGGESTION_ROLE",
-              "SUGGESTION_DATASET",
-              "STATED_GOAL",
-              "REUSED_USE_CASE"
-            ],
-            "type": "string",
-            "example": "STATED_GOAL",
-            "description": "How the use case entered validation. SUGGESTION_ROLE - Suggestion Mode from a role or industry. SUGGESTION_DATASET - Suggestion Mode from a dataset schema. STATED_GOAL - the user stated the goal. REUSED_USE_CASE - the user reused a prior use case."
-          },
-          "targetType": {
-            "enum": [
-              "COLUMN",
-              "SPECIFICATION"
-            ],
-            "type": "string",
-            "example": "COLUMN",
-            "description": "Discriminates the confirmed target shape. COLUMN binds the target to a dataset field (dataSourceId set, and a target-variable entry in questionPath). SPECIFICATION is a dataset-free business target (dataSourceId and the target-variable entry omitted). Set whenever a target is confirmed."
-          },
-          "validatedAt": {
-            "type": "string",
-            "format": "date-time",
-            "example": "2026-09-04T12:34:56Z",
-            "description": "Time when Sonar produced the retained use case."
-          },
-          "dataSourceId": {
-            "type": "string",
-            "example": "665f1e5f0f26b7b48a0c8d40",
-            "maxLength": 255,
-            "minLength": 1,
-            "description": "Dataset that owns the target column. Required when targetType is COLUMN; omitted when targetType is SPECIFICATION."
-          },
-          "questionPath": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/ml_UseCaseQuestionAnswer"
-            },
-            "example": [
-              {
-                "answer": "Sales",
-                "questionId": "industry-domain"
-              },
-              {
-                "answer": "Predict customer churn",
-                "questionId": "candidate-use-case"
-              },
-              {
-                "answer": "churned",
-                "questionId": "target-variable"
-              },
-              {
-                "answer": "The customer places no order in the next 30 days",
-                "questionId": "target-definition"
-              },
-              {
-                "answer": "30 days",
-                "questionId": "horizon"
-              }
-            ],
-            "maxItems": 32,
-            "minItems": 1,
-            "description": "Final answer per questionId as of validatedAt (one entry per questionId); does not retain prior answers the user revised during the conversation. It always has a target-definition entry. A COLUMN use case also has a target-variable entry that holds only the column name, and a SPECIFICATION use case has none."
-          },
-          "schemaVersion": {
-            "type": "integer",
-            "example": 1,
-            "minimum": 1,
-            "description": "Version of the use case payload schema."
-          },
-          "predictionGoal": {
-            "type": "string",
-            "example": "Predict which customers will place no order in the next 30 days.",
-            "maxLength": 1024,
-            "minLength": 1,
-            "description": "Specific prediction question validated by Sonar, synthesized once from the final questionPath answers at validatedAt; not recomputed if the conversation later revisits a prior answer."
-          },
-          "costValueProfile": {
-            "$ref": "#/components/schemas/ml_CostValueProfile"
-          },
-          "validationOutcome": {
-            "enum": [
-              "VALIDATED",
-              "WARNING",
-              "CONDITIONALLY_VALIDATED"
-            ],
-            "type": "string",
-            "example": "VALIDATED",
-            "description": "Final validation result, frozen at validatedAt (iteration 1 writes it to the experiment at training start, not at validatedAt). VALIDATED — dataset bound, all checks passed. WARNING — dataset bound, a non-blocking risk was found and the user accepted it; rejecting a warning routes to revise an answer or drop the dataset, and dropping it persists as CONDITIONALLY_VALIDATED, not WARNING. CONDITIONALLY_VALIDATED — no dataset is bound (targetType SPECIFICATION); goal-level checks passed but data-bound checks are deferred to Epic 2."
-          }
-        },
-        "additionalProperties": false
       },
       "ml_ExperimentVersion": {
         "type": "object",
@@ -105845,70 +105674,6 @@
         "description": "Space ID for this entity (empty string for personal space)",
         "x-qlik-filterable": true
       },
-      "ml_SpecificationUseCase": {
-        "type": "object",
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/ml_ExperimentUseCaseBase"
-          },
-          {
-            "not": {
-              "type": "object",
-              "required": [
-                "dataSourceId"
-              ],
-              "description": "A dataset-free target has no dataSourceId."
-            },
-            "type": "object",
-            "properties": {
-              "targetType": {
-                "enum": [
-                  "SPECIFICATION"
-                ],
-                "type": "string"
-              },
-              "validationOutcome": {
-                "enum": [
-                  "CONDITIONALLY_VALIDATED"
-                ],
-                "type": "string"
-              }
-            },
-            "description": "SPECIFICATION target - dataset-free; forbids dataSourceId and a target-variable entry in questionPath, and pins validationOutcome to CONDITIONALLY_VALIDATED."
-          }
-        ],
-        "example": {
-          "entryType": "SUGGESTION_ROLE",
-          "targetType": "SPECIFICATION",
-          "validatedAt": "2026-09-04T12:34:56Z",
-          "questionPath": [
-            {
-              "answer": "Customer success",
-              "questionId": "industry-domain"
-            },
-            {
-              "answer": "Predict customer churn",
-              "questionId": "candidate-use-case"
-            },
-            {
-              "answer": "Customers who place no order within 30 days",
-              "questionId": "target-definition"
-            },
-            {
-              "answer": "next 30 days",
-              "questionId": "horizon"
-            },
-            {
-              "answer": "Retention team intervention planning.",
-              "questionId": "intended-action"
-            }
-          ],
-          "schemaVersion": 1,
-          "predictionGoal": "Predict which customers will place no order in the next 30 days.",
-          "validationOutcome": "CONDITIONALLY_VALIDATED"
-        },
-        "description": "Dataset-free target variant of the validated use case."
-      },
       "ml_TableProfile": {
         "type": "object",
         "required": [
@@ -106004,30 +105769,6 @@
       "ml_UpdatedAt": {
         "type": "string",
         "description": "Timestamp when this was updated"
-      },
-      "ml_UseCaseQuestionAnswer": {
-        "type": "object",
-        "required": [
-          "questionId",
-          "answer"
-        ],
-        "properties": {
-          "answer": {
-            "type": "string",
-            "example": "churned",
-            "maxLength": 1024,
-            "minLength": 1,
-            "description": "User answer captured for the validation prompt."
-          },
-          "questionId": {
-            "type": "string",
-            "example": "target-variable",
-            "maxLength": 64,
-            "minLength": 1,
-            "description": "Stable identifier for the validation prompt."
-          }
-        },
-        "additionalProperties": false
       },
       "notes_ConfigReasonCode": {
         "enum": [
@@ -107456,6 +107197,10 @@
             "type": "string",
             "example": "urn:ietf:params:oauth:client-assertion-type:jwt-bearer",
             "description": "Assertion type for JWT client assertion."
+          },
+          "mobile_app_protection_token": {
+            "type": "string",
+            "description": "Microsoft Entra access token proving Microsoft Intune app protection, sent only by the Qlik Analytics mobile app. Ignored for other clients. When enforcement is enabled, client proof failures return OAUTH-50 (400) and check dependency or configuration failures return OAUTH-51 (503), both with meta.reason."
           }
         }
       },
@@ -116503,6 +116248,131 @@
         },
         "description": "An array of Error objects."
       },
+      "tenant-settings_ContactChannel": {
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "name",
+          "url",
+          "role"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.:@-]{1,100}$"
+          },
+          "url": {
+            "type": "string",
+            "maxLength": 2000,
+            "description": "One of four allowed forms, with a lower-case scheme. https: (no IP address host), mailto: with an address, slack: or msteams: with something after the scheme. Any other scheme is rejected."
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1
+          },
+          "role": {
+            "type": "string",
+            "maxLength": 100,
+            "description": "What to contact them for. May be empty."
+          },
+          "type": {
+            "enum": [
+              "slack",
+              "teams",
+              "url"
+            ],
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "tenant-settings_ContactPerson": {
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "userId",
+          "name",
+          "email",
+          "role"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.:@-]{1,100}$"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1
+          },
+          "role": {
+            "type": "string",
+            "maxLength": 100,
+            "description": "What to contact them for. May be empty."
+          },
+          "type": {
+            "enum": [
+              "person"
+            ],
+            "type": "string"
+          },
+          "email": {
+            "type": "string",
+            "maxLength": 254
+          },
+          "userId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.:@-]{1,100}$"
+          },
+          "picture": {
+            "type": "string",
+            "maxLength": 2000,
+            "description": "An https link to the person's picture."
+          }
+        },
+        "additionalProperties": false
+      },
+      "tenant-settings_ContactYourTeam": {
+        "type": "object",
+        "required": [
+          "enabled",
+          "entries"
+        ],
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "description": "Whether users see the list."
+          },
+          "entries": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/tenant-settings_ContactPerson"
+                },
+                {
+                  "$ref": "#/components/schemas/tenant-settings_ContactChannel"
+                }
+              ]
+            },
+            "maxItems": 20,
+            "description": "In display order. Entry ids must be unique."
+          }
+        },
+        "description": "The Contact your team list, written by tenant admins and read by every user. GET returns null when no list was ever saved, and exactly what was saved afterwards, including an empty list. name, role and email are HTML-sanitized when saved: tags are removed and \"<\" is stored as \"&lt;\", so those fields can come back different from what was sent.",
+        "additionalProperties": false
+      },
+      "tenant-settings_ContactYourTeamNullable": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/tenant-settings_ContactYourTeam"
+          }
+        ],
+        "nullable": true
+      },
       "tenant-settings_CustomizeNoAccess": {
         "type": "object",
         "required": [
@@ -116870,6 +116740,9 @@
       "tenant-settings_TenantSettingsCreateDefinition": {
         "type": "object",
         "properties": {
+          "contactYourTeam": {
+            "$ref": "#/components/schemas/tenant-settings_ContactYourTeam"
+          },
           "customizeNoAccess": {
             "$ref": "#/components/schemas/tenant-settings_CustomizeNoAccess"
           },
@@ -116921,6 +116794,9 @@
           },
           "releaseCadence": {
             "$ref": "#/components/schemas/tenant-settings_ReleaseCadenceConfig"
+          },
+          "contactYourTeam": {
+            "$ref": "#/components/schemas/tenant-settings_ContactYourTeamNullable"
           },
           "customizeNoAccess": {
             "$ref": "#/components/schemas/tenant-settings_CustomizeNoAccess"

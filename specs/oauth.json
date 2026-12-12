@@ -258,7 +258,7 @@
                 }
               }
             },
-            "description": "The identity provider is temporarily unavailable while refreshing the token, or another refresh for the same session is in progress. Retry later with the same refresh token."
+            "description": "The identity provider is temporarily unavailable while refreshing the token, or another refresh for the same session is in progress (OAUTH-49; retry later with the same refresh token). For QSM authorization-code exchanges, an Intune app protection dependency or configuration failure returns OAUTH-51 with meta.reason (start a new login)."
           }
         },
         "description": "Allows a client to perform an OAuth flow to obtain a token set.",
@@ -419,6 +419,10 @@
             "type": "string",
             "example": "urn:ietf:params:oauth:client-assertion-type:jwt-bearer",
             "description": "Assertion type for JWT client assertion."
+          },
+          "mobile_app_protection_token": {
+            "type": "string",
+            "description": "Microsoft Entra access token proving Microsoft Intune app protection, sent only by the Qlik Analytics mobile app. Ignored for other clients. When enforcement is enabled, client proof failures return OAUTH-50 (400) and check dependency or configuration failures return OAUTH-51 (503), both with meta.reason."
           }
         }
       },

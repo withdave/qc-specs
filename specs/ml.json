@@ -4212,64 +4212,6 @@
           }
         }
       },
-      "ColumnUseCase": {
-        "type": "object",
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/ExperimentUseCaseBase"
-          },
-          {
-            "type": "object",
-            "required": [
-              "dataSourceId"
-            ],
-            "properties": {
-              "targetType": {
-                "enum": [
-                  "COLUMN"
-                ],
-                "type": "string"
-              },
-              "validationOutcome": {
-                "enum": [
-                  "VALIDATED",
-                  "WARNING"
-                ],
-                "type": "string"
-              }
-            },
-            "description": "COLUMN target - dataset-bound; requires dataSourceId and a target-variable entry in questionPath, and constrains validationOutcome to VALIDATED or WARNING."
-          }
-        ],
-        "example": {
-          "entryType": "STATED_GOAL",
-          "targetType": "COLUMN",
-          "validatedAt": "2026-09-04T12:34:56Z",
-          "dataSourceId": "665f1e5f0f26b7b48a0c8d40",
-          "questionPath": [
-            {
-              "answer": "churned",
-              "questionId": "target-variable"
-            },
-            {
-              "answer": "The customer places no order in the next 30 days",
-              "questionId": "target-definition"
-            },
-            {
-              "answer": "next 30 days",
-              "questionId": "horizon"
-            },
-            {
-              "answer": "Retention team intervention planning.",
-              "questionId": "intended-action"
-            }
-          ],
-          "schemaVersion": 1,
-          "predictionGoal": "Predict which customers will place no order in the next 30 days.",
-          "validationOutcome": "VALIDATED"
-        },
-        "description": "Dataset-bound target variant of the validated use case."
-      },
       "CorrId": {
         "type": "string",
         "description": "The ID of a correlated resource of corrType"
@@ -4281,47 +4223,6 @@
         ],
         "type": "string",
         "description": "Types names of correlated resources (batch 'prediction' and\nexperiment_version)\n"
-      },
-      "CostValueProfile": {
-        "type": "object",
-        "properties": {
-          "tier": {
-            "enum": [
-              "QUANTIFIED",
-              "RELATIVE",
-              "DIRECTIONAL",
-              "BALANCED_DEFAULT"
-            ],
-            "type": "string",
-            "example": "RELATIVE",
-            "description": "Precision level of the captured cost and value preferences."
-          },
-          "defaultApplied": {
-            "type": "boolean",
-            "default": false,
-            "description": "Whether Sonar applied the balanced default profile."
-          },
-          "falseNegativeCost": {
-            "type": "string",
-            "example": "Lost renewal opportunity",
-            "maxLength": 1024,
-            "minLength": 1,
-            "description": "User-provided cost or relative weight for false negative outcomes."
-          },
-          "falsePositiveCost": {
-            "type": "string",
-            "example": "Low intervention cost",
-            "maxLength": 1024,
-            "minLength": 1,
-            "description": "User-provided cost or relative weight for false positive outcomes."
-          },
-          "trueNegativeZeroCostAssumption": {
-            "type": "boolean",
-            "default": true,
-            "description": "Whether the validation assumed true negatives have no action cost."
-          }
-        },
-        "additionalProperties": false
       },
       "CreatedAt": {
         "type": "string",
@@ -4893,9 +4794,6 @@
           "spaceId": {
             "$ref": "#/components/schemas/SpaceId"
           },
-          "useCase": {
-            "$ref": "#/components/schemas/ExperimentUseCase"
-          },
           "tenantId": {
             "$ref": "#/components/schemas/TenantId"
           },
@@ -5016,9 +4914,6 @@
                   },
                   "spaceId": {
                     "$ref": "#/components/schemas/SpaceId"
-                  },
-                  "useCase": {
-                    "$ref": "#/components/schemas/ExperimentUseCase"
                   },
                   "description": {
                     "$ref": "#/components/schemas/EntityDescription"
@@ -5210,130 +5105,6 @@
         ],
         "type": "string",
         "description": "Experiment type"
-      },
-      "ExperimentUseCase": {
-        "type": "object",
-        "oneOf": [
-          {
-            "$ref": "#/components/schemas/ColumnUseCase"
-          },
-          {
-            "$ref": "#/components/schemas/SpecificationUseCase"
-          }
-        ],
-        "description": "Validated use case payload, discriminated on targetType into a dataset-bound COLUMN target or a dataset-free SPECIFICATION target.",
-        "discriminator": {
-          "mapping": {
-            "COLUMN": "#/components/schemas/ColumnUseCase",
-            "SPECIFICATION": "#/components/schemas/SpecificationUseCase"
-          },
-          "propertyName": "targetType"
-        }
-      },
-      "ExperimentUseCaseBase": {
-        "type": "object",
-        "required": [
-          "schemaVersion",
-          "targetType",
-          "predictionGoal",
-          "entryType",
-          "validationOutcome",
-          "questionPath",
-          "validatedAt"
-        ],
-        "properties": {
-          "entryType": {
-            "enum": [
-              "SUGGESTION_ROLE",
-              "SUGGESTION_DATASET",
-              "STATED_GOAL",
-              "REUSED_USE_CASE"
-            ],
-            "type": "string",
-            "example": "STATED_GOAL",
-            "description": "How the use case entered validation. SUGGESTION_ROLE - Suggestion Mode from a role or industry. SUGGESTION_DATASET - Suggestion Mode from a dataset schema. STATED_GOAL - the user stated the goal. REUSED_USE_CASE - the user reused a prior use case."
-          },
-          "targetType": {
-            "enum": [
-              "COLUMN",
-              "SPECIFICATION"
-            ],
-            "type": "string",
-            "example": "COLUMN",
-            "description": "Discriminates the confirmed target shape. COLUMN binds the target to a dataset field (dataSourceId set, and a target-variable entry in questionPath). SPECIFICATION is a dataset-free business target (dataSourceId and the target-variable entry omitted). Set whenever a target is confirmed."
-          },
-          "validatedAt": {
-            "type": "string",
-            "format": "date-time",
-            "example": "2026-09-04T12:34:56Z",
-            "description": "Time when Sonar produced the retained use case."
-          },
-          "dataSourceId": {
-            "type": "string",
-            "example": "665f1e5f0f26b7b48a0c8d40",
-            "maxLength": 255,
-            "minLength": 1,
-            "description": "Dataset that owns the target column. Required when targetType is COLUMN; omitted when targetType is SPECIFICATION."
-          },
-          "questionPath": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/UseCaseQuestionAnswer"
-            },
-            "example": [
-              {
-                "answer": "Sales",
-                "questionId": "industry-domain"
-              },
-              {
-                "answer": "Predict customer churn",
-                "questionId": "candidate-use-case"
-              },
-              {
-                "answer": "churned",
-                "questionId": "target-variable"
-              },
-              {
-                "answer": "The customer places no order in the next 30 days",
-                "questionId": "target-definition"
-              },
-              {
-                "answer": "30 days",
-                "questionId": "horizon"
-              }
-            ],
-            "maxItems": 32,
-            "minItems": 1,
-            "description": "Final answer per questionId as of validatedAt (one entry per questionId); does not retain prior answers the user revised during the conversation. It always has a target-definition entry. A COLUMN use case also has a target-variable entry that holds only the column name, and a SPECIFICATION use case has none."
-          },
-          "schemaVersion": {
-            "type": "integer",
-            "example": 1,
-            "minimum": 1,
-            "description": "Version of the use case payload schema."
-          },
-          "predictionGoal": {
-            "type": "string",
-            "example": "Predict which customers will place no order in the next 30 days.",
-            "maxLength": 1024,
-            "minLength": 1,
-            "description": "Specific prediction question validated by Sonar, synthesized once from the final questionPath answers at validatedAt; not recomputed if the conversation later revisits a prior answer."
-          },
-          "costValueProfile": {
-            "$ref": "#/components/schemas/CostValueProfile"
-          },
-          "validationOutcome": {
-            "enum": [
-              "VALIDATED",
-              "WARNING",
-              "CONDITIONALLY_VALIDATED"
-            ],
-            "type": "string",
-            "example": "VALIDATED",
-            "description": "Final validation result, frozen at validatedAt (iteration 1 writes it to the experiment at training start, not at validatedAt). VALIDATED — dataset bound, all checks passed. WARNING — dataset bound, a non-blocking risk was found and the user accepted it; rejecting a warning routes to revise an answer or drop the dataset, and dropping it persists as CONDITIONALLY_VALIDATED, not WARNING. CONDITIONALLY_VALIDATED — no dataset is bound (targetType SPECIFICATION); goal-level checks passed but data-bound checks are deferred to Epic 2."
-          }
-        },
-        "additionalProperties": false
       },
       "ExperimentVersion": {
         "type": "object",
@@ -7281,70 +7052,6 @@
         "description": "Space ID for this entity (empty string for personal space)",
         "x-qlik-filterable": true
       },
-      "SpecificationUseCase": {
-        "type": "object",
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/ExperimentUseCaseBase"
-          },
-          {
-            "not": {
-              "type": "object",
-              "required": [
-                "dataSourceId"
-              ],
-              "description": "A dataset-free target has no dataSourceId."
-            },
-            "type": "object",
-            "properties": {
-              "targetType": {
-                "enum": [
-                  "SPECIFICATION"
-                ],
-                "type": "string"
-              },
-              "validationOutcome": {
-                "enum": [
-                  "CONDITIONALLY_VALIDATED"
-                ],
-                "type": "string"
-              }
-            },
-            "description": "SPECIFICATION target - dataset-free; forbids dataSourceId and a target-variable entry in questionPath, and pins validationOutcome to CONDITIONALLY_VALIDATED."
-          }
-        ],
-        "example": {
-          "entryType": "SUGGESTION_ROLE",
-          "targetType": "SPECIFICATION",
-          "validatedAt": "2026-09-04T12:34:56Z",
-          "questionPath": [
-            {
-              "answer": "Customer success",
-              "questionId": "industry-domain"
-            },
-            {
-              "answer": "Predict customer churn",
-              "questionId": "candidate-use-case"
-            },
-            {
-              "answer": "Customers who place no order within 30 days",
-              "questionId": "target-definition"
-            },
-            {
-              "answer": "next 30 days",
-              "questionId": "horizon"
-            },
-            {
-              "answer": "Retention team intervention planning.",
-              "questionId": "intended-action"
-            }
-          ],
-          "schemaVersion": 1,
-          "predictionGoal": "Predict which customers will place no order in the next 30 days.",
-          "validationOutcome": "CONDITIONALLY_VALIDATED"
-        },
-        "description": "Dataset-free target variant of the validated use case."
-      },
       "TableProfile": {
         "type": "object",
         "required": [
@@ -7440,30 +7147,6 @@
       "UpdatedAt": {
         "type": "string",
         "description": "Timestamp when this was updated"
-      },
-      "UseCaseQuestionAnswer": {
-        "type": "object",
-        "required": [
-          "questionId",
-          "answer"
-        ],
-        "properties": {
-          "answer": {
-            "type": "string",
-            "example": "churned",
-            "maxLength": 1024,
-            "minLength": 1,
-            "description": "User answer captured for the validation prompt."
-          },
-          "questionId": {
-            "type": "string",
-            "example": "target-variable",
-            "maxLength": 64,
-            "minLength": 1,
-            "description": "Stable identifier for the validation prompt."
-          }
-        },
-        "additionalProperties": false
       }
     }
   },
