@@ -1286,6 +1286,27 @@
         },
         "nullable": true
       },
+      "ChangelogImportEntityCounts": {
+        "type": "object",
+        "required": [
+          "created",
+          "updated"
+        ],
+        "properties": {
+          "created": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "description": "Number of entities reported as NEW."
+          },
+          "updated": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "description": "Number of existing entities whose content changed during the import, regardless of report status.\nTable updates include changes to their fields and to catalog dataset or field descriptions.\n"
+          }
+        }
+      },
       "ChangelogOperation": {
         "type": "object",
         "properties": {
@@ -1331,8 +1352,7 @@
                 "description": "value is expected to be null or an array of object if the path is /keyContacts."
               },
               {
-                "nullable": true,
-                "description": "Value is always null if the path is /semanticModel."
+                "$ref": "#/components/schemas/ChangelogSemanticModelImport"
               }
             ]
           },
@@ -1343,12 +1363,38 @@
               "remove",
               "removedFromCatalog",
               "update",
-              "unpublishedFromPipeline"
+              "unpublishedFromPipeline",
+              "ossieSemanticModelImport"
             ],
             "type": "string",
-            "description": "`removedFromCatalog` is a removal applied by the system after a catalog event (dataset updated or\ndeleted), as opposed to `remove`, which is a removal deliberately performed by a user.\n`update` is a partial modification of an existing entity, attributed to the user who made it. It is\napplied when a user synchronizes the semantic model with the dataset schema changes detected in the\ncatalog, applies a Catalog field selection to a table, adds a field to or deletes a field from a table,\nor undoes or redoes one of these changes. It is currently only used with the `/semanticModel/tables`\npath, where the value describes the fields added to and removed from a table, and the new name of the\ntable when it was renamed after its dataset.\n`unpublishedFromPipeline` is a removal applied by the system when \"publish to catalog\" is turned off.\n`add` on `/semanticModel/tables` records tables added to the semantic model by a user; the value is the\narray of the identifiers of the tables created by a single request.\n"
+            "description": "`removedFromCatalog` is a removal applied by the system after a catalog event (dataset updated or\ndeleted), as opposed to `remove`, which is a removal deliberately performed by a user.\n`update` is a partial modification of an existing entity, attributed to the user who made it. It is\napplied when a user synchronizes the semantic model with the dataset schema changes detected in the\ncatalog, applies a Catalog field selection to a table, adds a field to or deletes a field from a table,\nor undoes or redoes one of these changes. It is currently only used with the `/semanticModel/tables`\npath, where the value describes the fields added to and removed from a table, and the new name of the\ntable when it was renamed after its dataset.\n`unpublishedFromPipeline` is a removal applied by the system when \"publish to catalog\" is turned off.\n`add` on `/semanticModel/tables` records tables added to the semantic model by a user; the value is the\narray of the identifiers of the tables created by a single request.\n`ossieSemanticModelImport` on `/semanticModel` records one successful OSSIE import, including imports that\ncreated or updated no entities. It is not used for dry runs or failed imports.\n"
           }
         }
+      },
+      "ChangelogSemanticModelImport": {
+        "type": "object",
+        "nullable": true,
+        "required": [
+          "tables",
+          "relationships",
+          "measures",
+          "dimensions"
+        ],
+        "properties": {
+          "tables": {
+            "$ref": "#/components/schemas/ChangelogImportEntityCounts"
+          },
+          "measures": {
+            "$ref": "#/components/schemas/ChangelogImportEntityCounts"
+          },
+          "dimensions": {
+            "$ref": "#/components/schemas/ChangelogImportEntityCounts"
+          },
+          "relationships": {
+            "$ref": "#/components/schemas/ChangelogImportEntityCounts"
+          }
+        },
+        "description": "Counts of tables, relationships, measures, and dimensions created or overwritten in a successful OSSIE import."
       },
       "ChangelogTableUpdate": {
         "type": "object",

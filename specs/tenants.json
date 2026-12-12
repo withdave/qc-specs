@@ -124,9 +124,12 @@
           },
           "required": true
         },
+        "x-qlik-deprecated": true,
+        "x-qlik-deprecated-version": "2026-11",
+        "x-qlik-deprecated-description": "This endpoint is deprecated. Use Qlik Cloud Console or `POST /api/onboarding/tenants/actions/create-tenant-workflow`. If your subscription does not support these options, keep using this endpoint. No removal date is set.",
         "x-qlik-visibility": "public",
         "x-qlik-stability": "stable",
-        "x-qlik-deprecated": false,
+        "x-qlik-deprecated-sunset": "",
         "x-qlik-tier": {
           "tier": "2",
           "limit": 100

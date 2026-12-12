@@ -445,6 +445,131 @@
       }
     },
     "schemas": {
+      "ContactChannel": {
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "name",
+          "url",
+          "role"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.:@-]{1,100}$"
+          },
+          "url": {
+            "type": "string",
+            "maxLength": 2000,
+            "description": "One of four allowed forms, with a lower-case scheme. https: (no IP address host), mailto: with an address, slack: or msteams: with something after the scheme. Any other scheme is rejected."
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1
+          },
+          "role": {
+            "type": "string",
+            "maxLength": 100,
+            "description": "What to contact them for. May be empty."
+          },
+          "type": {
+            "enum": [
+              "slack",
+              "teams",
+              "url"
+            ],
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ContactPerson": {
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "userId",
+          "name",
+          "email",
+          "role"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.:@-]{1,100}$"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1
+          },
+          "role": {
+            "type": "string",
+            "maxLength": 100,
+            "description": "What to contact them for. May be empty."
+          },
+          "type": {
+            "enum": [
+              "person"
+            ],
+            "type": "string"
+          },
+          "email": {
+            "type": "string",
+            "maxLength": 254
+          },
+          "userId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.:@-]{1,100}$"
+          },
+          "picture": {
+            "type": "string",
+            "maxLength": 2000,
+            "description": "An https link to the person's picture."
+          }
+        },
+        "additionalProperties": false
+      },
+      "ContactYourTeam": {
+        "type": "object",
+        "required": [
+          "enabled",
+          "entries"
+        ],
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "description": "Whether users see the list."
+          },
+          "entries": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/ContactPerson"
+                },
+                {
+                  "$ref": "#/components/schemas/ContactChannel"
+                }
+              ]
+            },
+            "maxItems": 20,
+            "description": "In display order. Entry ids must be unique."
+          }
+        },
+        "description": "The Contact your team list, written by tenant admins and read by every user. GET returns null when no list was ever saved, and exactly what was saved afterwards, including an empty list. name, role and email are HTML-sanitized when saved: tags are removed and \"<\" is stored as \"&lt;\", so those fields can come back different from what was sent.",
+        "additionalProperties": false
+      },
+      "ContactYourTeamNullable": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ContactYourTeam"
+          }
+        ],
+        "nullable": true
+      },
       "CustomizeNoAccess": {
         "type": "object",
         "required": [
@@ -812,6 +937,9 @@
       "TenantSettingsCreateDefinition": {
         "type": "object",
         "properties": {
+          "contactYourTeam": {
+            "$ref": "#/components/schemas/ContactYourTeam"
+          },
           "customizeNoAccess": {
             "$ref": "#/components/schemas/CustomizeNoAccess"
           },
@@ -863,6 +991,9 @@
           },
           "releaseCadence": {
             "$ref": "#/components/schemas/ReleaseCadenceConfig"
+          },
+          "contactYourTeam": {
+            "$ref": "#/components/schemas/ContactYourTeamNullable"
           },
           "customizeNoAccess": {
             "$ref": "#/components/schemas/CustomizeNoAccess"
