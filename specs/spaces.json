@@ -1759,7 +1759,7 @@
             "items": {
               "$ref": "#/components/schemas/RoleType"
             },
-            "description": "The roles assigned to a user or group. Must not be empty."
+            "description": "The built-in or custom role names assigned to a user, group or bot, preserving stored casing. Must not be empty."
           },
           "spaceId": {
             "type": "string",
@@ -2007,20 +2007,33 @@
         }
       },
       "RoleType": {
-        "enum": [
-          "consumer",
-          "contributor",
-          "dataconsumer",
-          "datapreview",
-          "facilitator",
-          "operator",
-          "producer",
-          "publisher",
-          "basicconsumer",
-          "codeveloper"
+        "anyOf": [
+          {
+            "enum": [
+              "consumer",
+              "contributor",
+              "dataconsumer",
+              "datapreview",
+              "facilitator",
+              "operator",
+              "producer",
+              "publisher",
+              "basicconsumer",
+              "codeveloper"
+            ],
+            "type": "string",
+            "example": "consumer",
+            "description": "A built-in space role name."
+          },
+          {
+            "type": "string",
+            "example": "projectreviewer",
+            "maxLength": 255,
+            "description": "A space role name, including tenant-defined names."
+          }
         ],
-        "type": "string",
-        "description": "Supported roles by space type:\n- Shared: codeveloper, consumer, dataconsumer, facilitator, producer\n- Managed: consumer, contributor, dataconsumer, facilitator, publisher, basicconsumer\n- Data: consumer, dataconsumer, datapreview, facilitator, operator, producer, publisher\n"
+        "example": "consumer",
+        "description": "The name of a space role. Built-in roles by space type are listed below; tenants can\nalso create custom space roles, so clients must accept any role name.\n- Shared: codeveloper, consumer, dataconsumer, facilitator, producer\n- Managed: consumer, contributor, dataconsumer, facilitator, publisher, basicconsumer\n- Data: consumer, dataconsumer, datapreview, facilitator, operator, producer, publisher\n"
       },
       "Share": {
         "required": [
@@ -2193,13 +2206,27 @@
         }
       },
       "ShareRoleType": {
-        "enum": [
-          "consumer",
-          "contributor",
-          "basicconsumer"
+        "anyOf": [
+          {
+            "enum": [
+              "basicconsumer",
+              "basicproducer",
+              "consumer",
+              "contributor",
+              "producer"
+            ],
+            "type": "string",
+            "example": "consumer",
+            "description": "A currently supported share role name."
+          },
+          {
+            "type": "string",
+            "example": "consumer",
+            "description": "An open string for forward compatibility with future share role names."
+          }
         ],
-        "type": "string",
-        "description": "The roles for the space share. Supported roles by space type:\n- Shared: consumer\n- Managed: basicconsumer, consumer, contributor\n"
+        "example": "consumer",
+        "description": "The name of a share role. Clients should tolerate unfamiliar role names in responses.\nFor create and update requests, only the listed roles for the space and resource type\nare supported. Tenant-defined space roles are not valid share roles.\n- App shares in Shared spaces: consumer\n- App shares in Managed spaces: basicconsumer, consumer, contributor\n- Note shares in Shared and Managed spaces: basicconsumer, basicproducer, consumer, producer\n"
       },
       "Shares": {
         "type": "object",

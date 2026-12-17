@@ -3,7 +3,7 @@
   "info": {
     "title": "Qlik Cloud",
     "description": "Consolidated OpenAPI specification for published Qlik Cloud APIs.\n\nSee [withdave/qc-specs](https://github.com/withdave/qc-specs) for detailed configuration steps.\n\n## Authentication\n\nEndpoints on the `/api` path in this collection support authentication via API key or OAuth2. Use API key authentication if you want to get started fast or access content as your interactive user, or OAuth2 Machine-to-Machine authentication for the best security and deeper integration.",
-    "version": "1.0.88",
+    "version": "1.0.89",
     "contact": {
       "name": "Dave Channon",
       "url": "https://github.com/withdave/qc-specs"
@@ -27847,6 +27847,617 @@
         "x-qlik-tier": {
           "tier": "2",
           "limit": 100
+        }
+      }
+    },
+    "/api/data-governance/data-quality-rules/mappings": {
+      "get": {
+        "tags": [
+          "mappings"
+        ],
+        "summary": "List mappings for an entity",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-governance-data-quality-rules_ListMappingsResponse"
+                }
+              }
+            },
+            "description": "The list of Mappings applied to the target entity."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-governance-data-quality-rules_ErrorResponse"
+                }
+              }
+            },
+            "description": "The request is in incorrect format. Returned when `sort` has a value other than\n`+ruleId` or `-ruleId`, when `filter` is not a supported `field eq \"<fieldName>\"`\npredicate, or when `fields` names an unknown property.\n"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-governance-data-quality-rules_ErrorResponse"
+                }
+              }
+            },
+            "description": "User does not have valid authentication credentials."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-governance-data-quality-rules_ErrorResponse"
+                }
+              }
+            },
+            "description": "User does not have read access to the target entity identified by `targetEntityId` and `targetEntityType`: for `dataset`, the caller lacks `dataset:read` on that dataset (checked via Catalog); for `sprint`, the caller lacks read access to that sprint (checked via Stewardship).\n"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-governance-data-quality-rules_ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource does not exist."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-governance-data-quality-rules_ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-governance-data-quality-rules_ErrorResponse"
+                }
+              }
+            },
+            "description": "Requested service is not available."
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/data-governance-data-quality-rules_TargetEntityIdInQuery"
+          },
+          {
+            "$ref": "#/components/parameters/data-governance-data-quality-rules_TargetEntityTypeInQuery"
+          },
+          {
+            "$ref": "#/components/parameters/data-governance-data-quality-rules_PageOptionalInQuery"
+          },
+          {
+            "$ref": "#/components/parameters/data-governance-data-quality-rules_RuleIdSortOptionalInQuery"
+          },
+          {
+            "$ref": "#/components/parameters/data-governance-data-quality-rules_LimitOptionalInQuery"
+          },
+          {
+            "$ref": "#/components/parameters/data-governance-data-quality-rules_FieldsOptionalInQuery"
+          },
+          {
+            "$ref": "#/components/parameters/data-governance-data-quality-rules_FilterOptionalInQuery"
+          }
+        ],
+        "description": "Lists the Mappings applied to the target entity identified by `targetEntityId` and\n`targetEntityType`.\n\nRead access to the target entity is required: the dataset for `targetEntityType=dataset`,\nor the sprint for `targetEntityType=sprint`. Read access to each associated rule is not\nrequired to list its mappings on that entity.\n\n`filter` supports a single equality predicate on `field` using the Qlik filter grammar\n`field eq \"<fieldName>\"` (single or double quotes); only mappings that bind a rule parameter\nto that dataset field (a `FIELD`-type mapping item whose value equals `<fieldName>`) are\nreturned. Any other `filter` expression is rejected with `400`.\n\n`fields` is a comma-delimited list of top-level properties to keep on each returned item\n(for example `fields=id,ruleId,mappings`). Unselected properties are omitted from the\nresponse; unknown field names are rejected with `400`. Nested paths are not supported.\n",
+        "operationId": "data-governance-data-quality-rules_listMappings",
+        "x-qlik-stability": "stable",
+        "x-qlik-visibility": "public",
+        "x-qlik-deprecated": false,
+        "x-qlik-tier": {
+          "tier": "1",
+          "limit": 1000
+        }
+      }
+    },
+    "/api/data-governance/data-quality-rules/rules": {
+      "post": {
+        "tags": [
+          "rules"
+        ],
+        "summary": "Create a new Data Quality Rule",
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-governance-data-quality-rules_RuleResponse"
+                }
+              }
+            },
+            "description": "The Data Quality Rule was created."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-governance-data-quality-rules_ErrorResponse"
+                }
+              }
+            },
+            "description": "The request is in incorrect format. Returned when validation fails, including when an\n`expr_*` operator inside `ruleLogic` is not supported or has the wrong number\nof arguments.\n"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-governance-data-quality-rules_ErrorResponse"
+                }
+              }
+            },
+            "description": "User does not have valid authentication credentials."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-governance-data-quality-rules_ErrorResponse"
+                }
+              }
+            },
+            "description": "User does not have access to the resource."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-governance-data-quality-rules_ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource does not exist."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-governance-data-quality-rules_ErrorResponse"
+                }
+              }
+            },
+            "description": "The input request conflicts with the current state of the resource."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-governance-data-quality-rules_ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-governance-data-quality-rules_ErrorResponse"
+                }
+              }
+            },
+            "description": "Requested service is not available."
+          }
+        },
+        "description": "Creates a Data Quality Rule from a JsonLogic definition. `name` and `ruleLogic` are\nrequired; `spaceId`, `description`, `category`, and `severity` are\noptional and left unset (`null`) if omitted — there is no default `category` or `severity`.\n`tags` is optional and defaults to an empty array (`[]`) if omitted.\nRules are always created with `enabled: true`; use `PATCH /rules/{ruleId}` to disable one.\n`name` must be unique per\n`(tenantId, createdBy, spaceId)` — the same name can be reused by a different user, or by\nthe same user in a different space.\n",
+        "operationId": "data-governance-data-quality-rules_createRule",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/data-governance-data-quality-rules_CreateRuleRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "x-qlik-visibility": "public",
+        "x-qlik-stability": "stable",
+        "x-qlik-deprecated": false,
+        "x-qlik-tier": {
+          "tier": "2",
+          "limit": 100
+        }
+      }
+    },
+    "/api/data-governance/data-quality-rules/rules/{ruleId}": {
+      "get": {
+        "tags": [
+          "rules"
+        ],
+        "summary": "Get a Data Quality Rule",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-governance-data-quality-rules_RuleResponse"
+                }
+              }
+            },
+            "description": "The Data Quality Rule identified by `ruleId`."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-governance-data-quality-rules_ErrorResponse"
+                }
+              }
+            },
+            "description": "The request is in incorrect format."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-governance-data-quality-rules_ErrorResponse"
+                }
+              }
+            },
+            "description": "User does not have valid authentication credentials."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-governance-data-quality-rules_ErrorResponse"
+                }
+              }
+            },
+            "description": "User does not have access to the resource."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-governance-data-quality-rules_ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource does not exist."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-governance-data-quality-rules_ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-governance-data-quality-rules_ErrorResponse"
+                }
+              }
+            },
+            "description": "Requested service is not available."
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/data-governance-data-quality-rules_RuleIdPath"
+          }
+        ],
+        "description": "Returns the full definition of the Data Quality Rule identified by `ruleId`.",
+        "operationId": "data-governance-data-quality-rules_getRule",
+        "x-qlik-stability": "stable",
+        "x-qlik-visibility": "public",
+        "x-qlik-deprecated": false,
+        "x-qlik-tier": {
+          "tier": "1",
+          "limit": 1000
+        }
+      },
+      "patch": {
+        "tags": [
+          "rules"
+        ],
+        "summary": "Update a Data Quality Rule",
+        "responses": {
+          "204": {
+            "description": "The patch was applied. No response body is returned."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-governance-data-quality-rules_ErrorResponse"
+                }
+              }
+            },
+            "description": "The request is in incorrect format. Returned when validation fails, including when an\n`expr_*` operator inside `ruleLogic` is not supported or has the wrong number\nof arguments.\n"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-governance-data-quality-rules_ErrorResponse"
+                }
+              }
+            },
+            "description": "User does not have valid authentication credentials."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-governance-data-quality-rules_ErrorResponse"
+                }
+              }
+            },
+            "description": "User does not have access to the resource."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-governance-data-quality-rules_ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource does not exist."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-governance-data-quality-rules_ErrorResponse"
+                }
+              }
+            },
+            "description": "The input request conflicts with the current state of the resource."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-governance-data-quality-rules_ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-governance-data-quality-rules_ErrorResponse"
+                }
+              }
+            },
+            "description": "Requested service is not available."
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/data-governance-data-quality-rules_RuleIdPath"
+          }
+        ],
+        "description": "Partially updates a Data Quality Rule using JSON Patch. Supported paths: `/name`,\n`/description`, `/category`, `/severity`, `/tags`, `/ruleLogic`, `/enabled`. `/spaceId`\ncannot be patched here; use `POST /rules/{ruleId}/actions/move` instead.\n\nRequires both read and update access to the rule.\n\n`/name`, `/category`, `/severity`, and `/ruleLogic` are required fields and cannot be\nremoved (`remove` on those paths returns `400`). `remove` on `/description` or `/tags`\nclears the field (sets it to `null` / an empty array); `remove` on `/enabled` resets it to\n`false`.\n\nExisting Mappings missing a `${paramName}` placeholder newly introduced by a `ruleLogic`\nupdate are flagged `insufficient = true` (see `GET /rules/{ruleId}/mappings`) rather than\nbeing deleted or blocking the patch.\n",
+        "operationId": "data-governance-data-quality-rules_patchRule",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/data-governance-data-quality-rules_PatchRuleRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "x-qlik-stability": "stable",
+        "x-qlik-visibility": "public",
+        "x-qlik-deprecated": false,
+        "x-qlik-tier": {
+          "tier": "2",
+          "limit": 100
+        }
+      },
+      "delete": {
+        "tags": [
+          "rules"
+        ],
+        "summary": "Delete a Data Quality Rule",
+        "responses": {
+          "204": {
+            "description": "The Data Quality Rule and its Mappings were deleted. No response body is returned."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-governance-data-quality-rules_ErrorResponse"
+                }
+              }
+            },
+            "description": "The request is in incorrect format."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-governance-data-quality-rules_ErrorResponse"
+                }
+              }
+            },
+            "description": "User does not have valid authentication credentials."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-governance-data-quality-rules_ErrorResponse"
+                }
+              }
+            },
+            "description": "User does not have access to the resource."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-governance-data-quality-rules_ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource does not exist."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-governance-data-quality-rules_ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-governance-data-quality-rules_ErrorResponse"
+                }
+              }
+            },
+            "description": "Requested service is not available."
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/data-governance-data-quality-rules_RuleIdPath"
+          }
+        ],
+        "description": "Deletes the rule identified by `ruleId` along with all Mappings referencing it.\nRequires both read and delete access to the rule.\n",
+        "operationId": "data-governance-data-quality-rules_deleteRule",
+        "x-qlik-stability": "stable",
+        "x-qlik-visibility": "public",
+        "x-qlik-deprecated": false,
+        "x-qlik-tier": {
+          "tier": "2",
+          "limit": 100
+        }
+      }
+    },
+    "/api/data-governance/data-quality-rules/rules/{ruleId}/mappings": {
+      "get": {
+        "tags": [
+          "mappings"
+        ],
+        "summary": "List mappings for a rule",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-governance-data-quality-rules_ListMappingsByRuleIdResponse"
+                }
+              }
+            },
+            "description": "The list of Mappings for the rule."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-governance-data-quality-rules_ErrorResponse"
+                }
+              }
+            },
+            "description": "The request is in incorrect format. Returned when `sort` has a value other than `+createdAt` or `-createdAt`, or when `targetEntityType`, `page` or `limit` has an unsupported value. Also returned when `(page - 1) * limit` exceeds 10000.\n"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-governance-data-quality-rules_ErrorResponse"
+                }
+              }
+            },
+            "description": "User does not have valid authentication credentials."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-governance-data-quality-rules_ErrorResponse"
+                }
+              }
+            },
+            "description": "User does not have read access to the rule identified by `ruleId`."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-governance-data-quality-rules_ErrorResponse"
+                }
+              }
+            },
+            "description": "Resource does not exist."
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-governance-data-quality-rules_ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-governance-data-quality-rules_ErrorResponse"
+                }
+              }
+            },
+            "description": "Requested service is not available."
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/data-governance-data-quality-rules_TargetEntityTypeOptionalInQuery"
+          },
+          {
+            "$ref": "#/components/parameters/data-governance-data-quality-rules_RuleIdPath"
+          },
+          {
+            "$ref": "#/components/parameters/data-governance-data-quality-rules_PageQuery"
+          },
+          {
+            "$ref": "#/components/parameters/data-governance-data-quality-rules_LimitQuery"
+          },
+          {
+            "$ref": "#/components/parameters/data-governance-data-quality-rules_SortQuery"
+          }
+        ],
+        "description": "Lists the Mappings for the Data Quality Rule identified by `ruleId`. Mappings targeting a\ndataset or sprint the caller is not authorized to read are excluded from the response. When\n`targetEntityType` is provided, only mappings whose target entity matches that type are\nreturned.\n\nPagination is applied to the rule's mappings before filtering by `targetEntityType`\nand read permissions. This is the intended behavior: a page may contain fewer items\nthan `limit` or be empty even when matching, accessible mappings exist on later pages.\nPages are not filled with results from subsequent pages.\n\nThe requested offset, `(page - 1) * limit`, must not exceed 10000. Requests beyond\nthis limit return `400 Bad Request` to prevent excessively expensive database reads,\neven when more mappings exist. `links.next` is omitted when the next page's offset\nwould exceed 10000, even if more mappings exist.\n\nFollow `links.next.href` when present to retrieve the next numbered page, including\nafter an empty page. The next link indicates that more unfiltered mappings exist,\nnot that another matching, accessible mapping is guaranteed. Ordering uses `createdAt`\nand mapping ID; concurrent changes can shift page boundaries between requests.\n",
+        "operationId": "data-governance-data-quality-rules_listMappingsByRuleId",
+        "x-qlik-stability": "stable",
+        "x-qlik-visibility": "public",
+        "x-qlik-deprecated": false,
+        "x-qlik-tier": {
+          "tier": "1",
+          "limit": 1000
         }
       }
     },
@@ -87851,6 +88462,13 @@
               },
               "connectionId": {
                 "$ref": "#/components/schemas/data-governance-data-qualities_ConnectionIdType"
+              },
+              "fieldTypeOverrides": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/data-governance-data-qualities_FieldTypeOverride"
+                },
+                "description": "Types to force on fields. Field names must be unique. Each type is either a standard type or a semantic type, as in the fields structure assignment.\n"
               }
             }
           },
@@ -87864,7 +88482,16 @@
           "sampleSize": 10000,
           "connectionId": "2b855c3d-426c-4aac-90cf-0edf9fc294d3",
           "sampleMethod": "HEAD",
-          "executionMode": "PULLUP"
+          "executionMode": "PULLUP",
+          "fieldTypeOverrides": [
+            {
+              "name": "customer_id",
+              "type": {
+                "kind": "STANDARD",
+                "name": "INTEGER"
+              }
+            }
+          ]
         },
         "required": [
           "datasetId"
@@ -88124,6 +88751,23 @@
         "type": "string",
         "example": "STANDARD",
         "description": "The kind of the field type."
+      },
+      "data-governance-data-qualities_FieldTypeOverride": {
+        "type": "object",
+        "required": [
+          "name",
+          "type"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "customer_id",
+            "description": "The name of the field."
+          },
+          "type": {
+            "$ref": "#/components/schemas/data-governance-data-qualities_FieldInformation"
+          }
+        }
       },
       "data-governance-data-qualities_PrecisionEnum": {
         "enum": [
@@ -88561,6 +89205,661 @@
           }
         },
         "description": "Quality metrics based on type validation."
+      },
+      "data-governance-data-quality-rules_CommonMappings": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "ruleId": {
+            "type": "string"
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "tenantId": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-10-01T12:00:00Z"
+          },
+          "createdBy": {
+            "type": "string"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-10-01T12:00:00Z"
+          },
+          "updatedBy": {
+            "type": "string"
+          },
+          "insufficient": {
+            "type": "boolean",
+            "description": "Flag indicating missing mapped parameters from the rule definition"
+          },
+          "targetEntity": {
+            "$ref": "#/components/schemas/data-governance-data-quality-rules_TargetEntity"
+          }
+        }
+      },
+      "data-governance-data-quality-rules_CreateRuleRequest": {
+        "type": "object",
+        "required": [
+          "name",
+          "ruleLogic"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "name",
+            "description": "name of rule, should not exceed 200 character length"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "example": "tag1",
+              "description": "tag to be associated with the rule"
+            },
+            "example": [
+              "tag1",
+              "tag2"
+            ],
+            "description": "tags to be associated with the rule"
+          },
+          "spaceId": {
+            "type": "string",
+            "example": "3b241101-e2bb-4255-8caf-4136c566a962",
+            "description": "The space id to which the rule belongs"
+          },
+          "category": {
+            "enum": [
+              "VALIDITY",
+              "ACCURACY",
+              "CONSISTENCY",
+              "INTEGRITY"
+            ],
+            "type": "string",
+            "example": "INTEGRITY",
+            "description": "The category to assign to the rule: VALIDITY, ACCURACY, CONSISTENCY, INTEGRITY."
+          },
+          "severity": {
+            "enum": [
+              "MINOR",
+              "MAJOR",
+              "STANDARD",
+              "CRITICAL"
+            ],
+            "type": "string",
+            "example": "MAJOR",
+            "description": "define the severity of the rule: MAJOR, MINOR, STANDARD, CRITICAL"
+          },
+          "ruleLogic": {
+            "$ref": "#/components/schemas/data-governance-data-quality-rules_RuleLogic"
+          },
+          "description": {
+            "type": "string",
+            "example": "rule description",
+            "description": "description of rule, should not exceed 512 character length"
+          },
+          "suggestionId": {
+            "type": "string",
+            "example": "671f1a2b3c4d5e6f7a8b9c0d",
+            "description": "Suggestion identifier."
+          }
+        }
+      },
+      "data-governance-data-quality-rules_ElseIfBranch": {
+        "type": "object",
+        "required": [
+          "condition",
+          "then"
+        ],
+        "properties": {
+          "then": {
+            "type": "object",
+            "example": {
+              "text_==": [
+                {
+                  "var": "field"
+                },
+                "value"
+              ]
+            },
+            "description": "json logic branch body applied when `condition` matches"
+          },
+          "condition": {
+            "type": "object",
+            "example": {
+              "number_>": [
+                {
+                  "var": "${age}"
+                },
+                18
+              ]
+            },
+            "description": "json logic predicate evaluated for this elseIf branch"
+          }
+        },
+        "description": "A single elseIf clause: a predicate and the branch body applied when it matches."
+      },
+      "data-governance-data-quality-rules_ElseIfFields": {
+        "type": "object",
+        "properties": {
+          "thenFields": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/data-governance-data-quality-rules_TypedField"
+            },
+            "description": "Fields referenced by the branch's body"
+          },
+          "conditionFields": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/data-governance-data-quality-rules_TypedField"
+            },
+            "description": "Fields referenced by the branch's predicate"
+          }
+        },
+        "description": "Field references for a single elseIf branch: one list for the predicate and one for its body."
+      },
+      "data-governance-data-quality-rules_Error": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "meta": {
+            "type": "object",
+            "description": "Optional error-specific metadata (e.g. the offending rule's id and name).",
+            "additionalProperties": true
+          },
+          "title": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "data-governance-data-quality-rules_ErrorResponse": {
+        "type": "object",
+        "properties": {
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/data-governance-data-quality-rules_Error"
+            }
+          },
+          "traceId": {
+            "type": "string"
+          }
+        }
+      },
+      "data-governance-data-quality-rules_Link": {
+        "type": "object",
+        "required": [
+          "href"
+        ],
+        "properties": {
+          "href": {
+            "type": "string"
+          }
+        }
+      },
+      "data-governance-data-quality-rules_Links": {
+        "type": "object",
+        "required": [
+          "self"
+        ],
+        "properties": {
+          "last": {
+            "$ref": "#/components/schemas/data-governance-data-quality-rules_Link"
+          },
+          "next": {
+            "$ref": "#/components/schemas/data-governance-data-quality-rules_Link"
+          },
+          "prev": {
+            "$ref": "#/components/schemas/data-governance-data-quality-rules_Link"
+          },
+          "self": {
+            "$ref": "#/components/schemas/data-governance-data-quality-rules_Link"
+          },
+          "first": {
+            "$ref": "#/components/schemas/data-governance-data-quality-rules_Link"
+          }
+        }
+      },
+      "data-governance-data-quality-rules_ListMappingsByRuleIdResponse": {
+        "type": "object",
+        "required": [
+          "ruleId",
+          "data",
+          "links"
+        ],
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/data-governance-data-quality-rules_MappingsFields"
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/data-governance-data-quality-rules_Links"
+          },
+          "ruleId": {
+            "type": "string"
+          }
+        }
+      },
+      "data-governance-data-quality-rules_ListMappingsResponse": {
+        "type": "object",
+        "required": [
+          "data",
+          "targetEntity",
+          "links"
+        ],
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/data-governance-data-quality-rules_MappingsFields"
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/data-governance-data-quality-rules_Links"
+          },
+          "targetEntity": {
+            "$ref": "#/components/schemas/data-governance-data-quality-rules_TargetEntity"
+          }
+        }
+      },
+      "data-governance-data-quality-rules_MappingItem": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "enum": [
+              "FIELD",
+              "LITERAL"
+            ],
+            "type": "string",
+            "example": "FIELD",
+            "description": "type of the mapping item, either FIELD or LITERAL"
+          },
+          "value": {
+            "$ref": "#/components/schemas/data-governance-data-quality-rules_MappingItemValue"
+          },
+          "parameter": {
+            "type": "string",
+            "example": "rule_field",
+            "description": "a placeholder to replace by either a literal value or target field"
+          }
+        }
+      },
+      "data-governance-data-quality-rules_MappingItemValue": {
+        "oneOf": [
+          {
+            "type": "string",
+            "example": "data_column",
+            "description": "a field name (when `type` is `FIELD`) or a text literal (when `type` is `LITERAL`)"
+          },
+          {
+            "type": "number",
+            "example": 42,
+            "description": "a numeric literal (when `type` is `LITERAL`)"
+          },
+          {
+            "type": "boolean",
+            "example": true,
+            "description": "a boolean literal (when `type` is `LITERAL`)"
+          }
+        ],
+        "example": "data_column",
+        "description": "Name of the dataset field (when `type` is `FIELD`) or the literal value\n(when `type` is `LITERAL`). Literal values may be a string, number or\nboolean.\n"
+      },
+      "data-governance-data-quality-rules_MappingsFields": {
+        "type": "object",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/data-governance-data-quality-rules_CommonMappings"
+          }
+        ],
+        "properties": {
+          "mappings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/data-governance-data-quality-rules_MappingItem"
+            }
+          },
+          "ruleFields": {
+            "$ref": "#/components/schemas/data-governance-data-quality-rules_RuleFields"
+          }
+        }
+      },
+      "data-governance-data-quality-rules_PatchRuleRequest": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "allOf": [
+            {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "required": [
+                    "value"
+                  ],
+                  "properties": {
+                    "op": {
+                      "enum": [
+                        "add",
+                        "replace"
+                      ],
+                      "type": "string"
+                    },
+                    "value": {
+                      "oneOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "boolean"
+                        },
+                        {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        {
+                          "$ref": "#/components/schemas/data-governance-data-quality-rules_RuleLogic"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "op": {
+                      "enum": [
+                        "remove"
+                      ],
+                      "type": "string"
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "required": [
+            "op",
+            "path"
+          ],
+          "properties": {
+            "op": {
+              "enum": [
+                "replace",
+                "add",
+                "remove"
+              ],
+              "type": "string",
+              "example": "replace",
+              "description": "desired patch operation to apply on a field"
+            },
+            "path": {
+              "enum": [
+                "/name",
+                "/description",
+                "/category",
+                "/severity",
+                "/tags",
+                "/ruleLogic",
+                "/enabled"
+              ],
+              "type": "string",
+              "example": "/name",
+              "description": "path of field to patch"
+            },
+            "value": {
+              "example": "updated_name",
+              "description": "Required and non-null for `add` and `replace`: a string for `/name`, `/description`, `/category`, or `/severity`; a boolean for `/enabled`; an array of strings for `/tags`; or a `RuleLogic` object for `/ruleLogic`. For `/category`, only `VALIDITY`, `ACCURACY`, `CONSISTENCY`, and `INTEGRITY` can be assigned; other values return `400`. Rules with historical categories remain readable and their other fields can still be updated.\nIgnored for `remove`. The `/name`, `/category`, `/severity`, and `/ruleLogic` paths do not support the `remove` operation (returns `400`). The `remove` operation on `/description` clears it to `null`, on `/tags` clears it to an empty array, and on `/enabled` resets it to `false`.\n"
+            }
+          },
+          "description": "The `add` and `replace` operations require a non-null `value`. The `remove` operation ignores `value` if provided."
+        }
+      },
+      "data-governance-data-quality-rules_RuleFields": {
+        "type": "object",
+        "properties": {
+          "ifFields": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/data-governance-data-quality-rules_TypedField"
+            }
+          },
+          "elseFields": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/data-governance-data-quality-rules_TypedField"
+            }
+          },
+          "thenFields": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/data-governance-data-quality-rules_TypedField"
+            }
+          },
+          "elseIfFields": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/data-governance-data-quality-rules_ElseIfFields"
+            },
+            "maxItems": 32,
+            "description": "Per-branch field references extracted from each elseIf clause, in declaration order."
+          }
+        }
+      },
+      "data-governance-data-quality-rules_RuleLogic": {
+        "type": "object",
+        "required": [
+          "thenCondition"
+        ],
+        "properties": {
+          "ifCondition": {
+            "type": "object",
+            "example": {
+              "and": [
+                {
+                  "number_>": [
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "number_<": [
+                    1,
+                    3
+                  ]
+                }
+              ]
+            },
+            "description": "JSON Logic condition to be evaluated. Optional unless elseCondition or a non-empty elseIfConditions array is supplied."
+          },
+          "elseCondition": {
+            "type": "object",
+            "example": {
+              "and": [
+                {
+                  "number_>": [
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "number_<": [
+                    1,
+                    3
+                  ]
+                }
+              ]
+            },
+            "description": "json logic condition to be evaluated"
+          },
+          "thenCondition": {
+            "type": "object",
+            "example": {
+              "and": [
+                {
+                  "number_>": [
+                    3,
+                    1
+                  ]
+                },
+                {
+                  "number_<": [
+                    1,
+                    3
+                  ]
+                }
+              ]
+            },
+            "description": "JSON Logic condition to be evaluated. Required when creating or updating a rule; enforced by business validation."
+          },
+          "elseIfConditions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/data-governance-data-quality-rules_ElseIfBranch"
+            },
+            "maxItems": 32,
+            "description": "Ordered list of elseIf branches, evaluated in declaration order between `ifCondition` and `elseCondition`. Capped at 32 branches to bound compilation cost."
+          }
+        },
+        "description": "Conditions containing a JSON Logic rule definition. Logical operators are `and`, `or`,\nand `!`; variable references use `var`. Comparison and utility operators require their\ntype prefix; bare comparison keys such as `>` and `==` are not accepted.\n\n`thenCondition` is required when creating or updating a rule. `ifCondition` is optional,\nbut must be present when `elseCondition` or a non-empty `elseIfConditions` array is supplied.\nAn empty `elseIfConditions` array is equivalent to omitting it.\n\nSupported typed operators:\n- Numeric: `number_>`, `number_<`, `number_>=`, `number_<=`, `number_==`, `number_!=`, `number_in`.\n- Text: `text_in`, `text_==`, `text_!=`, `text_startsWith`, `text_endsWith`, `text_match`, `text_isBlank`.\n- Generic: `generic_==`, `generic_!=`, `generic_isEmpty`.\n- Semantic type: `type_isOfSemanticType`.\n- Datetime: `datetime_isInTheLast`, `datetime_isInTheNext`, `datetime_isBeforeTheLast`,\n  `datetime_isAfterTheNext`, `datetime_isInThePast`, `datetime_isInTheFuture`,\n  `datetime_>`, `datetime_<`, `datetime_>=`, `datetime_<=`, `datetime_==`, `datetime_!=`.\n- Boolean: `boolean_isTrue`, `boolean_isFalse`, `boolean_==`, `boolean_!=`.\n\nExpression operators with `expr_` and `expr_fn_` prefixes are additionally available\nwhen expression support is enabled for the tenant. Date/time functions additionally\nrequire date-function support. The API does not provide an endpoint to check whether\nthese features are enabled. The operators listed below are available only when the\ncorresponding features are enabled for your tenant.\n\nExpression keys are case-sensitive. Each expression takes a JSON array of arguments.\nThe following operators are accepted when the corresponding features are enabled:\n\n| Operators | Number of arguments | Requires date-function support |\n| --- | --- | --- |\n| `expr_add`, `expr_sub`, `expr_mul`, `expr_div` | 2 | No |\n| `expr_fn_Text`, `expr_fn_IsText`, `expr_fn_Len`, `expr_fn_Trim`, `expr_fn_LTrim`, `expr_fn_RTrim`, `expr_fn_Upper`, `expr_fn_Lower`, `expr_fn_IsNum`, `expr_fn_Fabs` | 1 | No |\n| `expr_fn_Left`, `expr_fn_Right`, `expr_fn_Mod` | 2 | No |\n| `expr_fn_Num` | 1-4 | No |\n| `expr_fn_Round`, `expr_fn_Floor`, `expr_fn_Ceil` | 1-3 | No |\n| `expr_fn_RangeMin`, `expr_fn_RangeMax` | 1 or more | No |\n| `expr_fn_Mid` | 2-3 | No |\n| `expr_fn_Replace` | 3 | No |\n| `expr_fn_Today`, `expr_fn_Now` | 0 | Yes |\n| `expr_fn_Year`, `expr_fn_Month`, `expr_fn_Day`, `expr_fn_Week` | 1 | Yes |\n| `expr_fn_Date`, `expr_fn_Time`, `expr_fn_Timestamp`, `expr_fn_TimestampHash`, `expr_fn_DateHash`, `expr_fn_TimeHash` | 1-2 | Yes |\n| `expr_fn_AddYears` | 2 | Yes |\n| `expr_fn_AddMonths` | 2-3 | Yes |\n\nFor example, `{\"expr_add\": [{\"var\": \"${price}\"}, {\"var\": \"${tax}\"}]}` adds two\nfield values, and `{\"expr_fn_Upper\": [{\"var\": \"${country}\"}]}` converts a field\nvalue to uppercase. Expressions can be nested inside other expressions or comparisons,\nsuch as `{\"number_>\": [{\"expr_add\": [{\"var\": \"${price}\"}, {\"var\": \"${tax}\"}]}, 100]}`.\nExpression nodes are rejected when expression support is disabled; unsupported names,\nincorrect argument counts, and unavailable date/time functions are also rejected.\n\nBoolean operator constraints, enforced when creating or updating a rule (rejected with\nHTTP 400, error code `BAD_REQUEST`): `boolean_isTrue` and `boolean_isFalse` accept exactly one\noperand; `boolean_==` and `boolean_!=` accept exactly two operands. Every operand of these\nfour operators must be a field/variable reference (a `var` node) or a supported expression\nnode. Literal values (booleans, numbers, null, plain strings, arrays) and malformed\nobjects (for example, `{}`) are rejected.\nOther rule-logic validation failures may return a specific `DQR-*` error code when\nprovided by the validator; otherwise the error code is `BAD_REQUEST`.\n"
+      },
+      "data-governance-data-quality-rules_RuleResponse": {
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "671f1a2b3c4d5e6f7a8b9c0d",
+            "description": "Data Quality Rule unique identifier ."
+          },
+          "name": {
+            "type": "string",
+            "description": "name of rule"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "tags associated with the rule"
+          },
+          "enabled": {
+            "type": "boolean",
+            "description": "whether the rule is enabled; always `true` for a newly created rule"
+          },
+          "ownerId": {
+            "type": "string",
+            "description": "id of the rule's owner"
+          },
+          "spaceId": {
+            "type": "string",
+            "description": "The space ID to which the rule belongs. Omitted when not set; not returned as JSON null."
+          },
+          "category": {
+            "type": "string",
+            "example": "INTEGRITY",
+            "description": "The category of the rule: VALIDITY, ACCURACY, CONSISTENCY, INTEGRITY. Historical rules may also return COMPLETENESS or TIMELINESS; those values cannot be assigned when creating a rule or updating its category.\n"
+          },
+          "severity": {
+            "type": "string",
+            "example": "MAJOR",
+            "description": "the severity of the rule: MAJOR, MINOR, STANDARD, CRITICAL"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-10-01T12:00:00Z",
+            "description": "when the rule was created"
+          },
+          "createdBy": {
+            "type": "string",
+            "description": "id of the user who created the rule"
+          },
+          "ruleLogic": {
+            "$ref": "#/components/schemas/data-governance-data-quality-rules_RuleLogic"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-10-01T12:00:00Z",
+            "description": "when the rule was last updated"
+          },
+          "updatedBy": {
+            "type": "string",
+            "description": "id of the user who last updated the rule"
+          },
+          "parameters": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "the `${paramName}` placeholders referenced by `ruleLogic`, to be resolved via Mappings"
+          },
+          "description": {
+            "type": "string",
+            "description": "The rule description. Omitted when not set; not returned as JSON null. An empty string is returned as-is."
+          },
+          "generationType": {
+            "type": "string",
+            "description": "if the rule originates from a suggestion, how it was generated and whether it has since been edited by a user."
+          }
+        }
+      },
+      "data-governance-data-quality-rules_TargetEntity": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "3b241101-e2bb-4255-8caf-4136c566a962",
+            "description": "target entity id"
+          },
+          "type": {
+            "enum": [
+              "dataset",
+              "sprint"
+            ],
+            "type": "string",
+            "default": "dataset",
+            "example": "dataset",
+            "description": "resource type of the target entity"
+          }
+        }
+      },
+      "data-governance-data-quality-rules_TypedField": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "example": "text"
+          },
+          "field": {
+            "type": "string",
+            "example": "age"
+          }
+        }
       },
       "data-governance-semantic-types_ConflictResolution": {
         "type": "object",
@@ -114575,7 +115874,7 @@
             "items": {
               "$ref": "#/components/schemas/spaces_RoleType"
             },
-            "description": "The roles assigned to a user or group. Must not be empty."
+            "description": "The built-in or custom role names assigned to a user, group or bot, preserving stored casing. Must not be empty."
           },
           "spaceId": {
             "type": "string",
@@ -114823,20 +116122,33 @@
         }
       },
       "spaces_RoleType": {
-        "enum": [
-          "consumer",
-          "contributor",
-          "dataconsumer",
-          "datapreview",
-          "facilitator",
-          "operator",
-          "producer",
-          "publisher",
-          "basicconsumer",
-          "codeveloper"
+        "anyOf": [
+          {
+            "enum": [
+              "consumer",
+              "contributor",
+              "dataconsumer",
+              "datapreview",
+              "facilitator",
+              "operator",
+              "producer",
+              "publisher",
+              "basicconsumer",
+              "codeveloper"
+            ],
+            "type": "string",
+            "example": "consumer",
+            "description": "A built-in space role name."
+          },
+          {
+            "type": "string",
+            "example": "projectreviewer",
+            "maxLength": 255,
+            "description": "A space role name, including tenant-defined names."
+          }
         ],
-        "type": "string",
-        "description": "Supported roles by space type:\n- Shared: codeveloper, consumer, dataconsumer, facilitator, producer\n- Managed: consumer, contributor, dataconsumer, facilitator, publisher, basicconsumer\n- Data: consumer, dataconsumer, datapreview, facilitator, operator, producer, publisher\n"
+        "example": "consumer",
+        "description": "The name of a space role. Built-in roles by space type are listed below; tenants can\nalso create custom space roles, so clients must accept any role name.\n- Shared: codeveloper, consumer, dataconsumer, facilitator, producer\n- Managed: consumer, contributor, dataconsumer, facilitator, publisher, basicconsumer\n- Data: consumer, dataconsumer, datapreview, facilitator, operator, producer, publisher\n"
       },
       "spaces_Share": {
         "required": [
@@ -115009,13 +116321,27 @@
         }
       },
       "spaces_ShareRoleType": {
-        "enum": [
-          "consumer",
-          "contributor",
-          "basicconsumer"
+        "anyOf": [
+          {
+            "enum": [
+              "basicconsumer",
+              "basicproducer",
+              "consumer",
+              "contributor",
+              "producer"
+            ],
+            "type": "string",
+            "example": "consumer",
+            "description": "A currently supported share role name."
+          },
+          {
+            "type": "string",
+            "example": "consumer",
+            "description": "An open string for forward compatibility with future share role names."
+          }
         ],
-        "type": "string",
-        "description": "The roles for the space share. Supported roles by space type:\n- Shared: consumer\n- Managed: basicconsumer, consumer, contributor\n"
+        "example": "consumer",
+        "description": "The name of a share role. Clients should tolerate unfamiliar role names in responses.\nFor create and update requests, only the listed roles for the space and resource type\nare supported. Tenant-defined space roles are not valid share roles.\n- App shares in Shared spaces: consumer\n- App shares in Managed spaces: basicconsumer, consumer, contributor\n- Note shares in Shared and Managed spaces: basicconsumer, basicproducer, consumer, producer\n"
       },
       "spaces_Shares": {
         "type": "object",
@@ -122642,6 +123968,144 @@
         "required": false,
         "description": "When true, sorts the `ruleQualities` list by `datasetId` in descending order. Defaults to false (ascending)."
       },
+      "data-governance-data-quality-rules_FieldsOptionalInQuery": {
+        "in": "query",
+        "name": "fields",
+        "schema": {
+          "type": "string"
+        },
+        "required": false,
+        "description": "A comma delimited list of fields to include"
+      },
+      "data-governance-data-quality-rules_FilterOptionalInQuery": {
+        "in": "query",
+        "name": "filter",
+        "schema": {
+          "type": "string"
+        },
+        "required": false,
+        "description": "The advanced filtering to use for the query"
+      },
+      "data-governance-data-quality-rules_LimitOptionalInQuery": {
+        "in": "query",
+        "name": "limit",
+        "schema": {
+          "type": "integer",
+          "format": "int32",
+          "default": 10,
+          "maximum": 100,
+          "minimum": 1
+        },
+        "required": false,
+        "description": "The number of items per page"
+      },
+      "data-governance-data-quality-rules_LimitQuery": {
+        "in": "query",
+        "name": "limit",
+        "schema": {
+          "type": "integer",
+          "format": "int32",
+          "default": 20,
+          "maximum": 100,
+          "minimum": 1
+        },
+        "required": false,
+        "description": "Number of items per page."
+      },
+      "data-governance-data-quality-rules_PageOptionalInQuery": {
+        "in": "query",
+        "name": "page",
+        "schema": {
+          "type": "integer",
+          "format": "int32",
+          "default": 1,
+          "minimum": 1
+        },
+        "required": false,
+        "description": "The page number"
+      },
+      "data-governance-data-quality-rules_PageQuery": {
+        "in": "query",
+        "name": "page",
+        "schema": {
+          "type": "integer",
+          "format": "int32",
+          "default": 1,
+          "minimum": 1
+        },
+        "required": false,
+        "description": "Page number for pagination (1-based)."
+      },
+      "data-governance-data-quality-rules_RuleIdPath": {
+        "in": "path",
+        "name": "ruleId",
+        "schema": {
+          "type": "string"
+        },
+        "example": "671f1a2b3c4d5e6f7a8b9c0d",
+        "required": true,
+        "description": "Data Quality Rules unique identifier."
+      },
+      "data-governance-data-quality-rules_RuleIdSortOptionalInQuery": {
+        "in": "query",
+        "name": "sort",
+        "schema": {
+          "enum": [
+            "+ruleId",
+            "-ruleId"
+          ],
+          "type": "string"
+        },
+        "required": false,
+        "description": "Optional resource field name to sort on. Can be prefixed with +/- to determine order, defaults to (+) ascending."
+      },
+      "data-governance-data-quality-rules_SortQuery": {
+        "in": "query",
+        "name": "sort",
+        "schema": {
+          "enum": [
+            "+createdAt",
+            "-createdAt"
+          ],
+          "type": "string"
+        },
+        "description": "Optional resource field name to sort on. Must be prefixed with +/- to determine order, defaults to (+) ascending. In URLs, \"+\" should be percent-encoded as \"%2B\"."
+      },
+      "data-governance-data-quality-rules_TargetEntityIdInQuery": {
+        "in": "query",
+        "name": "targetEntityId",
+        "schema": {
+          "type": "string"
+        },
+        "required": true,
+        "description": "Target entity id (dataset id, for instance)"
+      },
+      "data-governance-data-quality-rules_TargetEntityTypeInQuery": {
+        "in": "query",
+        "name": "targetEntityType",
+        "schema": {
+          "enum": [
+            "dataset",
+            "sprint"
+          ],
+          "type": "string"
+        },
+        "required": true,
+        "description": "Target entity type. Valid values: `dataset`, `sprint`."
+      },
+      "data-governance-data-quality-rules_TargetEntityTypeOptionalInQuery": {
+        "in": "query",
+        "name": "targetEntityType",
+        "schema": {
+          "enum": [
+            "dataset",
+            "sprint"
+          ],
+          "type": "string"
+        },
+        "required": false,
+        "description": "Target entity type. Valid values: `dataset`, `sprint`. When provided, only mappings targeting entities of this type are returned."
+      },
       "data-governance-semantic-types_FieldsFilterQuery": {
         "in": "query",
         "name": "fields",
@@ -122916,7 +124380,7 @@
         },
         "example": "`filter=ownerId eq UUID and experimentVersionId eq UUID`",
         "required": false,
-        "description": "Experiment fields by which you can filter responses within this tenant\n- `ownerId` ID string - ID of the owner/user that created the experiment\n- `spaceId` ID string (or empty string for personal space) - ID of the space where the experiment is saved.\n- `experimentVersionId` UUID string - ID of an experiment version in the experiment\n- `modelId` UUID string - ID of a model associated with the experiment\n- `deploymentId` UUID string - ID of a deployment of a model associated with the experiment\n"
+        "description": "Experiment fields by which you can filter responses within this tenant\n- `ownerId` ID string - ID of the owner/user that created the experiment\n- `spaceId` ID string (or empty string for personal space) - ID of the space where the experiment is saved.\n- `experimentVersionId` UUID string - ID of an experiment version in the experiment\n- `modelId` UUID string - ID of a model associated with the experiment\n- `deploymentId` UUID string - ID of a deployment of a model associated with the experiment\n- `readiness.schemaFingerprint` SHA-256 hex string - only experiments whose readiness has this schema fingerprint (experimental)\n"
       },
       "ml_experimentsSort": {
         "in": "query",
