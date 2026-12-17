@@ -1121,6 +1121,13 @@
               },
               "connectionId": {
                 "$ref": "#/components/schemas/ConnectionIdType"
+              },
+              "fieldTypeOverrides": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/FieldTypeOverride"
+                },
+                "description": "Types to force on fields. Field names must be unique. Each type is either a standard type or a semantic type, as in the fields structure assignment.\n"
               }
             }
           },
@@ -1134,7 +1141,16 @@
           "sampleSize": 10000,
           "connectionId": "2b855c3d-426c-4aac-90cf-0edf9fc294d3",
           "sampleMethod": "HEAD",
-          "executionMode": "PULLUP"
+          "executionMode": "PULLUP",
+          "fieldTypeOverrides": [
+            {
+              "name": "customer_id",
+              "type": {
+                "kind": "STANDARD",
+                "name": "INTEGER"
+              }
+            }
+          ]
         },
         "required": [
           "datasetId"
@@ -1394,6 +1410,23 @@
         "type": "string",
         "example": "STANDARD",
         "description": "The kind of the field type."
+      },
+      "FieldTypeOverride": {
+        "type": "object",
+        "required": [
+          "name",
+          "type"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "customer_id",
+            "description": "The name of the field."
+          },
+          "type": {
+            "$ref": "#/components/schemas/FieldInformation"
+          }
+        }
       },
       "PrecisionEnum": {
         "enum": [
