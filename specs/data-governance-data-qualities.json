@@ -771,13 +771,13 @@
         },
         "parameters": [
           {
-            "$ref": "#/components/parameters/SortDescendingInQuery"
+            "$ref": "#/components/parameters/LimitInQuery"
           },
           {
             "$ref": "#/components/parameters/PageInQuery"
           },
           {
-            "$ref": "#/components/parameters/LimitInQuery"
+            "$ref": "#/components/parameters/SortDescendingInQuery"
           }
         ],
         "description": "Retrieves the dataset-level rule-quality outcomes for a rule, plus the aggregate outcome across the included\ndatasets. When `datasetIds` is provided (max 100), the result and aggregate are limited to those datasets\nthat are accessible to the caller. When `datasetIds` is absent or empty, the service determines all\naccessible datasets where the rule is instantiated and returns the result and aggregate for that scope.\n\nFor each dataset in the resolved scope, the service selects the most recent data quality computation\nacross all connections. Only datasets whose latest computation contains a result for the requested rule\nare included in `ruleQualities` and contribute to `ruleQualityAggregate`. Datasets without a computed\nquality result, or whose latest computation has no result for the requested rule, are excluded; the\nservice does not fall back to an older computation. This behavior also applies when `datasetIds` is\nabsent or empty.\n\nThe `ruleQualities` list is sorted by `datasetId` and paginated using the `page` and `limit` query\nparameters. Set `sortDescending` to `true` to sort in descending order (default is ascending).\n`ruleQualityAggregate` always covers the full resolved scope, independently of sorting and pagination.\n",

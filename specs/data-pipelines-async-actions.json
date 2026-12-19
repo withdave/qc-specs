@@ -1,0 +1,343 @@
+{
+  "info": {
+    "title": "data-pipelines/async-actions",
+    "version": ""
+  },
+  "paths": {
+    "/api/data-pipelines/async-actions/{asyncActionId}": {
+      "get": {
+        "tags": [
+          "actions"
+        ],
+        "summary": "Get action status",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AsyncActionDetails"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Errors"
+                }
+              }
+            },
+            "description": "Action not found, or its status is no longer available (the status is kept for about 60 minutes after the action ends)."
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "asyncActionId",
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "example": {
+                "value": "9c3a4525-7df1-4d7b-a567-1b61bff13023"
+              }
+            },
+            "required": true,
+            "description": "GUID identifying the asynchronous action."
+          },
+          {
+            "in": "query",
+            "name": "detailed",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            },
+            "required": false,
+            "description": "Specifies whether to include detailed status information in the response. Set to `true` to return detailed information."
+          }
+        ],
+        "description": "Retrieves the status of an asynchronous operation. The action has finished when `state` is `COMPLETED`, `FAILED`, `CANCELED` or `SKIPPED`. When it fails, `error` holds the details. For `PROJECT_PREPARE` and `PROJECT_VALIDATE`, `COMPLETED` means the operation finished for the project even if some of its tasks failed, so the action succeeded only when `taskProgress.failed` and `taskProgress.canceled` are `0`. For the other action types, the action succeeded when `state` is `COMPLETED`. Set `detailed=true` to also return `taskDetails`, with the `state` and `error` of each task. The status is kept for about 60 minutes after the action ends; after that, this endpoint returns 404.",
+        "operationId": "getAsyncActionStatus",
+        "x-qlik-replaces": [
+          "GET:/v1/di-projects/actions/{actionId}"
+        ],
+        "x-qlik-stability": "stable",
+        "x-qlik-deprecated": false,
+        "x-qlik-visibility": "public",
+        "x-qlik-tier": {
+          "tier": "1",
+          "limit": 1000
+        }
+      }
+    }
+  },
+  "openapi": "3.0.0",
+  "components": {
+    "schemas": {
+      "AsyncAction": {
+        "type": "object",
+        "required": [
+          "state",
+          "type"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "TASK_PREPARE with project id '65424a71c11367914c1e659b' and task id 'task-cYSY'",
+            "description": "Name of the async operation"
+          },
+          "type": {
+            "$ref": "#/components/schemas/AsyncActionType"
+          },
+          "error": {
+            "$ref": "#/components/schemas/AsyncActionError"
+          },
+          "state": {
+            "$ref": "#/components/schemas/AsyncCallStatus"
+          },
+          "taskProgress": {
+            "$ref": "#/components/schemas/AsyncActionTaskProgress"
+          }
+        }
+      },
+      "AsyncActionDetails": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/AsyncAction"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "endTime": {
+                "type": "string",
+                "format": "date-time",
+                "example": "2024-03-01T09:30:00Z",
+                "description": "Timestamp indicating when the action ended."
+              },
+              "startTime": {
+                "type": "string",
+                "format": "date-time",
+                "example": "2024-03-01T09:00:00Z",
+                "description": "Timestamp indicating when the action started."
+              },
+              "taskDetails": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "state"
+                  ],
+                  "properties": {
+                    "info": {
+                      "type": "string",
+                      "example": "Task completed successfully.",
+                      "description": "Additional details about task state"
+                    },
+                    "name": {
+                      "type": "string",
+                      "example": "My Landing Task",
+                      "description": "Name of the data task."
+                    },
+                    "error": {
+                      "$ref": "#/components/schemas/AsyncActionError"
+                    },
+                    "state": {
+                      "$ref": "#/components/schemas/AsyncCallStatus"
+                    },
+                    "taskId": {
+                      "type": "string",
+                      "example": "task-cYSY",
+                      "description": "Identifier of the data task."
+                    }
+                  }
+                },
+                "description": "Status of each task included in the action. Returned only when `detailed` is `true`."
+              }
+            }
+          }
+        ]
+      },
+      "AsyncActionError": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "example": "DI-1234",
+            "description": "Error code"
+          },
+          "details": {
+            "type": "string",
+            "example": "Additional error context.",
+            "description": "Additional error details"
+          },
+          "message": {
+            "type": "string",
+            "example": "Task failed because the source connection is unavailable.",
+            "description": "Error message"
+          }
+        }
+      },
+      "AsyncActionTaskProgress": {
+        "type": "object",
+        "properties": {
+          "failed": {
+            "type": "integer",
+            "example": 0,
+            "description": "Number of tasks that failed"
+          },
+          "pending": {
+            "type": "integer",
+            "example": 1,
+            "description": "Number of tasks pending execution"
+          },
+          "skipped": {
+            "type": "integer",
+            "example": 0,
+            "description": "Number of tasks skipped due to conflicts"
+          },
+          "canceled": {
+            "type": "integer",
+            "example": 0,
+            "description": "Number of tasks canceled"
+          },
+          "completed": {
+            "type": "integer",
+            "example": 5,
+            "description": "Number of tasks completed successfully"
+          },
+          "executing": {
+            "type": "integer",
+            "example": 2,
+            "description": "Number of tasks currently executing"
+          }
+        }
+      },
+      "AsyncActionType": {
+        "enum": [
+          "PROJECT_PREPARE",
+          "PROJECT_VALIDATE",
+          "PROJECT_IMPORT",
+          "TASK_PREPARE",
+          "TASK_VALIDATE"
+        ],
+        "type": "string",
+        "description": "Type of action being performed",
+        "x-enum-varnames": [
+          "PROJECT_PREPARE",
+          "PROJECT_VALIDATE",
+          "PROJECT_IMPORT",
+          "TASK_PREPARE",
+          "TASK_VALIDATE"
+        ]
+      },
+      "AsyncCallStatus": {
+        "enum": [
+          "PENDING",
+          "EXECUTING",
+          "COMPLETED",
+          "FAILED",
+          "CANCELED",
+          "SKIPPED"
+        ],
+        "type": "string",
+        "description": "State of the action or task.\n- `PENDING`: Not started yet.\n- `EXECUTING`: Running.\n- `COMPLETED`: Finished. For a task, it finished successfully. For a `PROJECT_PREPARE` or `PROJECT_VALIDATE` action, some tasks may have failed; check `taskProgress`.\n- `FAILED`: Failed. `error` has the details.\n- `CANCELED`: Canceled by a user, or because an upstream task failed.\n- `SKIPPED`: Not run, because the current state of the task doesn't allow the operation.\n",
+        "x-enum-varnames": [
+          "PENDING",
+          "EXECUTING",
+          "COMPLETED",
+          "FAILED",
+          "CANCELED",
+          "SKIPPED"
+        ]
+      },
+      "Error": {
+        "type": "object",
+        "required": [
+          "code",
+          "title"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "example": "DI-1234",
+            "description": "Machine-readable error code for programmatic handling."
+          },
+          "title": {
+            "type": "string",
+            "example": "Bad Request",
+            "description": "Brief human-readable summary of the error."
+          },
+          "detail": {
+            "type": "string",
+            "example": "The request is missing a required field.",
+            "description": "Detailed explanation of the error and suggested remediation steps."
+          },
+          "source": {
+            "$ref": "#/components/schemas/ErrorSource"
+          },
+          "status": {
+            "type": "integer",
+            "format": "int32",
+            "example": 400,
+            "description": "HTTP status code associated with the error."
+          }
+        },
+        "description": "Represents a single error condition with details about what went wrong."
+      },
+      "Errors": {
+        "type": "object",
+        "required": [
+          "errors"
+        ],
+        "properties": {
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "description": "Array of error objects describing what went wrong."
+          },
+          "traceId": {
+            "type": "string",
+            "example": "8f3d2c1b0a9e8d7c6b5a4f3e2d1c0b9a",
+            "description": "Unique identifier for this error response, useful for tracking and support inquiries."
+          }
+        },
+        "description": "Standard error response wrapper containing one or more error details and a trace ID for diagnostics."
+      },
+      "ErrorSource": {
+        "type": "object",
+        "properties": {
+          "pointer": {
+            "type": "string",
+            "example": "/data/name",
+            "description": "JSON Pointer (RFC 6901) to the field in the request body that caused the error."
+          },
+          "parameter": {
+            "type": "string",
+            "example": "spaceId",
+            "description": "Name of the query parameter or path parameter that caused the error."
+          }
+        },
+        "description": "Identifies the location of the error in the request."
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://{tenant}.{region}.qlikcloud.com",
+      "variables": {
+        "region": {
+          "default": "us",
+          "description": "The region the tenant is hosted in"
+        },
+        "tenant": {
+          "default": "your-tenant",
+          "description": "Name of the tenant that will be called"
+        }
+      }
+    }
+  ]
+}
