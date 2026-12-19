@@ -3,7 +3,7 @@
   "info": {
     "title": "Qlik Cloud",
     "description": "Consolidated OpenAPI specification for published Qlik Cloud APIs.\n\nSee [withdave/qc-specs](https://github.com/withdave/qc-specs) for detailed configuration steps.\n\n## Authentication\n\nEndpoints on the `/api` path in this collection support authentication via API key or OAuth2. Use API key authentication if you want to get started fast or access content as your interactive user, or OAuth2 Machine-to-Machine authentication for the best security and deeper integration.",
-    "version": "1.0.89",
+    "version": "1.0.90",
     "contact": {
       "name": "Dave Channon",
       "url": "https://github.com/withdave/qc-specs"
@@ -988,22 +988,22 @@
         },
         "parameters": [
           {
-            "$ref": "#/components/parameters/analytics-change-stores_JWTAuthHeader"
-          },
-          {
-            "$ref": "#/components/parameters/analytics-change-stores_PageParam"
-          },
-          {
-            "$ref": "#/components/parameters/analytics-change-stores_LimitParam"
+            "$ref": "#/components/parameters/analytics-change-stores_SpaceIdParam"
           },
           {
             "$ref": "#/components/parameters/analytics-change-stores_FilterParamChangeStores"
           },
           {
+            "$ref": "#/components/parameters/analytics-change-stores_LimitParam"
+          },
+          {
+            "$ref": "#/components/parameters/analytics-change-stores_PageParam"
+          },
+          {
             "$ref": "#/components/parameters/analytics-change-stores_SortParamChangeStores"
           },
           {
-            "$ref": "#/components/parameters/analytics-change-stores_SpaceIdParam"
+            "$ref": "#/components/parameters/analytics-change-stores_JWTAuthHeader"
           }
         ],
         "description": "Returns a list of change-stores, accessible to the user.",
@@ -1045,10 +1045,10 @@
         },
         "parameters": [
           {
-            "$ref": "#/components/parameters/analytics-change-stores_JWTAuthHeader"
+            "$ref": "#/components/parameters/analytics-change-stores_StoreId"
           },
           {
-            "$ref": "#/components/parameters/analytics-change-stores_StoreId"
+            "$ref": "#/components/parameters/analytics-change-stores_JWTAuthHeader"
           }
         ],
         "description": "Returns detailed information about a specific change store, such as its configuration and associated charts.",
@@ -1090,22 +1090,22 @@
         },
         "parameters": [
           {
-            "$ref": "#/components/parameters/analytics-change-stores_JWTAuthHeader"
-          },
-          {
             "$ref": "#/components/parameters/analytics-change-stores_StoreId"
-          },
-          {
-            "$ref": "#/components/parameters/analytics-change-stores_PageParam"
-          },
-          {
-            "$ref": "#/components/parameters/analytics-change-stores_LimitParam"
           },
           {
             "$ref": "#/components/parameters/analytics-change-stores_FilterParamChanges"
           },
           {
+            "$ref": "#/components/parameters/analytics-change-stores_LimitParam"
+          },
+          {
+            "$ref": "#/components/parameters/analytics-change-stores_PageParam"
+          },
+          {
             "$ref": "#/components/parameters/analytics-change-stores_SortParamChanges"
+          },
+          {
+            "$ref": "#/components/parameters/analytics-change-stores_JWTAuthHeader"
           }
         ],
         "description": "Returns a list of changes within the specified change-store.",
@@ -1156,19 +1156,19 @@
             "description": "When set to true, the records returned by this endpoint will include the latest change (if available) for each editable column in the record. This parameter should be used in combination with a filter on updatedAt for use cases that require all editable columns to be included in each response."
           },
           {
-            "$ref": "#/components/parameters/analytics-change-stores_JWTAuthHeader"
-          },
-          {
             "$ref": "#/components/parameters/analytics-change-stores_StoreId"
           },
           {
-            "$ref": "#/components/parameters/analytics-change-stores_PageParam"
+            "$ref": "#/components/parameters/analytics-change-stores_FilterParamChanges"
           },
           {
             "$ref": "#/components/parameters/analytics-change-stores_LimitParam"
           },
           {
-            "$ref": "#/components/parameters/analytics-change-stores_FilterParamChanges"
+            "$ref": "#/components/parameters/analytics-change-stores_PageParam"
+          },
+          {
+            "$ref": "#/components/parameters/analytics-change-stores_JWTAuthHeader"
           }
         ],
         "description": "Returns changes in tabular format, showing modified rows with optional expansion to include all columns.",
@@ -1210,22 +1210,22 @@
         },
         "parameters": [
           {
-            "$ref": "#/components/parameters/analytics-change-stores_JWTAuthHeader"
-          },
-          {
             "$ref": "#/components/parameters/analytics-change-stores_StoreId"
-          },
-          {
-            "$ref": "#/components/parameters/analytics-change-stores_PageParam"
-          },
-          {
-            "$ref": "#/components/parameters/analytics-change-stores_LimitParam"
           },
           {
             "$ref": "#/components/parameters/analytics-change-stores_FilterParamEditableColumns"
           },
           {
+            "$ref": "#/components/parameters/analytics-change-stores_LimitParam"
+          },
+          {
+            "$ref": "#/components/parameters/analytics-change-stores_PageParam"
+          },
+          {
             "$ref": "#/components/parameters/analytics-change-stores_SortParamEditableColumns"
+          },
+          {
+            "$ref": "#/components/parameters/analytics-change-stores_JWTAuthHeader"
           }
         ],
         "description": "Returns a paginated list of editable-columns that belong to the specified change store, supporting optional filtering and sorting.",
@@ -13822,10 +13822,10 @@
             "description": "Media type accepted for the downloaded brand file."
           },
           {
-            "$ref": "#/components/parameters/brands_brand-id"
+            "$ref": "#/components/parameters/brands_brand-file-id"
           },
           {
-            "$ref": "#/components/parameters/brands_brand-file-id"
+            "$ref": "#/components/parameters/brands_brand-id"
           }
         ],
         "description": "Downloads the specified brand file.",
@@ -13875,10 +13875,10 @@
         },
         "parameters": [
           {
-            "$ref": "#/components/parameters/brands_brand-id"
+            "$ref": "#/components/parameters/brands_brand-file-id"
           },
           {
-            "$ref": "#/components/parameters/brands_brand-file-id"
+            "$ref": "#/components/parameters/brands_brand-id"
           }
         ],
         "description": "Creates a brand file for the specified identifier.",
@@ -13951,10 +13951,10 @@
         },
         "parameters": [
           {
-            "$ref": "#/components/parameters/brands_brand-id"
+            "$ref": "#/components/parameters/brands_brand-file-id"
           },
           {
-            "$ref": "#/components/parameters/brands_brand-file-id"
+            "$ref": "#/components/parameters/brands_brand-id"
           }
         ],
         "description": "Updates the specified brand file.",
@@ -14020,10 +14020,10 @@
         },
         "parameters": [
           {
-            "$ref": "#/components/parameters/brands_brand-id"
+            "$ref": "#/components/parameters/brands_brand-file-id"
           },
           {
-            "$ref": "#/components/parameters/brands_brand-file-id"
+            "$ref": "#/components/parameters/brands_brand-id"
           }
         ],
         "description": "Deletes the specified brand file.",
@@ -26158,6 +26158,16 @@
             },
             "description": "The input request conflicts with the current state of the resource."
           },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-governance-data-products_ErrorResponse"
+                }
+              }
+            },
+            "description": "The data product is a published copy and cannot be changed (code `DP-105`). Change the main data product and republish it instead."
+          },
           "500": {
             "content": {
               "application/json": {
@@ -26799,6 +26809,16 @@
             },
             "description": "The input request conflicts with the current state of the resource."
           },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-governance-data-products_ErrorResponse"
+                }
+              }
+            },
+            "description": "The data product is a published copy and cannot be changed (code `DP-105`). Change the main data product and republish it instead."
+          },
           "500": {
             "content": {
               "application/json": {
@@ -26939,10 +26959,10 @@
             "$ref": "#/components/parameters/data-governance-data-products_DataProductIdPath"
           },
           {
-            "$ref": "#/components/parameters/data-governance-data-products_PageOptionalInQuery"
+            "$ref": "#/components/parameters/data-governance-data-products_LimitOptionalInQuery"
           },
           {
-            "$ref": "#/components/parameters/data-governance-data-products_LimitOptionalInQuery"
+            "$ref": "#/components/parameters/data-governance-data-products_PageOptionalInQuery"
           },
           {
             "$ref": "#/components/parameters/data-governance-data-products_SortOptionalInQuery"
@@ -27820,13 +27840,13 @@
         },
         "parameters": [
           {
-            "$ref": "#/components/parameters/data-governance-data-qualities_SortDescendingInQuery"
+            "$ref": "#/components/parameters/data-governance-data-qualities_LimitInQuery"
           },
           {
             "$ref": "#/components/parameters/data-governance-data-qualities_PageInQuery"
           },
           {
-            "$ref": "#/components/parameters/data-governance-data-qualities_LimitInQuery"
+            "$ref": "#/components/parameters/data-governance-data-qualities_SortDescendingInQuery"
           }
         ],
         "description": "Retrieves the dataset-level rule-quality outcomes for a rule, plus the aggregate outcome across the included\ndatasets. When `datasetIds` is provided (max 100), the result and aggregate are limited to those datasets\nthat are accessible to the caller. When `datasetIds` is absent or empty, the service determines all\naccessible datasets where the rule is instantiated and returns the result and aggregate for that scope.\n\nFor each dataset in the resolved scope, the service selects the most recent data quality computation\nacross all connections. Only datasets whose latest computation contains a result for the requested rule\nare included in `ruleQualities` and contribute to `ruleQualityAggregate`. Datasets without a computed\nquality result, or whose latest computation has no result for the requested rule, are excluded; the\nservice does not fall back to an older computation. This behavior also applies when `datasetIds` is\nabsent or empty.\n\nThe `ruleQualities` list is sorted by `datasetId` and paginated using the `page` and `limit` query\nparameters. Set `sortDescending` to `true` to sort in descending order (default is ascending).\n`ruleQualityAggregate` always covers the full resolved scope, independently of sorting and pagination.\n",
@@ -27936,19 +27956,19 @@
             "$ref": "#/components/parameters/data-governance-data-quality-rules_TargetEntityTypeInQuery"
           },
           {
-            "$ref": "#/components/parameters/data-governance-data-quality-rules_PageOptionalInQuery"
+            "$ref": "#/components/parameters/data-governance-data-quality-rules_FieldsOptionalInQuery"
           },
           {
-            "$ref": "#/components/parameters/data-governance-data-quality-rules_RuleIdSortOptionalInQuery"
+            "$ref": "#/components/parameters/data-governance-data-quality-rules_FilterOptionalInQuery"
           },
           {
             "$ref": "#/components/parameters/data-governance-data-quality-rules_LimitOptionalInQuery"
           },
           {
-            "$ref": "#/components/parameters/data-governance-data-quality-rules_FieldsOptionalInQuery"
+            "$ref": "#/components/parameters/data-governance-data-quality-rules_PageOptionalInQuery"
           },
           {
-            "$ref": "#/components/parameters/data-governance-data-quality-rules_FilterOptionalInQuery"
+            "$ref": "#/components/parameters/data-governance-data-quality-rules_RuleIdSortOptionalInQuery"
           }
         ],
         "description": "Lists the Mappings applied to the target entity identified by `targetEntityId` and\n`targetEntityType`.\n\nRead access to the target entity is required: the dataset for `targetEntityType=dataset`,\nor the sprint for `targetEntityType=sprint`. Read access to each associated rule is not\nrequired to list its mappings on that entity.\n\n`filter` supports a single equality predicate on `field` using the Qlik filter grammar\n`field eq \"<fieldName>\"` (single or double quotes); only mappings that bind a rule parameter\nto that dataset field (a `FIELD`-type mapping item whose value equals `<fieldName>`) are\nreturned. Any other `filter` expression is rejected with `400`.\n\n`fields` is a comma-delimited list of top-level properties to keep on each returned item\n(for example `fields=id,ruleId,mappings`). Unselected properties are omitted from the\nresponse; unknown field names are rejected with `400`. Nested paths are not supported.\n",
@@ -28435,19 +28455,19 @@
         },
         "parameters": [
           {
-            "$ref": "#/components/parameters/data-governance-data-quality-rules_TargetEntityTypeOptionalInQuery"
-          },
-          {
             "$ref": "#/components/parameters/data-governance-data-quality-rules_RuleIdPath"
-          },
-          {
-            "$ref": "#/components/parameters/data-governance-data-quality-rules_PageQuery"
           },
           {
             "$ref": "#/components/parameters/data-governance-data-quality-rules_LimitQuery"
           },
           {
+            "$ref": "#/components/parameters/data-governance-data-quality-rules_PageQuery"
+          },
+          {
             "$ref": "#/components/parameters/data-governance-data-quality-rules_SortQuery"
+          },
+          {
+            "$ref": "#/components/parameters/data-governance-data-quality-rules_TargetEntityTypeOptionalInQuery"
           }
         ],
         "description": "Lists the Mappings for the Data Quality Rule identified by `ruleId`. Mappings targeting a\ndataset or sprint the caller is not authorized to read are excluded from the response. When\n`targetEntityType` is provided, only mappings whose target entity matches that type are\nreturned.\n\nPagination is applied to the rule's mappings before filtering by `targetEntityType`\nand read permissions. This is the intended behavior: a page may contain fewer items\nthan `limit` or be empty even when matching, accessible mappings exist on later pages.\nPages are not filled with results from subsequent pages.\n\nThe requested offset, `(page - 1) * limit`, must not exceed 10000. Requests beyond\nthis limit return `400 Bad Request` to prevent excessively expensive database reads,\neven when more mappings exist. `links.next` is omitted when the next page's offset\nwould exceed 10000, even if more mappings exist.\n\nFollow `links.next.href` when present to retrieve the next numbered page, including\nafter an empty page. The next link indicates that more unfiltered mappings exist,\nnot that another matching, accessible mapping is guaranteed. Ordering uses `createdAt`\nand mapping ID; concurrent changes can shift page boundaries between requests.\n",
@@ -28544,9 +28564,6 @@
         },
         "parameters": [
           {
-            "$ref": "#/components/parameters/data-governance-semantic-types_IfNoneMatchHeader"
-          },
-          {
             "$ref": "#/components/parameters/data-governance-semantic-types_FieldsFilterQuery"
           },
           {
@@ -28554,6 +28571,9 @@
           },
           {
             "$ref": "#/components/parameters/data-governance-semantic-types_ParentIdsListQuery"
+          },
+          {
+            "$ref": "#/components/parameters/data-governance-semantic-types_IfNoneMatchHeader"
           }
         ],
         "description": "Retrieves all semantic types for a tenant. Supports conditional requests via the `If-None-Match` header.\n",
@@ -28780,10 +28800,10 @@
         },
         "parameters": [
           {
-            "$ref": "#/components/parameters/data-governance-semantic-types_FieldsFilterQuery"
+            "$ref": "#/components/parameters/data-governance-semantic-types_SemanticTypeIdPath"
           },
           {
-            "$ref": "#/components/parameters/data-governance-semantic-types_SemanticTypeIdPath"
+            "$ref": "#/components/parameters/data-governance-semantic-types_FieldsFilterQuery"
           }
         ],
         "description": "Returns the definition of a single semantic type identified by its ID, including its configuration (regex, dictionary, or compound rules).\n",
@@ -29070,10 +29090,10 @@
             "$ref": "#/components/parameters/data-governance-semantic-types_SemanticTypeIdPath"
           },
           {
-            "$ref": "#/components/parameters/data-governance-semantic-types_PageQuery"
+            "$ref": "#/components/parameters/data-governance-semantic-types_LimitQuery"
           },
           {
-            "$ref": "#/components/parameters/data-governance-semantic-types_LimitQuery"
+            "$ref": "#/components/parameters/data-governance-semantic-types_PageQuery"
           },
           {
             "$ref": "#/components/parameters/data-governance-semantic-types_SortQuery"
@@ -29473,6 +29493,2372 @@
         "x-qlik-stability": "stable",
         "x-qlik-visibility": "public",
         "x-qlik-deprecated": false,
+        "x-qlik-tier": {
+          "tier": "2",
+          "limit": 100
+        }
+      }
+    },
+    "/api/data-pipelines/async-actions/{asyncActionId}": {
+      "get": {
+        "tags": [
+          "actions"
+        ],
+        "summary": "Get action status",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-async-actions_AsyncActionDetails"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-async-actions_Errors"
+                }
+              }
+            },
+            "description": "Action not found, or its status is no longer available (the status is kept for about 60 minutes after the action ends)."
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "asyncActionId",
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "example": {
+                "value": "9c3a4525-7df1-4d7b-a567-1b61bff13023"
+              }
+            },
+            "required": true,
+            "description": "GUID identifying the asynchronous action."
+          },
+          {
+            "in": "query",
+            "name": "detailed",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            },
+            "required": false,
+            "description": "Specifies whether to include detailed status information in the response. Set to `true` to return detailed information."
+          }
+        ],
+        "description": "Retrieves the status of an asynchronous operation. The action has finished when `state` is `COMPLETED`, `FAILED`, `CANCELED` or `SKIPPED`. When it fails, `error` holds the details. For `PROJECT_PREPARE` and `PROJECT_VALIDATE`, `COMPLETED` means the operation finished for the project even if some of its tasks failed, so the action succeeded only when `taskProgress.failed` and `taskProgress.canceled` are `0`. For the other action types, the action succeeded when `state` is `COMPLETED`. Set `detailed=true` to also return `taskDetails`, with the `state` and `error` of each task. The status is kept for about 60 minutes after the action ends; after that, this endpoint returns 404.",
+        "operationId": "data-pipelines-async-actions_getAsyncActionStatus",
+        "x-qlik-replaces": [
+          "GET:/v1/di-projects/actions/{actionId}"
+        ],
+        "x-qlik-stability": "stable",
+        "x-qlik-deprecated": false,
+        "x-qlik-visibility": "public",
+        "x-qlik-tier": {
+          "tier": "1",
+          "limit": 1000
+        }
+      }
+    },
+    "/api/data-pipelines/projects": {
+      "get": {
+        "tags": [
+          "projects"
+        ],
+        "summary": "List projects",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_ListProjectsRsp"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_Errors"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_Errors"
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "name": "filter",
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "description": "A filter expression that selects the items to return. A comparison has the form `<property> <operator> <value>`, where `<property>` is a property of the returned items and `<operator>` is `eq`, `ne`, `gt`, `ge`, `lt`, `le`, `co` (contains), `sw` (starts with), `ew` (ends with) or `pr` (has a value; takes no value). Enclose string values in double quotes. String comparisons are case-insensitive. Combine comparisons with `and`, `or`, `not` and parentheses. Example: `name co \"sales\" and name ne \"sales_archive\"`."
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 20,
+              "maximum": 100,
+              "minimum": 1
+            },
+            "required": false,
+            "description": "The preferred number of entries returned per page."
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "description": "Cursor of the page to return. Follow the `href` of `links.next` or `links.prev` from the previous response."
+          },
+          {
+            "in": "query",
+            "name": "sort",
+            "schema": {
+              "enum": [
+                "name",
+                "+name",
+                "-name",
+                "createdAt",
+                "+createdAt",
+                "-createdAt",
+                "updatedAt",
+                "+updatedAt",
+                "-updatedAt"
+              ],
+              "type": "string",
+              "default": "+name"
+            },
+            "required": false,
+            "description": "The field to sort by, with an optional +/- prefix for ascending or descending order."
+          },
+          {
+            "in": "query",
+            "name": "spaceId",
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "description": "Filter by space id"
+          }
+        ],
+        "description": "List data integration projects.",
+        "operationId": "data-pipelines-projects_listProjects",
+        "x-qlik-replaces": [
+          "GET:/v1/di-projects"
+        ],
+        "x-qlik-stability": "stable",
+        "x-qlik-deprecated": false,
+        "x-qlik-visibility": "public",
+        "x-qlik-tier": {
+          "tier": "1",
+          "limit": 1000
+        }
+      },
+      "post": {
+        "tags": [
+          "projects"
+        ],
+        "summary": "Create a project",
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_ProjectItemRsp"
+                }
+              }
+            },
+            "description": "Created"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_Errors"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_Errors"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_Errors"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "description": "Creates a new data integration project in the specified space.",
+        "operationId": "data-pipelines-projects_createProject",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/data-pipelines-projects_CreateProjectReq"
+              }
+            }
+          },
+          "required": true,
+          "description": "The details of the project to create"
+        },
+        "x-qlik-replaces": [
+          "POST:/v1/di-projects"
+        ],
+        "x-qlik-stability": "stable",
+        "x-qlik-deprecated": false,
+        "x-qlik-visibility": "public",
+        "x-qlik-tier": {
+          "tier": "2",
+          "limit": 100
+        }
+      }
+    },
+    "/api/data-pipelines/projects/{projectId}": {
+      "get": {
+        "tags": [
+          "projects"
+        ],
+        "summary": "Get a project",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_ProjectItemRsp"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_Errors"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_Errors"
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "projectId",
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "example": {
+                "value": "65424a71c11367914c1e659b"
+              }
+            },
+            "required": true,
+            "description": "Identifier of the data project."
+          }
+        ],
+        "description": "Get a specific data integration project.",
+        "operationId": "data-pipelines-projects_getProject",
+        "x-qlik-replaces": [
+          "GET:/v1/di-projects/{projectId}"
+        ],
+        "x-qlik-stability": "stable",
+        "x-qlik-deprecated": false,
+        "x-qlik-visibility": "public",
+        "x-qlik-tier": {
+          "tier": "1",
+          "limit": 1000
+        }
+      }
+    },
+    "/api/data-pipelines/projects/{projectId}/actions/export": {
+      "post": {
+        "tags": [
+          "project deployment"
+        ],
+        "summary": "Export a project",
+        "responses": {
+          "200": {
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_Errors"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_Errors"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "406": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_Errors"
+                }
+              }
+            },
+            "description": "Not Acceptable. The MIME type requested in the Accept header is not supported. This endpoint only supports `application/octet-stream`."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_Errors"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_Errors"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "projectId",
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "example": {
+                "value": "65424a71c11367914c1e659b"
+              }
+            },
+            "required": true,
+            "description": "Identifier of the data project."
+          }
+        ],
+        "description": "Exports the specified data integration project.",
+        "operationId": "data-pipelines-projects_exportProject",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/data-pipelines-projects_ExportProjectReq"
+              }
+            }
+          },
+          "required": true,
+          "description": "Options for the export process"
+        },
+        "x-qlik-replaces": [
+          "POST:/v1/di-projects/{projectId}/actions/export"
+        ],
+        "x-qlik-stability": "stable",
+        "x-qlik-deprecated": false,
+        "x-qlik-visibility": "public",
+        "x-qlik-tier": {
+          "tier": "2",
+          "limit": 100
+        }
+      }
+    },
+    "/api/data-pipelines/projects/{projectId}/actions/import": {
+      "post": {
+        "tags": [
+          "project deployment"
+        ],
+        "summary": "Import a project",
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_AsyncActionRsp"
+                }
+              }
+            },
+            "headers": {
+              "Location": {
+                "$ref": "#/components/headers/data-pipelines-projects_AsyncActionLocation"
+              }
+            },
+            "description": "The project import has started. Track progress using the returned asyncActionId (GUID) with `GET /api/data-pipelines/async-actions/{asyncActionId}`."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_Errors"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_Errors"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_Errors"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_Errors"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "projectId",
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "example": {
+                "value": "65424a71c11367914c1e659b"
+              }
+            },
+            "required": true,
+            "description": "Identifier of the data project."
+          }
+        ],
+        "description": "Imports a data integration project from a `.zip` file and returns an asynchronous action ID (GUID) for tracking the background import. The file can contain YAML project definitions or a legacy JSON export. Tasks are matched to the project's existing tasks by ID: tasks in the file are created or updated, and existing tasks that are not in the file are deleted. If one of those tasks can't be deleted, the import fails. If the import fails, the project is restored to its state before the import, so you can fix the file and retry. The project must already have its export variables set, and importing into a personal space is not supported. Errors are reported in the asynchronous action status. Poll the status using `GET /api/data-pipelines/async-actions/{asyncActionId}`.",
+        "operationId": "data-pipelines-projects_importProject",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "zip"
+                ],
+                "properties": {
+                  "zip": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          },
+          "required": true,
+          "description": "A `.zip` file containing the project to import"
+        },
+        "x-qlik-replaces": [
+          "POST:/v1/di-projects/{projectId}/actions/import",
+          "POST:/v1/di-projects/{projectId}/actions/import-async"
+        ],
+        "x-qlik-stability": "stable",
+        "x-qlik-deprecated": false,
+        "x-qlik-visibility": "public",
+        "x-qlik-tier": {
+          "tier": "2",
+          "limit": 100
+        }
+      }
+    },
+    "/api/data-pipelines/projects/{projectId}/actions/prepare": {
+      "post": {
+        "tags": [
+          "project actions"
+        ],
+        "summary": "Prepare a project",
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_AsyncActionRsp"
+                }
+              }
+            },
+            "headers": {
+              "Location": {
+                "$ref": "#/components/headers/data-pipelines-projects_AsyncActionLocation"
+              }
+            },
+            "description": "Preparation started. Track progress with `GET /api/data-pipelines/async-actions/{asyncActionId}`, using the `asyncActionId` from the response body or the `Location` header."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_Errors"
+                }
+              }
+            },
+            "description": "Invalid request"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_Errors"
+                }
+              }
+            },
+            "description": "Project not found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_Errors"
+                }
+              }
+            },
+            "description": "Conflict"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "projectId",
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "example": {
+                "value": "65424a71c11367914c1e659b"
+              }
+            },
+            "required": true,
+            "description": "Identifier of the data project."
+          }
+        ],
+        "description": "Prepares the data integration project and its tasks for execution.",
+        "operationId": "data-pipelines-projects_prepareProject",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/data-pipelines-projects_PrepareProjectReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "x-qlik-replaces": [
+          "POST:/v1/di-projects/{projectId}/actions/prepare"
+        ],
+        "x-qlik-stability": "stable",
+        "x-qlik-deprecated": false,
+        "x-qlik-visibility": "public",
+        "x-qlik-tier": {
+          "tier": "2",
+          "limit": 100
+        }
+      }
+    },
+    "/api/data-pipelines/projects/{projectId}/actions/validate": {
+      "post": {
+        "tags": [
+          "project actions"
+        ],
+        "summary": "Validate a project",
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_AsyncActionRsp"
+                }
+              }
+            },
+            "headers": {
+              "Location": {
+                "$ref": "#/components/headers/data-pipelines-projects_AsyncActionLocation"
+              }
+            },
+            "description": "Validation started. Track progress with `GET /api/data-pipelines/async-actions/{asyncActionId}`, using the `asyncActionId` from the response body or the `Location` header."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_Errors"
+                }
+              }
+            },
+            "description": "Invalid request"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_Errors"
+                }
+              }
+            },
+            "description": "Project not found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_Errors"
+                }
+              }
+            },
+            "description": "Conflict"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "projectId",
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "example": {
+                "value": "65424a71c11367914c1e659b"
+              }
+            },
+            "required": true,
+            "description": "Identifier of the data project."
+          }
+        ],
+        "description": "Validates the data integration project and its tasks.",
+        "operationId": "data-pipelines-projects_validateProject",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/data-pipelines-projects_ValidateProjectReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "x-qlik-replaces": [
+          "POST:/v1/di-projects/{projectId}/actions/validate"
+        ],
+        "x-qlik-stability": "stable",
+        "x-qlik-deprecated": false,
+        "x-qlik-visibility": "public",
+        "x-qlik-tier": {
+          "tier": "2",
+          "limit": 100
+        }
+      }
+    },
+    "/api/data-pipelines/projects/{projectId}/bindings": {
+      "get": {
+        "tags": [
+          "project deployment"
+        ],
+        "summary": "Get project export variables",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_GetExportProjectVariablesRsp"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_Errors"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_Errors"
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "projectId",
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "example": {
+                "value": "65424a71c11367914c1e659b"
+              }
+            },
+            "required": true,
+            "description": "Identifier of the data project."
+          },
+          {
+            "in": "query",
+            "name": "recalculate",
+            "schema": {
+              "type": "boolean",
+              "default": true
+            },
+            "required": false,
+            "description": "Recalculate the bindings if true, otherwise saved bindings are returned."
+          }
+        ],
+        "description": "Retrieves the export variables for a specific data integration project.",
+        "operationId": "data-pipelines-projects_getProjectExportVariables",
+        "x-qlik-replaces": [
+          "GET:/v1/di-projects/{projectId}/bindings"
+        ],
+        "x-qlik-stability": "stable",
+        "x-qlik-deprecated": false,
+        "x-qlik-visibility": "public",
+        "x-qlik-tier": {
+          "tier": "1",
+          "limit": 1000
+        }
+      },
+      "put": {
+        "tags": [
+          "project deployment"
+        ],
+        "summary": "Update project export variables",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_UpdateExportProjectVariablesRsp"
+                }
+              }
+            },
+            "description": "The export variables were updated. The response is an empty object."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_Errors"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_Errors"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_Errors"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_Errors"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "projectId",
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "example": {
+                "value": "65424a71c11367914c1e659b"
+              }
+            },
+            "required": true,
+            "description": "Identifier of the data project."
+          }
+        ],
+        "description": "Updates the export variables for a specific data integration project.",
+        "operationId": "data-pipelines-projects_updateProjectExportVariables",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/data-pipelines-projects_UpdateExportProjectVariablesReq"
+              }
+            }
+          },
+          "required": true,
+          "description": "The details of the export variables to update"
+        },
+        "x-qlik-replaces": [
+          "PUT:/v1/di-projects/{projectId}/bindings"
+        ],
+        "x-qlik-stability": "stable",
+        "x-qlik-deprecated": false,
+        "x-qlik-visibility": "public",
+        "x-qlik-tier": {
+          "tier": "2",
+          "limit": 100
+        }
+      }
+    },
+    "/api/data-pipelines/projects/{projectId}/tasks": {
+      "get": {
+        "tags": [
+          "tasks"
+        ],
+        "summary": "List project tasks",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_ListProjectTasksRsp"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_Errors"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_Errors"
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "projectId",
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "example": {
+                "value": "65424a71c11367914c1e659b"
+              }
+            },
+            "required": true,
+            "description": "Identifier of the data project."
+          },
+          {
+            "in": "query",
+            "name": "filter",
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "description": "A filter expression that selects the items to return. A comparison has the form `<property> <operator> <value>`, where `<property>` is a property of the returned items and `<operator>` is `eq`, `ne`, `gt`, `ge`, `lt`, `le`, `co` (contains), `sw` (starts with), `ew` (ends with) or `pr` (has a value; takes no value). Enclose string values in double quotes. String comparisons are case-insensitive. Combine comparisons with `and`, `or`, `not` and parentheses. Example: `name co \"sales\" and name ne \"sales_archive\"`."
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 20,
+              "maximum": 100,
+              "minimum": 1
+            },
+            "required": false,
+            "description": "The preferred number of entries returned per page."
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "description": "Cursor of the page to return. Follow the `href` of `links.next` or `links.prev` from the previous response."
+          },
+          {
+            "in": "query",
+            "name": "sort",
+            "schema": {
+              "enum": [
+                "name",
+                "+name",
+                "-name",
+                "createdAt",
+                "+createdAt",
+                "-createdAt",
+                "updatedAt",
+                "+updatedAt",
+                "-updatedAt"
+              ],
+              "type": "string",
+              "default": "+name"
+            },
+            "required": false,
+            "description": "The field to sort by, with an optional +/- prefix for ascending or descending order."
+          }
+        ],
+        "description": "Lists data tasks within a given data integration project.",
+        "operationId": "data-pipelines-projects_listProjectTasks",
+        "x-qlik-replaces": [
+          "GET:/v1/di-projects/{projectId}/di-tasks"
+        ],
+        "x-qlik-stability": "stable",
+        "x-qlik-deprecated": false,
+        "x-qlik-visibility": "public",
+        "x-qlik-tier": {
+          "tier": "1",
+          "limit": 1000
+        }
+      }
+    },
+    "/api/data-pipelines/projects/{projectId}/tasks/{dataTaskId}": {
+      "get": {
+        "tags": [
+          "tasks"
+        ],
+        "summary": "Get a project task",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_DataTaskItemRsp"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_Errors"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_Errors"
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "dataTaskId",
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "example": {
+                "value": "task-cYSY"
+              }
+            },
+            "required": true,
+            "description": "Identifier of the data task."
+          },
+          {
+            "in": "path",
+            "name": "projectId",
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "example": {
+                "value": "65424a71c11367914c1e659b"
+              }
+            },
+            "required": true,
+            "description": "Identifier of the data project."
+          }
+        ],
+        "description": "Get a specific data task within a project.",
+        "operationId": "data-pipelines-projects_getDataTask",
+        "x-qlik-replaces": [
+          "GET:/v1/di-projects/{projectId}/di-tasks/{dataTaskId}"
+        ],
+        "x-qlik-stability": "stable",
+        "x-qlik-deprecated": false,
+        "x-qlik-visibility": "public",
+        "x-qlik-tier": {
+          "tier": "1",
+          "limit": 1000
+        }
+      }
+    },
+    "/api/data-pipelines/projects/{projectId}/tasks/{dataTaskId}/actions/prepare": {
+      "post": {
+        "tags": [
+          "task actions"
+        ],
+        "summary": "Prepare a project task",
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_AsyncActionRsp"
+                }
+              }
+            },
+            "headers": {
+              "Location": {
+                "$ref": "#/components/headers/data-pipelines-projects_AsyncActionLocation"
+              }
+            },
+            "description": "Preparation started. Track progress with `GET /api/data-pipelines/async-actions/{asyncActionId}`, using the `asyncActionId` from the response body or the `Location` header."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_Errors"
+                }
+              }
+            },
+            "description": "Invalid request"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_Errors"
+                }
+              }
+            },
+            "description": "Task not found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_Errors"
+                }
+              }
+            },
+            "description": "Conflict"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "dataTaskId",
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "example": {
+                "value": "task-cYSY"
+              }
+            },
+            "required": true,
+            "description": "Identifier of the data task."
+          },
+          {
+            "in": "path",
+            "name": "projectId",
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "example": {
+                "value": "65424a71c11367914c1e659b"
+              }
+            },
+            "required": true,
+            "description": "Identifier of the data project."
+          }
+        ],
+        "description": "Prepares the specified data task for execution.",
+        "operationId": "data-pipelines-projects_prepareTask",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/data-pipelines-projects_PrepareTaskReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "x-qlik-replaces": [
+          "POST:/v1/di-projects/{projectId}/di-tasks/{dataTaskId}/actions/prepare"
+        ],
+        "x-qlik-stability": "stable",
+        "x-qlik-deprecated": false,
+        "x-qlik-visibility": "public",
+        "x-qlik-tier": {
+          "tier": "2",
+          "limit": 100
+        }
+      }
+    },
+    "/api/data-pipelines/projects/{projectId}/tasks/{dataTaskId}/actions/recreate-datasets": {
+      "post": {
+        "tags": [
+          "task actions"
+        ],
+        "summary": "Recreate task datasets",
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_AsyncActionRsp"
+                }
+              }
+            },
+            "headers": {
+              "Location": {
+                "$ref": "#/components/headers/data-pipelines-projects_AsyncActionLocation"
+              }
+            },
+            "description": "Started recreating datasets. Track progress with `GET /api/data-pipelines/async-actions/{asyncActionId}`, using the `asyncActionId` from the response body or the `Location` header."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_Errors"
+                }
+              }
+            },
+            "description": "Invalid request"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_Errors"
+                }
+              }
+            },
+            "description": "Task or project not found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_Errors"
+                }
+              }
+            },
+            "description": "Conflict"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "dataTaskId",
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "example": {
+                "value": "task-cYSY"
+              }
+            },
+            "required": true,
+            "description": "Identifier of the data task."
+          },
+          {
+            "in": "path",
+            "name": "projectId",
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "example": {
+                "value": "65424a71c11367914c1e659b"
+              }
+            },
+            "required": true,
+            "description": "Identifier of the data project."
+          }
+        ],
+        "description": "Recreates datasets in the specified data task. The operation runs as a `TASK_PREPARE` asynchronous action.",
+        "operationId": "data-pipelines-projects_recreateTaskDatasets",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/data-pipelines-projects_RecreateTaskDatasetsReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "x-qlik-replaces": [
+          "POST:/v1/di-projects/{projectId}/di-tasks/{dataTaskId}/actions/recreateDatasets",
+          "POST:/v1/di-projects/{projectId}/di-tasks/{dataTaskId}/actions/recreate-datasets"
+        ],
+        "x-qlik-stability": "stable",
+        "x-qlik-deprecated": false,
+        "x-qlik-visibility": "public",
+        "x-qlik-tier": {
+          "tier": "2",
+          "limit": 100
+        }
+      }
+    },
+    "/api/data-pipelines/projects/{projectId}/tasks/{dataTaskId}/actions/request-reload": {
+      "post": {
+        "tags": [
+          "task actions"
+        ],
+        "summary": "Request dataset reload",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_ReloadRequestResponse"
+                }
+              }
+            },
+            "description": "Reload request registered."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_Errors"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_Errors"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_Errors"
+                }
+              }
+            },
+            "description": "Conflict"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "dataTaskId",
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "example": {
+                "value": "task-cYSY"
+              }
+            },
+            "required": true,
+            "description": "Identifier of the data task."
+          },
+          {
+            "in": "path",
+            "name": "projectId",
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "example": {
+                "value": "65424a71c11367914c1e659b"
+              }
+            },
+            "required": true,
+            "description": "Identifier of the data project."
+          }
+        ],
+        "description": "Registers a request to reload the datasets associated with the specified data task. The reload does not occur immediately; it will take effect on the next scheduled or manual run of the task.\n",
+        "operationId": "data-pipelines-projects_reloadTask",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/data-pipelines-projects_ReloadTaskReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "x-qlik-replaces": [
+          "POST:/v1/di-projects/{projectId}/di-tasks/{dataTaskId}/actions/request-reload"
+        ],
+        "x-qlik-stability": "stable",
+        "x-qlik-deprecated": false,
+        "x-qlik-visibility": "public",
+        "x-qlik-tier": {
+          "tier": "2",
+          "limit": 100
+        }
+      }
+    },
+    "/api/data-pipelines/projects/{projectId}/tasks/{dataTaskId}/actions/start": {
+      "post": {
+        "tags": [
+          "task actions"
+        ],
+        "summary": "Start a project task",
+        "responses": {
+          "204": {
+            "description": "NO CONTENT"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_Errors"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_Errors"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_Errors"
+                }
+              }
+            },
+            "description": "Conflict"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "dataTaskId",
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "example": {
+                "value": "task-cYSY"
+              }
+            },
+            "required": true,
+            "description": "Identifier of the data task."
+          },
+          {
+            "in": "path",
+            "name": "projectId",
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "example": {
+                "value": "65424a71c11367914c1e659b"
+              }
+            },
+            "required": true,
+            "description": "Identifier of the data project."
+          }
+        ],
+        "description": "Start a data task on a data integration project.",
+        "operationId": "data-pipelines-projects_startDataTask",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/data-pipelines-projects_StartTaskReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "x-qlik-replaces": [
+          "POST:/v1/di-projects/{projectId}/di-tasks/{dataTaskId}/runtime/actions/start"
+        ],
+        "x-qlik-stability": "stable",
+        "x-qlik-deprecated": false,
+        "x-qlik-visibility": "public",
+        "x-qlik-tier": {
+          "tier": "2",
+          "limit": 100
+        }
+      }
+    },
+    "/api/data-pipelines/projects/{projectId}/tasks/{dataTaskId}/actions/stop": {
+      "post": {
+        "tags": [
+          "task actions"
+        ],
+        "summary": "Stop a project task",
+        "responses": {
+          "204": {
+            "description": "NO CONTENT"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_Errors"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_Errors"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_Errors"
+                }
+              }
+            },
+            "description": "Conflict"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "dataTaskId",
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "example": {
+                "value": "task-cYSY"
+              }
+            },
+            "required": true,
+            "description": "Identifier of the data task."
+          },
+          {
+            "in": "path",
+            "name": "projectId",
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "example": {
+                "value": "65424a71c11367914c1e659b"
+              }
+            },
+            "required": true,
+            "description": "Identifier of the data project."
+          }
+        ],
+        "description": "Stop a data task on a data integration project.",
+        "operationId": "data-pipelines-projects_stopDataTask",
+        "x-qlik-replaces": [
+          "POST:/v1/di-projects/{projectId}/di-tasks/{dataTaskId}/runtime/actions/stop"
+        ],
+        "x-qlik-stability": "stable",
+        "x-qlik-deprecated": false,
+        "x-qlik-visibility": "public",
+        "x-qlik-tier": {
+          "tier": "2",
+          "limit": 100
+        }
+      }
+    },
+    "/api/data-pipelines/projects/{projectId}/tasks/{dataTaskId}/actions/validate": {
+      "post": {
+        "tags": [
+          "task actions"
+        ],
+        "summary": "Validate a project task",
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_AsyncActionRsp"
+                }
+              }
+            },
+            "headers": {
+              "Location": {
+                "$ref": "#/components/headers/data-pipelines-projects_AsyncActionLocation"
+              }
+            },
+            "description": "Validation started. Track progress with `GET /api/data-pipelines/async-actions/{asyncActionId}`, using the `asyncActionId` from the response body or the `Location` header."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_Errors"
+                }
+              }
+            },
+            "description": "Invalid request"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_Errors"
+                }
+              }
+            },
+            "description": "Task not found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_Errors"
+                }
+              }
+            },
+            "description": "Conflict"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "dataTaskId",
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "example": {
+                "value": "task-cYSY"
+              }
+            },
+            "required": true,
+            "description": "Identifier of the data task."
+          },
+          {
+            "in": "path",
+            "name": "projectId",
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "example": {
+                "value": "65424a71c11367914c1e659b"
+              }
+            },
+            "required": true,
+            "description": "Identifier of the data project."
+          }
+        ],
+        "description": "Validates the specified data task.",
+        "operationId": "data-pipelines-projects_validateTask",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/data-pipelines-projects_ValidateTaskReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "x-qlik-replaces": [
+          "POST:/v1/di-projects/{projectId}/di-tasks/{dataTaskId}/actions/validate"
+        ],
+        "x-qlik-stability": "stable",
+        "x-qlik-deprecated": false,
+        "x-qlik-visibility": "public",
+        "x-qlik-tier": {
+          "tier": "2",
+          "limit": 100
+        }
+      }
+    },
+    "/api/data-pipelines/projects/{projectId}/tasks/{dataTaskId}/runs": {
+      "get": {
+        "tags": [
+          "task run history"
+        ],
+        "summary": "Search task run history",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_SearchTaskRunsRsp"
+                }
+              }
+            },
+            "description": "Search results retrieved successfully."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_Errors"
+                }
+              }
+            },
+            "description": "Invalid request. Check parameter formats and filter syntax."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_Errors"
+                }
+              }
+            },
+            "description": "Project or task not found."
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "dataTaskId",
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "example": {
+                "value": "task-cYSY"
+              }
+            },
+            "required": true,
+            "description": "Identifier of the data task."
+          },
+          {
+            "in": "path",
+            "name": "projectId",
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "example": {
+                "value": "65424a71c11367914c1e659b"
+              }
+            },
+            "required": true,
+            "description": "Identifier of the data project."
+          },
+          {
+            "in": "query",
+            "name": "filter",
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "description": "A filter expression that selects the runs to return. Combine conditions with `and`. Supported conditions:\n- `id`, `status` and `subStatus` with `eq` or `in` (matches any of the values), or `ne` or `not in` (matches none of the values). List values in parentheses, separated by commas.\n- `period between (\"<start>\", \"<end>\")`, or the equivalent `startTime ge \"<start>\" and endTime le \"<end>\"`. Both bounds are required.\n\nEnclose string values in double quotes. Example: `status in (\"FAILED\", \"TERMINATED\") and period between (\"2024-03-01T00:00:00Z\", \"2024-03-02T00:00:00Z\")`.\n"
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 20,
+              "maximum": 100,
+              "minimum": 1
+            },
+            "required": false,
+            "description": "The preferred number of entries returned per page."
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "description": "Cursor of the page to return. Follow the `href` of `links.next` from the previous response."
+          }
+        ],
+        "description": "Returns a paginated list of historical run instances for the specified data task, filtered by the provided criteria.",
+        "operationId": "data-pipelines-projects_searchTaskRuns",
+        "x-qlik-replaces": [
+          "POST:/v1/di-projects/{projectId}/di-tasks/{dataTaskId}/runtime/runs/actions/search"
+        ],
+        "x-qlik-stability": "stable",
+        "x-qlik-deprecated": false,
+        "x-qlik-visibility": "public",
+        "x-qlik-tier": {
+          "tier": "1",
+          "limit": 1000
+        }
+      }
+    },
+    "/api/data-pipelines/projects/{projectId}/tasks/{dataTaskId}/runs/{runId}/state": {
+      "get": {
+        "tags": [
+          "task run history"
+        ],
+        "summary": "Get task run history state",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_DataTaskInstanceState"
+                }
+              }
+            },
+            "description": "Run execution state retrieved successfully."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_Errors"
+                }
+              }
+            },
+            "description": "Invalid request or missing parameters."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_Errors"
+                }
+              }
+            },
+            "description": "Task run not found."
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "dataTaskId",
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "example": {
+                "value": "task-cYSY"
+              }
+            },
+            "required": true,
+            "description": "Identifier of the data task."
+          },
+          {
+            "in": "path",
+            "name": "projectId",
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "example": {
+                "value": "65424a71c11367914c1e659b"
+              }
+            },
+            "required": true,
+            "description": "Identifier of the data project."
+          },
+          {
+            "in": "path",
+            "name": "runId",
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "example": {
+                "value": "run-abc123"
+              }
+            },
+            "required": true,
+            "description": "Identifier of the run instance."
+          }
+        ],
+        "description": "Returns the state of a specific historical run instance for a data task, including execution progress and any errors encountered. `state` is the runtime state saved with the run, not its final status: for a `MISFIRED` or `TERMINATED` run, it may show an earlier state, or this operation returns `404` if no state was saved. Use `searchTaskRuns` to get a run's exact status.",
+        "operationId": "data-pipelines-projects_getTaskRunState",
+        "x-qlik-replaces": [
+          "GET:/v1/di-projects/{projectId}/di-tasks/{dataTaskId}/runtime/runs/{runId}/state"
+        ],
+        "x-qlik-stability": "stable",
+        "x-qlik-deprecated": false,
+        "x-qlik-visibility": "public",
+        "x-qlik-tier": {
+          "tier": "1",
+          "limit": 1000
+        }
+      }
+    },
+    "/api/data-pipelines/projects/{projectId}/tasks/{dataTaskId}/runs/{runId}/state/datasets": {
+      "get": {
+        "tags": [
+          "task run history"
+        ],
+        "summary": "List dataset run history states",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_ListTaskRunDatasetsRsp"
+                }
+              }
+            },
+            "description": "Dataset-level state for the specified run instance retrieved successfully."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_Errors"
+                }
+              }
+            },
+            "description": "Invalid request or missing parameters."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_Errors"
+                }
+              }
+            },
+            "description": "Task run not found."
+          },
+          "410": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_Errors"
+                }
+              }
+            },
+            "description": "Gone — the dataset state for this run has been purged due to retention policy."
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "dataTaskId",
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "example": {
+                "value": "task-cYSY"
+              }
+            },
+            "required": true,
+            "description": "Identifier of the data task."
+          },
+          {
+            "in": "path",
+            "name": "projectId",
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "example": {
+                "value": "65424a71c11367914c1e659b"
+              }
+            },
+            "required": true,
+            "description": "Identifier of the data project."
+          },
+          {
+            "in": "path",
+            "name": "runId",
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "example": {
+                "value": "run-abc123"
+              }
+            },
+            "required": true,
+            "description": "Identifier of the run instance."
+          },
+          {
+            "in": "query",
+            "name": "filter",
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "description": "A filter expression that selects the items to return. A comparison has the form `<property> <operator> <value>`, where `<property>` is a property of the returned items and `<operator>` is `eq`, `ne`, `gt`, `ge`, `lt`, `le`, `co` (contains), `sw` (starts with), `ew` (ends with) or `pr` (has a value; takes no value). Enclose string values in double quotes. String comparisons are case-insensitive. Combine comparisons with `and`, `or`, `not` and parentheses. Example: `name co \"sales\" and name ne \"sales_archive\"`."
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 20,
+              "maximum": 100,
+              "minimum": 1
+            },
+            "required": false,
+            "description": "The preferred number of entries returned per page."
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "description": "Cursor of the page to return. Follow the `href` of `links.next` or `links.prev` from the previous response."
+          },
+          {
+            "in": "query",
+            "name": "sort",
+            "schema": {
+              "enum": [
+                "name",
+                "+name",
+                "-name"
+              ],
+              "type": "string",
+              "default": "+name"
+            },
+            "required": false,
+            "description": "The field to sort by, with an optional +/- prefix for ascending or descending order."
+          }
+        ],
+        "description": "Returns dataset-level state for a specific historical run instance of a data task.",
+        "operationId": "data-pipelines-projects_listTaskRunDatasets",
+        "x-qlik-replaces": [
+          "GET:/v1/di-projects/{projectId}/di-tasks/{dataTaskId}/runtime/runs/{runId}/state/datasets"
+        ],
+        "x-qlik-stability": "stable",
+        "x-qlik-deprecated": false,
+        "x-qlik-visibility": "public",
+        "x-qlik-tier": {
+          "tier": "1",
+          "limit": 1000
+        }
+      }
+    },
+    "/api/data-pipelines/projects/{projectId}/tasks/{dataTaskId}/state": {
+      "get": {
+        "tags": [
+          "task state"
+        ],
+        "summary": "Get project task state",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_DataTaskState"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_Errors"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_Errors"
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "dataTaskId",
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "example": {
+                "value": "task-cYSY"
+              }
+            },
+            "required": true,
+            "description": "Identifier of the data task."
+          },
+          {
+            "in": "path",
+            "name": "projectId",
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "example": {
+                "value": "65424a71c11367914c1e659b"
+              }
+            },
+            "required": true,
+            "description": "Identifier of the data project."
+          }
+        ],
+        "description": "Get the current runtime state of a data task",
+        "operationId": "data-pipelines-projects_getDataTaskState",
+        "x-qlik-replaces": [
+          "GET:/v1/di-projects/{projectId}/di-tasks/{dataTaskId}/runtime/state"
+        ],
+        "x-qlik-stability": "stable",
+        "x-qlik-deprecated": false,
+        "x-qlik-visibility": "public",
+        "x-qlik-tier": {
+          "tier": "1",
+          "limit": 1000
+        }
+      }
+    },
+    "/api/data-pipelines/projects/{projectId}/tasks/{dataTaskId}/state/datasets": {
+      "get": {
+        "tags": [
+          "task state"
+        ],
+        "summary": "List dataset runtime states",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_ListDataTaskDatasetsRsp"
+                }
+              }
+            },
+            "description": "Returns all datasets for the specified data task"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_Errors"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_Errors"
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "dataTaskId",
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "example": {
+                "value": "task-cYSY"
+              }
+            },
+            "required": true,
+            "description": "Identifier of the data task."
+          },
+          {
+            "in": "path",
+            "name": "projectId",
+            "schema": {
+              "type": "string"
+            },
+            "examples": {
+              "example": {
+                "value": "65424a71c11367914c1e659b"
+              }
+            },
+            "required": true,
+            "description": "Identifier of the data project."
+          },
+          {
+            "in": "query",
+            "name": "filter",
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "description": "A filter expression that selects the items to return. A comparison has the form `<property> <operator> <value>`, where `<property>` is a property of the returned items and `<operator>` is `eq`, `ne`, `gt`, `ge`, `lt`, `le`, `co` (contains), `sw` (starts with), `ew` (ends with) or `pr` (has a value; takes no value). Enclose string values in double quotes. String comparisons are case-insensitive. Combine comparisons with `and`, `or`, `not` and parentheses. Example: `name co \"sales\" and name ne \"sales_archive\"`."
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 20,
+              "maximum": 100,
+              "minimum": 1
+            },
+            "required": false,
+            "description": "The preferred number of entries returned per page."
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "description": "Cursor of the page to return. Follow the `href` of `links.next` or `links.prev` from the previous response."
+          },
+          {
+            "in": "query",
+            "name": "sort",
+            "schema": {
+              "enum": [
+                "name",
+                "+name",
+                "-name"
+              ],
+              "type": "string",
+              "default": "+name"
+            },
+            "required": false,
+            "description": "The field to sort by, with an optional +/- prefix for ascending or descending order."
+          }
+        ],
+        "description": "Returns dataset-level runtime state for a data task",
+        "operationId": "data-pipelines-projects_listDataTaskDatasets",
+        "x-qlik-replaces": [
+          "GET:/v1/di-projects/{projectId}/di-tasks/{dataTaskId}/runtime/state/datasets"
+        ],
+        "x-qlik-stability": "stable",
+        "x-qlik-deprecated": false,
+        "x-qlik-visibility": "public",
+        "x-qlik-tier": {
+          "tier": "1",
+          "limit": 1000
+        }
+      }
+    },
+    "/api/data-pipelines/projects/actions/validate-definitions": {
+      "post": {
+        "tags": [
+          "actions"
+        ],
+        "summary": "Validate project definitions",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_ValidateProjectDefinitionsRsp"
+                }
+              }
+            },
+            "description": "The validation report of warnings and errors."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_Errors"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_Errors"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/data-pipelines-projects_Errors"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "description": "Validates the YAML-based project definition files in a `.zip` and returns a report of warnings and errors. The validation runs synchronously, completes before the response is returned, and doesn't change any project. `importProject` doesn't run this validation, so use this operation before importing to confirm that the definitions are correct. A legacy JSON-based `.zip` returns `400`.",
+        "operationId": "data-pipelines-projects_validateProjectDefinitions",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "zip"
+                ],
+                "properties": {
+                  "zip": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          },
+          "required": true,
+          "description": "The ZIP file containing the project to validate"
+        },
+        "x-qlik-replaces": [
+          "POST:/v1/di-projects/utils/actions/validate-project-definitions"
+        ],
+        "x-qlik-stability": "stable",
+        "x-qlik-deprecated": false,
+        "x-qlik-visibility": "public",
         "x-qlik-tier": {
           "tier": "2",
           "limit": 100
@@ -46214,13 +48600,13 @@
             "$ref": "#/components/parameters/ml_deploymentsFilter"
           },
           {
-            "$ref": "#/components/parameters/ml_deploymentsSort"
-          },
-          {
             "$ref": "#/components/parameters/ml_limit"
           },
           {
             "$ref": "#/components/parameters/ml_offset"
+          },
+          {
+            "$ref": "#/components/parameters/ml_deploymentsSort"
           }
         ],
         "operationId": "ml_getDeployments",
@@ -46344,10 +48730,10 @@
         },
         "parameters": [
           {
-            "$ref": "#/components/parameters/ml_booleanFieldsApiVersion"
+            "$ref": "#/components/parameters/ml_deploymentId"
           },
           {
-            "$ref": "#/components/parameters/ml_deploymentId"
+            "$ref": "#/components/parameters/ml_booleanFieldsApiVersion"
           }
         ],
         "operationId": "ml_getDeployment",
@@ -46631,10 +49017,10 @@
         },
         "parameters": [
           {
-            "$ref": "#/components/parameters/ml_aliasesFilter"
+            "$ref": "#/components/parameters/ml_deploymentId"
           },
           {
-            "$ref": "#/components/parameters/ml_aliasesSort"
+            "$ref": "#/components/parameters/ml_aliasesFilter"
           },
           {
             "$ref": "#/components/parameters/ml_limit"
@@ -46643,7 +49029,7 @@
             "$ref": "#/components/parameters/ml_offset"
           },
           {
-            "$ref": "#/components/parameters/ml_deploymentId"
+            "$ref": "#/components/parameters/ml_aliasesSort"
           }
         ],
         "description": "Retrieves a list of aliases based on filter parameters for a deployment.",
@@ -46766,10 +49152,10 @@
         },
         "parameters": [
           {
-            "$ref": "#/components/parameters/ml_deploymentId"
+            "$ref": "#/components/parameters/ml_aliasId"
           },
           {
-            "$ref": "#/components/parameters/ml_aliasId"
+            "$ref": "#/components/parameters/ml_deploymentId"
           }
         ],
         "description": "Retrieves an alias that exists on the deployment.",
@@ -46818,10 +49204,10 @@
         },
         "parameters": [
           {
-            "$ref": "#/components/parameters/ml_deploymentId"
+            "$ref": "#/components/parameters/ml_aliasId"
           },
           {
-            "$ref": "#/components/parameters/ml_aliasId"
+            "$ref": "#/components/parameters/ml_deploymentId"
           }
         ],
         "description": "Updates an alias for a deployment.",
@@ -46879,10 +49265,10 @@
         },
         "parameters": [
           {
-            "$ref": "#/components/parameters/ml_deploymentId"
+            "$ref": "#/components/parameters/ml_aliasId"
           },
           {
-            "$ref": "#/components/parameters/ml_aliasId"
+            "$ref": "#/components/parameters/ml_deploymentId"
           }
         ],
         "description": "Delete an alias from a deployment.",
@@ -46973,10 +49359,10 @@
             "description": "The name of the feature in the source data to use as an index in the\nresponse data. The column will be included with its original name\nand values. This is intended to allow the caller to join results\nwith source data.\n"
           },
           {
-            "$ref": "#/components/parameters/ml_deploymentId"
+            "$ref": "#/components/parameters/ml_aliasName"
           },
           {
-            "$ref": "#/components/parameters/ml_aliasName"
+            "$ref": "#/components/parameters/ml_deploymentId"
           }
         ],
         "operationId": "ml_predictRealtimeWithAlias",
@@ -47049,13 +49435,13 @@
             "$ref": "#/components/parameters/ml_batchPredictionsFilter"
           },
           {
-            "$ref": "#/components/parameters/ml_batchPredictionsSort"
-          },
-          {
             "$ref": "#/components/parameters/ml_limit"
           },
           {
             "$ref": "#/components/parameters/ml_offset"
+          },
+          {
+            "$ref": "#/components/parameters/ml_batchPredictionsSort"
           }
         ],
         "operationId": "ml_getBatchPredictions",
@@ -47187,10 +49573,10 @@
         },
         "parameters": [
           {
-            "$ref": "#/components/parameters/ml_deploymentId"
+            "$ref": "#/components/parameters/ml_batchPredictionId"
           },
           {
-            "$ref": "#/components/parameters/ml_batchPredictionId"
+            "$ref": "#/components/parameters/ml_deploymentId"
           },
           {
             "$ref": "#/components/parameters/ml_booleanFieldsApiVersion"
@@ -47241,10 +49627,10 @@
         },
         "parameters": [
           {
-            "$ref": "#/components/parameters/ml_deploymentId"
+            "$ref": "#/components/parameters/ml_batchPredictionId"
           },
           {
-            "$ref": "#/components/parameters/ml_batchPredictionId"
+            "$ref": "#/components/parameters/ml_deploymentId"
           }
         ],
         "operationId": "ml_patchBatchPrediction",
@@ -47301,10 +49687,10 @@
         },
         "parameters": [
           {
-            "$ref": "#/components/parameters/ml_deploymentId"
+            "$ref": "#/components/parameters/ml_batchPredictionId"
           },
           {
-            "$ref": "#/components/parameters/ml_batchPredictionId"
+            "$ref": "#/components/parameters/ml_deploymentId"
           }
         ],
         "operationId": "ml_deleteBatchPrediction",
@@ -47380,13 +49766,13 @@
         },
         "parameters": [
           {
-            "$ref": "#/components/parameters/ml_booleanFieldsApiVersion"
+            "$ref": "#/components/parameters/ml_batchPredictionId"
           },
           {
             "$ref": "#/components/parameters/ml_deploymentId"
           },
           {
-            "$ref": "#/components/parameters/ml_batchPredictionId"
+            "$ref": "#/components/parameters/ml_booleanFieldsApiVersion"
           }
         ],
         "operationId": "ml_predictBatchPrediction",
@@ -47443,10 +49829,10 @@
         },
         "parameters": [
           {
-            "$ref": "#/components/parameters/ml_deploymentId"
+            "$ref": "#/components/parameters/ml_batchPredictionId"
           },
           {
-            "$ref": "#/components/parameters/ml_batchPredictionId"
+            "$ref": "#/components/parameters/ml_deploymentId"
           }
         ],
         "description": "Retrieves the schedule for a batch prediction.",
@@ -47495,10 +49881,10 @@
         },
         "parameters": [
           {
-            "$ref": "#/components/parameters/ml_deploymentId"
+            "$ref": "#/components/parameters/ml_batchPredictionId"
           },
           {
-            "$ref": "#/components/parameters/ml_batchPredictionId"
+            "$ref": "#/components/parameters/ml_deploymentId"
           }
         ],
         "description": "Updates the schedule for a batch prediction.",
@@ -47563,10 +49949,10 @@
         },
         "parameters": [
           {
-            "$ref": "#/components/parameters/ml_deploymentId"
+            "$ref": "#/components/parameters/ml_batchPredictionId"
           },
           {
-            "$ref": "#/components/parameters/ml_batchPredictionId"
+            "$ref": "#/components/parameters/ml_deploymentId"
           }
         ],
         "description": "Adds a schedule to a batch prediction.",
@@ -47624,10 +50010,10 @@
         },
         "parameters": [
           {
-            "$ref": "#/components/parameters/ml_deploymentId"
+            "$ref": "#/components/parameters/ml_batchPredictionId"
           },
           {
-            "$ref": "#/components/parameters/ml_batchPredictionId"
+            "$ref": "#/components/parameters/ml_deploymentId"
           }
         ],
         "description": "Deletes the schedule from a batch prediction.",
@@ -47905,13 +50291,13 @@
             "$ref": "#/components/parameters/ml_experimentsFilter"
           },
           {
-            "$ref": "#/components/parameters/ml_experimentsSort"
-          },
-          {
             "$ref": "#/components/parameters/ml_limit"
           },
           {
             "$ref": "#/components/parameters/ml_offset"
+          },
+          {
+            "$ref": "#/components/parameters/ml_experimentsSort"
           }
         ],
         "description": "Retrieves a list of experiments based on provided filter and sort\nparameters.\nUse `filter=useCase pr` to return only experiments that have a use\ncase (experimental).\n",
@@ -48248,13 +50634,13 @@
             "$ref": "#/components/parameters/ml_modelsFilter"
           },
           {
-            "$ref": "#/components/parameters/ml_modelsSort"
-          },
-          {
             "$ref": "#/components/parameters/ml_limit"
           },
           {
             "$ref": "#/components/parameters/ml_offset"
+          },
+          {
+            "$ref": "#/components/parameters/ml_modelsSort"
           }
         ],
         "operationId": "ml_getExperimentModels",
@@ -48313,13 +50699,13 @@
         },
         "parameters": [
           {
-            "$ref": "#/components/parameters/ml_booleanFieldsApiVersion"
-          },
-          {
             "$ref": "#/components/parameters/ml_experimentId"
           },
           {
             "$ref": "#/components/parameters/ml_modelId"
+          },
+          {
+            "$ref": "#/components/parameters/ml_booleanFieldsApiVersion"
           }
         ],
         "operationId": "ml_getExperimentModel",
@@ -48387,22 +50773,22 @@
         },
         "parameters": [
           {
-            "$ref": "#/components/parameters/ml_experimentVersionApiVersion"
-          },
-          {
             "$ref": "#/components/parameters/ml_experimentId"
           },
           {
             "$ref": "#/components/parameters/ml_experimentVersionsFilter"
           },
           {
-            "$ref": "#/components/parameters/ml_experimentVersionsSort"
-          },
-          {
             "$ref": "#/components/parameters/ml_limit"
           },
           {
             "$ref": "#/components/parameters/ml_offset"
+          },
+          {
+            "$ref": "#/components/parameters/ml_experimentVersionsSort"
+          },
+          {
+            "$ref": "#/components/parameters/ml_experimentVersionApiVersion"
           }
         ],
         "operationId": "ml_getExperimentVersions",
@@ -48468,10 +50854,10 @@
         },
         "parameters": [
           {
-            "$ref": "#/components/parameters/ml_experimentVersionApiVersion"
+            "$ref": "#/components/parameters/ml_experimentId"
           },
           {
-            "$ref": "#/components/parameters/ml_experimentId"
+            "$ref": "#/components/parameters/ml_experimentVersionApiVersion"
           }
         ],
         "description": "Creates an experiment version.\nPoll this version and check its `status` field to determine when models\nare finished training.\n",
@@ -48549,13 +50935,13 @@
         },
         "parameters": [
           {
-            "$ref": "#/components/parameters/ml_experimentVersionApiVersion"
-          },
-          {
             "$ref": "#/components/parameters/ml_experimentId"
           },
           {
             "$ref": "#/components/parameters/ml_experimentVersionId"
+          },
+          {
+            "$ref": "#/components/parameters/ml_experimentVersionApiVersion"
           }
         ],
         "operationId": "ml_getExperimentVersion",
@@ -48707,10 +51093,10 @@
         },
         "parameters": [
           {
-            "$ref": "#/components/parameters/ml_corrType"
+            "$ref": "#/components/parameters/ml_corrId"
           },
           {
-            "$ref": "#/components/parameters/ml_corrId"
+            "$ref": "#/components/parameters/ml_corrType"
           }
         ],
         "description": "Cancels jobs for an experiment version or batch prediction.",
@@ -48883,16 +51269,16 @@
             "description": "The optional experimentVersionId query parameter for profile-insights\nGET requests. When provided after a version has been trained, it gets\nthe profile insights snapshot used in previous versions rather than\nnew results.\n"
           },
           {
-            "$ref": "#/components/parameters/ml_booleanFieldsApiVersion"
+            "$ref": "#/components/parameters/ml_dataSetId"
           },
           {
-            "$ref": "#/components/parameters/ml_dataSetId"
+            "$ref": "#/components/parameters/ml_experimentType"
           },
           {
             "$ref": "#/components/parameters/ml_target"
           },
           {
-            "$ref": "#/components/parameters/ml_experimentType"
+            "$ref": "#/components/parameters/ml_booleanFieldsApiVersion"
           }
         ],
         "description": "Retrieves profile insights for the specified dataset. If you received a\n`202 Accepted` response from `POST /ml/profile-insights`, poll this\nendpoint until a `200 OK` response with `ready` status is returned.\n",
@@ -53719,6 +56105,9 @@
               "examples": {
                 "objectExample": {
                   "$ref": "#/components/examples/scheduling-tasks_createSingleEventTriggerTask"
+                },
+                "withVariables": {
+                  "$ref": "#/components/examples/scheduling-tasks_createTimeScheduleTaskWithVariables"
                 }
               }
             }
@@ -53862,6 +56251,11 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/scheduling-tasks_JSONPatch"
+              },
+              "examples": {
+                "replaceVariables": {
+                  "$ref": "#/components/examples/scheduling-tasks_patchTaskVariables"
+                }
               }
             }
           },
@@ -87929,7 +90323,8 @@
         "type": "object",
         "properties": {
           "code": {
-            "type": "string"
+            "type": "string",
+            "description": "Error code. Generic errors use the status name (for example `CONFLICT`). `DP-1xx` codes identify specific errors: `DP-105` means the request tried to change a published copy of a data product (`mainId` set), which only the activation flow can change."
           },
           "meta": {
             "type": "object",
@@ -91040,6 +93435,1643 @@
           }
         },
         "description": "Trust Score results for the requested datasets. Datasets with no computed Trust Score are omitted."
+      },
+      "data-pipelines-async-actions_AsyncAction": {
+        "type": "object",
+        "required": [
+          "state",
+          "type"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "TASK_PREPARE with project id '65424a71c11367914c1e659b' and task id 'task-cYSY'",
+            "description": "Name of the async operation"
+          },
+          "type": {
+            "$ref": "#/components/schemas/data-pipelines-async-actions_AsyncActionType"
+          },
+          "error": {
+            "$ref": "#/components/schemas/data-pipelines-async-actions_AsyncActionError"
+          },
+          "state": {
+            "$ref": "#/components/schemas/data-pipelines-async-actions_AsyncCallStatus"
+          },
+          "taskProgress": {
+            "$ref": "#/components/schemas/data-pipelines-async-actions_AsyncActionTaskProgress"
+          }
+        }
+      },
+      "data-pipelines-async-actions_AsyncActionDetails": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/data-pipelines-async-actions_AsyncAction"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "endTime": {
+                "type": "string",
+                "format": "date-time",
+                "example": "2024-03-01T09:30:00Z",
+                "description": "Timestamp indicating when the action ended."
+              },
+              "startTime": {
+                "type": "string",
+                "format": "date-time",
+                "example": "2024-03-01T09:00:00Z",
+                "description": "Timestamp indicating when the action started."
+              },
+              "taskDetails": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "state"
+                  ],
+                  "properties": {
+                    "info": {
+                      "type": "string",
+                      "example": "Task completed successfully.",
+                      "description": "Additional details about task state"
+                    },
+                    "name": {
+                      "type": "string",
+                      "example": "My Landing Task",
+                      "description": "Name of the data task."
+                    },
+                    "error": {
+                      "$ref": "#/components/schemas/data-pipelines-async-actions_AsyncActionError"
+                    },
+                    "state": {
+                      "$ref": "#/components/schemas/data-pipelines-async-actions_AsyncCallStatus"
+                    },
+                    "taskId": {
+                      "type": "string",
+                      "example": "task-cYSY",
+                      "description": "Identifier of the data task."
+                    }
+                  }
+                },
+                "description": "Status of each task included in the action. Returned only when `detailed` is `true`."
+              }
+            }
+          }
+        ]
+      },
+      "data-pipelines-async-actions_AsyncActionError": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "example": "DI-1234",
+            "description": "Error code"
+          },
+          "details": {
+            "type": "string",
+            "example": "Additional error context.",
+            "description": "Additional error details"
+          },
+          "message": {
+            "type": "string",
+            "example": "Task failed because the source connection is unavailable.",
+            "description": "Error message"
+          }
+        }
+      },
+      "data-pipelines-async-actions_AsyncActionTaskProgress": {
+        "type": "object",
+        "properties": {
+          "failed": {
+            "type": "integer",
+            "example": 0,
+            "description": "Number of tasks that failed"
+          },
+          "pending": {
+            "type": "integer",
+            "example": 1,
+            "description": "Number of tasks pending execution"
+          },
+          "skipped": {
+            "type": "integer",
+            "example": 0,
+            "description": "Number of tasks skipped due to conflicts"
+          },
+          "canceled": {
+            "type": "integer",
+            "example": 0,
+            "description": "Number of tasks canceled"
+          },
+          "completed": {
+            "type": "integer",
+            "example": 5,
+            "description": "Number of tasks completed successfully"
+          },
+          "executing": {
+            "type": "integer",
+            "example": 2,
+            "description": "Number of tasks currently executing"
+          }
+        }
+      },
+      "data-pipelines-async-actions_AsyncActionType": {
+        "enum": [
+          "PROJECT_PREPARE",
+          "PROJECT_VALIDATE",
+          "PROJECT_IMPORT",
+          "TASK_PREPARE",
+          "TASK_VALIDATE"
+        ],
+        "type": "string",
+        "description": "Type of action being performed",
+        "x-enum-varnames": [
+          "PROJECT_PREPARE",
+          "PROJECT_VALIDATE",
+          "PROJECT_IMPORT",
+          "TASK_PREPARE",
+          "TASK_VALIDATE"
+        ]
+      },
+      "data-pipelines-async-actions_AsyncCallStatus": {
+        "enum": [
+          "PENDING",
+          "EXECUTING",
+          "COMPLETED",
+          "FAILED",
+          "CANCELED",
+          "SKIPPED"
+        ],
+        "type": "string",
+        "description": "State of the action or task.\n- `PENDING`: Not started yet.\n- `EXECUTING`: Running.\n- `COMPLETED`: Finished. For a task, it finished successfully. For a `PROJECT_PREPARE` or `PROJECT_VALIDATE` action, some tasks may have failed; check `taskProgress`.\n- `FAILED`: Failed. `error` has the details.\n- `CANCELED`: Canceled by a user, or because an upstream task failed.\n- `SKIPPED`: Not run, because the current state of the task doesn't allow the operation.\n",
+        "x-enum-varnames": [
+          "PENDING",
+          "EXECUTING",
+          "COMPLETED",
+          "FAILED",
+          "CANCELED",
+          "SKIPPED"
+        ]
+      },
+      "data-pipelines-async-actions_Error": {
+        "type": "object",
+        "required": [
+          "code",
+          "title"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "example": "DI-1234",
+            "description": "Machine-readable error code for programmatic handling."
+          },
+          "title": {
+            "type": "string",
+            "example": "Bad Request",
+            "description": "Brief human-readable summary of the error."
+          },
+          "detail": {
+            "type": "string",
+            "example": "The request is missing a required field.",
+            "description": "Detailed explanation of the error and suggested remediation steps."
+          },
+          "source": {
+            "$ref": "#/components/schemas/data-pipelines-async-actions_ErrorSource"
+          },
+          "status": {
+            "type": "integer",
+            "format": "int32",
+            "example": 400,
+            "description": "HTTP status code associated with the error."
+          }
+        },
+        "description": "Represents a single error condition with details about what went wrong."
+      },
+      "data-pipelines-async-actions_Errors": {
+        "type": "object",
+        "required": [
+          "errors"
+        ],
+        "properties": {
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/data-pipelines-async-actions_Error"
+            },
+            "description": "Array of error objects describing what went wrong."
+          },
+          "traceId": {
+            "type": "string",
+            "example": "8f3d2c1b0a9e8d7c6b5a4f3e2d1c0b9a",
+            "description": "Unique identifier for this error response, useful for tracking and support inquiries."
+          }
+        },
+        "description": "Standard error response wrapper containing one or more error details and a trace ID for diagnostics."
+      },
+      "data-pipelines-async-actions_ErrorSource": {
+        "type": "object",
+        "properties": {
+          "pointer": {
+            "type": "string",
+            "example": "/data/name",
+            "description": "JSON Pointer (RFC 6901) to the field in the request body that caused the error."
+          },
+          "parameter": {
+            "type": "string",
+            "example": "spaceId",
+            "description": "Name of the query parameter or path parameter that caused the error."
+          }
+        },
+        "description": "Identifies the location of the error in the request."
+      },
+      "data-pipelines-projects_AsyncActionRsp": {
+        "type": "object",
+        "required": [
+          "asyncActionId"
+        ],
+        "properties": {
+          "asyncActionId": {
+            "type": "string",
+            "example": "9c3a4525-7df1-4d7b-a567-1b61bff13023",
+            "description": "GUID for tracking the asynchronous action."
+          }
+        }
+      },
+      "data-pipelines-projects_CreateProjectReq": {
+        "type": "object",
+        "required": [
+          "name",
+          "space"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "My data project",
+            "description": "The name of the project"
+          },
+          "type": {
+            "enum": [
+              "DATA_PIPELINE",
+              "DATA_MOVEMENT"
+            ],
+            "type": "string",
+            "example": "DATA_PIPELINE",
+            "description": "The type of the project"
+          },
+          "space": {
+            "type": "string",
+            "example": "65424a71c11367914c1e659b",
+            "description": "The ID of the space where the project will be created."
+          },
+          "description": {
+            "type": "string",
+            "example": "A data integration project.",
+            "description": "A description of the project"
+          },
+          "platformType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/data-pipelines-projects_PlatformType"
+              }
+            ],
+            "example": "SNOWFLAKE",
+            "description": "The target platform of the project. Ignored for `DATA_MOVEMENT` projects."
+          },
+          "platformConnection": {
+            "type": "string",
+            "example": "b3c1d2e4-5f67-4a89-9b0c-1d2e3f4a5b6c",
+            "description": "The ID of the connection to the target platform. Required for `DATA_PIPELINE` projects, except when `platformType` is `QLIK_QVD`. Ignored for `QLIK_QVD` and `DATA_MOVEMENT` projects."
+          },
+          "cloudStagingConnection": {
+            "type": "string",
+            "example": "c4d2e3f5-6a78-4b9a-8c1d-2e3f4a5b6c7d",
+            "description": "The ID of the cloud staging connection. Ignored for `BIGQUERY`, `MSSQL` and `DATA_MOVEMENT` projects."
+          },
+          "snowflakeStorageIntegration": {
+            "type": "string",
+            "example": "my-storage-integration",
+            "description": "The Snowflake storage integration to use for the project. Applies only to `SNOWFLAKE` projects."
+          }
+        }
+      },
+      "data-pipelines-projects_DataTaskDatasetState": {
+        "type": "object",
+        "required": [
+          "dataReadiness"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "customers",
+            "description": "Name of the dataset"
+          },
+          "fullLoad": {
+            "type": "object",
+            "required": [
+              "state",
+              "totalProcessedCount"
+            ],
+            "properties": {
+              "state": {
+                "enum": [
+                  "STATE_UNKNOWN",
+                  "QUEUED",
+                  "LOADING",
+                  "COMPLETED",
+                  "ERROR"
+                ],
+                "type": "string",
+                "description": "State of the full load."
+              },
+              "endTime": {
+                "type": "string",
+                "format": "date-time",
+                "example": "2024-03-01T09:30:00Z",
+                "description": "Timestamp indicating when the full load ended."
+              },
+              "message": {
+                "type": "string",
+                "example": "Completed successfully.",
+                "description": "Status or error message for the full load."
+              },
+              "duration": {
+                "type": "string",
+                "example": "00:30:00",
+                "description": "Duration in HH:MM:SS format (hours:minutes:seconds)"
+              },
+              "fileStats": {
+                "$ref": "#/components/schemas/data-pipelines-projects_FileStatistics"
+              },
+              "startTime": {
+                "type": "string",
+                "format": "date-time",
+                "example": "2024-03-01T09:00:00Z",
+                "description": "Timestamp indicating when the full load started."
+              },
+              "cachedChangesCount": {
+                "type": "number",
+                "example": 10,
+                "description": "Number of changes captured and cached during full load (CDC landing/replication tasks only)"
+              },
+              "failedRecordsCount": {
+                "type": "number",
+                "example": 0,
+                "description": "Number of records that failed to load (currently only for knowledge marts)"
+              },
+              "totalProcessedCount": {
+                "type": "number",
+                "example": 1000,
+                "description": "Number of records (or docs in knowledge marts) were loaded."
+              }
+            },
+            "description": "Full load state of the dataset."
+          },
+          "cdcStatus": {
+            "type": "object",
+            "required": [
+              "state"
+            ],
+            "properties": {
+              "state": {
+                "enum": [
+                  "STATE_UNKNOWN",
+                  "QUEUED",
+                  "PROCESSING",
+                  "ACCUMULATING_CHANGES",
+                  "COMPLETED",
+                  "ERROR"
+                ],
+                "type": "string",
+                "description": "State of change processing for the dataset."
+              },
+              "message": {
+                "type": "string",
+                "example": "Completed successfully.",
+                "description": "Status or error message for change processing."
+              },
+              "ddlCount": {
+                "type": "number",
+                "example": 2,
+                "description": "Number of DDL statements executed during the last run"
+              },
+              "deleteCount": {
+                "type": "number",
+                "example": 50,
+                "description": "delete portion of totalProcessedCount. Only available for some task types"
+              },
+              "insertCount": {
+                "type": "number",
+                "example": 800,
+                "description": "Insert portion of totalProcessedCount. Only available for some task types"
+              },
+              "updateCount": {
+                "type": "number",
+                "example": 150,
+                "description": "update portion of totalProcessedCount. Only available for some task types"
+              },
+              "lastProcessed": {
+                "type": "string",
+                "format": "date-time",
+                "example": "2024-03-01T09:00:00Z",
+                "description": "Timestamp of the last change processed for the dataset."
+              },
+              "totalProcessedCount": {
+                "type": "number",
+                "example": 1000,
+                "description": "Total number of changes/DMLs applied to the dataset"
+              },
+              "incomingChangesCount": {
+                "type": "number",
+                "example": 25,
+                "description": "Number of incoming changes for the dataset. Only relevant for 'Iceberg Storage' and 'Streaming Transform' tasks."
+              },
+              "unoptimizedRecordsCount": {
+                "type": "number",
+                "example": 5,
+                "description": "Number of records that are queryable via the view, but not yet merged into optimized Iceberg partitions. Only relevant for 'Iceberg Storage' and 'Streaming Transform' tasks."
+              }
+            },
+            "description": "Change data capture (CDC) state of the dataset."
+          },
+          "datasetId": {
+            "type": "string",
+            "example": "dataset-123",
+            "description": "Id of the dataset"
+          },
+          "streaming": {
+            "type": "object",
+            "required": [
+              "state"
+            ],
+            "properties": {
+              "state": {
+                "enum": [
+                  "STATE_UNKNOWN",
+                  "QUEUED",
+                  "RUNNING",
+                  "ERROR"
+                ],
+                "type": "string",
+                "description": "State of streaming for the dataset."
+              },
+              "message": {
+                "type": "string",
+                "example": "Completed successfully.",
+                "description": "Status or error message for streaming."
+              },
+              "lastProcessed": {
+                "type": "string",
+                "format": "date-time",
+                "example": "2024-03-01T09:00:00Z",
+                "description": "Timestamp of the latest source record inserted into the target dataset."
+              },
+              "parseIssueCount": {
+                "type": "number",
+                "example": 0,
+                "description": "Number of records that had parsing issues"
+              },
+              "recordsWrittenCount": {
+                "type": "number",
+                "example": 900,
+                "description": "Total number of records written to the dataset"
+              },
+              "totalProcessedCount": {
+                "type": "number",
+                "example": 1000,
+                "description": "Total number of processed changes for the dataset"
+              },
+              "recordsFilteredCount": {
+                "type": "number",
+                "example": 100,
+                "description": "Total number of records filtered out and not written to the dataset"
+              },
+              "unoptimizedRecordsCount": {
+                "type": "number",
+                "example": 5,
+                "description": "Queryable records pending merge into optimized Iceberg partitions."
+              }
+            },
+            "description": "Streaming state of the dataset."
+          },
+          "sourceName": {
+            "type": "string",
+            "example": "public.customers",
+            "description": "Original name of the dataset, relevant only for data movement tasks"
+          },
+          "dataReadiness": {
+            "enum": [
+              "READY",
+              "NOT_READY",
+              "ERROR"
+            ],
+            "type": "string",
+            "description": "Is the data ready for use?"
+          },
+          "lastBatchOfChanges": {
+            "type": "object",
+            "required": [
+              "state"
+            ],
+            "properties": {
+              "state": {
+                "enum": [
+                  "STATE_UNKNOWN",
+                  "QUEUED",
+                  "PROCESSING",
+                  "ACCUMULATING_CHANGES",
+                  "COMPLETED",
+                  "ERROR"
+                ],
+                "type": "string",
+                "description": "State of the last batch of changes."
+              },
+              "endTime": {
+                "type": "string",
+                "format": "date-time",
+                "example": "2024-03-01T09:30:00Z",
+                "description": "Timestamp indicating when the last batch of changes ended."
+              },
+              "message": {
+                "type": "string",
+                "example": "Completed successfully.",
+                "description": "Status or error message for the last batch of changes."
+              },
+              "duration": {
+                "type": "string",
+                "example": "00:30:00",
+                "description": "Duration in HH:MM:SS format (hours:minutes:seconds)"
+              },
+              "fileStats": {
+                "$ref": "#/components/schemas/data-pipelines-projects_FileStatistics"
+              },
+              "startTime": {
+                "type": "string",
+                "format": "date-time",
+                "example": "2024-03-01T09:00:00Z",
+                "description": "Timestamp indicating when the last batch of changes started."
+              },
+              "operationStats": {
+                "$ref": "#/components/schemas/data-pipelines-projects_OperationStatistics"
+              },
+              "totalProcessedCount": {
+                "type": "number",
+                "example": 1000,
+                "description": "Number of changes processed in the last batch."
+              },
+              "throughputInRecordsPerSecond": {
+                "type": "number",
+                "example": 500,
+                "description": "Throughput in records per second"
+              }
+            },
+            "description": "State of the last batch of changes processed for the dataset."
+          }
+        }
+      },
+      "data-pipelines-projects_DataTaskInstanceState": {
+        "type": "object",
+        "required": [
+          "state"
+        ],
+        "properties": {
+          "state": {
+            "enum": [
+              "STARTING",
+              "RUNNING",
+              "COMPLETED",
+              "FAILED",
+              "CANCELED",
+              "STOPPING",
+              "DISCONNECTED"
+            ],
+            "type": "string",
+            "description": "State of the task run."
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/data-pipelines-projects_Error"
+            },
+            "description": "List of errors encountered during the last run"
+          },
+          "endTime": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-03-01T09:30:00Z",
+            "description": "Timestamp indicating when the task instance ended"
+          },
+          "general": {
+            "type": "object",
+            "properties": {
+              "gatewayId": {
+                "type": "string",
+                "example": "gateway-123",
+                "description": "For tasks that run on a gateway, this is the id of the gateway"
+              },
+              "gatewayName": {
+                "type": "string",
+                "example": "My Gateway",
+                "description": "For tasks that run on a gateway, this is the name of the gateway"
+              },
+              "datasetCount": {
+                "type": "number",
+                "example": 10,
+                "description": "Total number of datasets produced by the task, including ones in error"
+              },
+              "gatewayTaskName": {
+                "type": "string",
+                "example": "my_gateway_task",
+                "description": "For tasks that run on a gateway, this is the internal name of the task on the gateway"
+              },
+              "dataTaskUpdatedTo": {
+                "type": "string",
+                "format": "date-time",
+                "example": "2024-03-01T09:00:00Z",
+                "description": "The latest point in time the data reflects, based on updates from the source system."
+              },
+              "lakehouseClusterId": {
+                "type": "string",
+                "example": "cluster-123",
+                "description": "For lakehouse storage tasks, this is the id of the cluster where the task runs"
+              },
+              "liveViewsUpdatedTo": {
+                "type": "string",
+                "format": "date-time",
+                "example": "2024-03-01T09:00:00Z",
+                "description": "The latest point in time the live views reflect, based on updates from the source system."
+              },
+              "datasetsInErrorCount": {
+                "type": "number",
+                "example": 0,
+                "description": "Count of datasets that encountered errors"
+              },
+              "lakehouseClusterName": {
+                "type": "string",
+                "example": "My Cluster",
+                "description": "For lakehouse storage tasks, this is the name of the cluster where the task runs"
+              }
+            },
+            "description": "General information about the task run."
+          },
+          "message": {
+            "type": "string",
+            "example": "Completed successfully.",
+            "description": "Status or error message for the task run."
+          },
+          "traceId": {
+            "type": "string",
+            "example": "8f3d2c1b0a9e8d7c6b5a4f3e2d1c0b9a",
+            "description": "Trace identifier for the last run, useful for diagnostics and support"
+          },
+          "duration": {
+            "type": "string",
+            "example": "00:30:00",
+            "description": "Duration in HH:MM:SS format (hours:minutes:seconds)"
+          },
+          "fullLoad": {
+            "type": "object",
+            "properties": {
+              "errorCount": {
+                "type": "number",
+                "example": 0,
+                "description": "Number of datasets that have failed full load in this task run"
+              },
+              "queuedCount": {
+                "type": "number",
+                "example": 2,
+                "description": "Number of datasets that are queued for full load in this task run"
+              },
+              "loadingCount": {
+                "type": "number",
+                "example": 3,
+                "description": "Number of datasets that are currently being loaded in this task run"
+              },
+              "completedCount": {
+                "type": "number",
+                "example": 5,
+                "description": "Number of datasets that have completed full load in this task run"
+              }
+            },
+            "description": "Full load progress of the task run, as dataset counts."
+          },
+          "cdcStatus": {
+            "type": "object",
+            "properties": {
+              "latency": {
+                "type": "string",
+                "example": "01:30:45",
+                "description": "Duration in HH:MM:SS format (hours:minutes:seconds)"
+              },
+              "totalProcessedCount": {
+                "type": "number",
+                "example": 1000,
+                "description": "Total number of changes processed."
+              },
+              "applyingChangesCount": {
+                "type": "number",
+                "example": 50,
+                "description": "Number of changes currently being applied."
+              },
+              "incomingChangesCount": {
+                "type": "number",
+                "example": 25,
+                "description": "Number of incoming changes. Only relevant for 'Iceberg Storage' and 'Streaming Transform' tasks."
+              },
+              "accumulatingChangesCount": {
+                "type": "number",
+                "example": 100,
+                "description": "Number of changes accumulated and waiting to be applied."
+              },
+              "throughputInKilobytesPerSecond": {
+                "type": "number",
+                "example": 1024,
+                "description": "Throughput in kilobytes per second"
+              }
+            },
+            "description": "Change data capture (CDC) progress of the task run."
+          },
+          "startTime": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-03-01T09:00:00Z",
+            "description": "Timestamp indicating when the task instance started"
+          },
+          "streaming": {
+            "type": "object",
+            "properties": {
+              "latency": {
+                "type": "string",
+                "example": "01:30:45",
+                "description": "Duration in HH:MM:SS format (hours:minutes:seconds)"
+              },
+              "errorCount": {
+                "type": "number",
+                "example": 0,
+                "description": "Number of streaming datasets that have encountered errors"
+              },
+              "queuedCount": {
+                "type": "number",
+                "example": 2,
+                "description": "Number of streaming datasets that are queued"
+              },
+              "runningCount": {
+                "type": "number",
+                "example": 3,
+                "description": "Number of streaming datasets that are currently running"
+              },
+              "totalProcessedCount": {
+                "type": "number",
+                "example": 1000,
+                "description": "Total number of records processed"
+              }
+            },
+            "description": "Streaming progress of the task run."
+          },
+          "lastBatchOfChanges": {
+            "type": "object",
+            "properties": {
+              "relatesToRecordsTo": {
+                "type": "string",
+                "format": "date-time",
+                "example": "2024-03-01T09:00:00Z",
+                "description": "This batch ends with operational source changes from this time."
+              },
+              "totalProcessedCount": {
+                "type": "number",
+                "example": 1000,
+                "description": "Number of changes processed in the last batch."
+              },
+              "relatesToRecordsFrom": {
+                "type": "string",
+                "format": "date-time",
+                "example": "2024-03-01T08:00:00Z",
+                "description": "This batch starts with operational source changes from this time."
+              },
+              "throughputInRecordsPerSecond": {
+                "type": "number",
+                "example": 500,
+                "description": "Throughput in records per second"
+              }
+            },
+            "description": "Information about the last batch of changes processed by the task run."
+          }
+        }
+      },
+      "data-pipelines-projects_DataTaskItemRsp": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "type"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "task-cYSY",
+            "description": "Identifier of the data task."
+          },
+          "name": {
+            "type": "string",
+            "example": "My Landing Task",
+            "description": "Name of the data task."
+          },
+          "type": {
+            "$ref": "#/components/schemas/data-pipelines-projects_DataTaskType"
+          },
+          "ownerId": {
+            "type": "string",
+            "example": "610b5d8e9e3a5c0001a2b3c4",
+            "description": "Id of the user who owns the data task."
+          },
+          "spaceId": {
+            "type": "string",
+            "example": "610b5d8e9e3a5c0001a2b3c4",
+            "description": "Id of the space that contains the project of the data task."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-03-01T09:00:00Z",
+            "description": "Timestamp indicating when the task was created."
+          },
+          "createdBy": {
+            "type": "string",
+            "example": "610b5d8e9e3a5c0001a2b3c4",
+            "description": "Id of the user who created the task."
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-03-15T14:30:00Z",
+            "description": "Timestamp indicating when the task was last updated."
+          },
+          "updatedBy": {
+            "type": "string",
+            "example": "610b5d8e9e3a5c0001a2b3c4",
+            "description": "Id of the user who last updated the task."
+          },
+          "description": {
+            "type": "string",
+            "example": "Lands customer data from the source database.",
+            "description": "Description of the data task."
+          }
+        }
+      },
+      "data-pipelines-projects_DataTaskState": {
+        "type": "object",
+        "required": [
+          "type"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "My Landing Task",
+            "description": "Name of the data task"
+          },
+          "type": {
+            "$ref": "#/components/schemas/data-pipelines-projects_DataTaskType"
+          },
+          "lastRun": {
+            "$ref": "#/components/schemas/data-pipelines-projects_DataTaskInstanceState"
+          },
+          "lastRunId": {
+            "type": "string",
+            "example": "run-abc123",
+            "description": "Identifier of the most recent run instance. Use with the run history endpoints to retrieve full details."
+          },
+          "runReadiness": {
+            "type": "object",
+            "required": [
+              "state"
+            ],
+            "properties": {
+              "state": {
+                "enum": [
+                  "READY_TO_RUN",
+                  "ALREADY_RUNNING",
+                  "NOT_RUNNABLE"
+                ],
+                "type": "string",
+                "description": "Run readiness state of the data task."
+              },
+              "message": {
+                "type": "string",
+                "example": "Completed successfully.",
+                "description": "Additional information about the run readiness state, when applicable."
+              }
+            },
+            "description": "Whether the data task can be run."
+          }
+        }
+      },
+      "data-pipelines-projects_DataTaskType": {
+        "enum": [
+          "LANDING",
+          "STORAGE",
+          "QVD_STORAGE",
+          "TRANSFORM",
+          "DATAMART",
+          "REGISTERED_DATA",
+          "REPLICATION",
+          "LAKE_LANDING",
+          "KNOWLEDGE_MART",
+          "FILE_BASED_KNOWLEDGE_MART",
+          "LAKEHOUSE_STORAGE",
+          "LAKEHOUSE_MIRROR",
+          "STREAMING_LAKE_LANDING",
+          "STREAMING_TRANSFORM",
+          "REPLICATE_LANDING"
+        ],
+        "type": "string",
+        "x-enum-varnames": [
+          "LANDING",
+          "STORAGE",
+          "QVD_STORAGE",
+          "TRANSFORM",
+          "DATAMART",
+          "REGISTERED_DATA",
+          "REPLICATION",
+          "LAKE_LANDING",
+          "KNOWLEDGE_MART",
+          "FILE_BASED_KNOWLEDGE_MART",
+          "LAKEHOUSE_STORAGE",
+          "LAKEHOUSE_MIRROR",
+          "STREAMING_LAKE_LANDING",
+          "STREAMING_TRANSFORM",
+          "REPLICATE_LANDING"
+        ]
+      },
+      "data-pipelines-projects_DiExportMode": {
+        "enum": [
+          "MINIMAL",
+          "ALL",
+          "LEGACY"
+        ],
+        "type": "string",
+        "description": "Defines the export format for the project files.\n- `MINIMAL`: Exports a ZIP of the new YAML files, including only non-default attribute values.\n- `ALL`: Exports a ZIP of the new YAML files, including all attributes.\n- `LEGACY`: Exports a ZIP of legacy JSON files, including all attributes. Deprecated and will be removed in a future release.\n",
+        "x-enum-varnames": [
+          "MINIMAL",
+          "ALL",
+          "LEGACY"
+        ]
+      },
+      "data-pipelines-projects_Error": {
+        "type": "object",
+        "required": [
+          "code",
+          "title"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "example": "DI-1234",
+            "description": "Machine-readable error code for programmatic handling."
+          },
+          "title": {
+            "type": "string",
+            "example": "Bad Request",
+            "description": "Brief human-readable summary of the error."
+          },
+          "detail": {
+            "type": "string",
+            "example": "The request is missing a required field.",
+            "description": "Detailed explanation of the error and suggested remediation steps."
+          },
+          "source": {
+            "$ref": "#/components/schemas/data-pipelines-projects_ErrorSource"
+          },
+          "status": {
+            "type": "integer",
+            "format": "int32",
+            "example": 400,
+            "description": "HTTP status code associated with the error."
+          }
+        },
+        "description": "Represents a single error condition with details about what went wrong."
+      },
+      "data-pipelines-projects_Errors": {
+        "type": "object",
+        "required": [
+          "errors"
+        ],
+        "properties": {
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/data-pipelines-projects_Error"
+            },
+            "description": "Array of error objects describing what went wrong."
+          },
+          "traceId": {
+            "type": "string",
+            "example": "8f3d2c1b0a9e8d7c6b5a4f3e2d1c0b9a",
+            "description": "Unique identifier for this error response, useful for tracking and support inquiries."
+          }
+        },
+        "description": "Standard error response wrapper containing one or more error details and a trace ID for diagnostics."
+      },
+      "data-pipelines-projects_ErrorSource": {
+        "type": "object",
+        "properties": {
+          "pointer": {
+            "type": "string",
+            "example": "/data/name",
+            "description": "JSON Pointer (RFC 6901) to the field in the request body that caused the error."
+          },
+          "parameter": {
+            "type": "string",
+            "example": "spaceId",
+            "description": "Name of the query parameter or path parameter that caused the error."
+          }
+        },
+        "description": "Identifies the location of the error in the request."
+      },
+      "data-pipelines-projects_ExportProjectReq": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/data-pipelines-projects_DiExportMode"
+              }
+            ],
+            "default": "MINIMAL",
+            "description": "The format of the exported project files."
+          },
+          "includeBindings": {
+            "type": "boolean",
+            "default": false,
+            "description": "Include bindings in the exported zip file (optional, default is false)"
+          }
+        }
+      },
+      "data-pipelines-projects_FileStatistics": {
+        "type": "object",
+        "properties": {
+          "volume": {
+            "type": "string",
+            "example": "10.91 MiB",
+            "description": "Volume of data processed (e.g. '10.91 MiB')."
+          },
+          "processedCount": {
+            "type": "number",
+            "example": 42,
+            "description": "Number of files processed."
+          }
+        },
+        "description": "Statistics for file-based tasks."
+      },
+      "data-pipelines-projects_GetExportProjectVariablesRsp": {
+        "type": "object",
+        "properties": {
+          "variables": {
+            "type": "object",
+            "description": "Map of variable names to their values.",
+            "additionalProperties": {
+              "type": "string",
+              "description": "The value of the variable"
+            }
+          },
+          "nameToIdMap": {
+            "type": "object",
+            "description": "Map of variable names to the calculated IDs of their values, when relevant.",
+            "additionalProperties": {
+              "type": "string",
+              "description": "The calculated ID of the variable value, when relevant."
+            }
+          }
+        }
+      },
+      "data-pipelines-projects_ListDataTaskDatasetsRsp": {
+        "type": "object",
+        "required": [
+          "data",
+          "links"
+        ],
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/data-pipelines-projects_DataTaskDatasetState"
+            },
+            "description": "The resources on the current page of results."
+          },
+          "links": {
+            "$ref": "#/components/schemas/data-pipelines-projects_PaginationLinks"
+          }
+        }
+      },
+      "data-pipelines-projects_ListProjectsRsp": {
+        "type": "object",
+        "required": [
+          "data",
+          "links"
+        ],
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/data-pipelines-projects_ProjectItemRsp"
+            },
+            "description": "The resources on the current page of results."
+          },
+          "links": {
+            "$ref": "#/components/schemas/data-pipelines-projects_PaginationLinks"
+          }
+        }
+      },
+      "data-pipelines-projects_ListProjectTasksRsp": {
+        "type": "object",
+        "required": [
+          "data",
+          "links"
+        ],
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/data-pipelines-projects_DataTaskItemRsp"
+            },
+            "description": "The resources on the current page of results."
+          },
+          "links": {
+            "$ref": "#/components/schemas/data-pipelines-projects_PaginationLinks"
+          }
+        }
+      },
+      "data-pipelines-projects_ListTaskRunDatasetsRsp": {
+        "type": "object",
+        "required": [
+          "data",
+          "links"
+        ],
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/data-pipelines-projects_DataTaskDatasetState"
+            },
+            "description": "The resources on the current page of results."
+          },
+          "links": {
+            "$ref": "#/components/schemas/data-pipelines-projects_PaginationLinks"
+          }
+        }
+      },
+      "data-pipelines-projects_OperationStatistics": {
+        "type": "object",
+        "properties": {
+          "deleteCount": {
+            "type": "number",
+            "example": 50,
+            "description": "Number of delete operations."
+          },
+          "failedCount": {
+            "type": "number",
+            "example": 0,
+            "description": "Number of failed operations."
+          },
+          "insertCount": {
+            "type": "number",
+            "example": 800,
+            "description": "Number of insert operations."
+          },
+          "updateCount": {
+            "type": "number",
+            "example": 150,
+            "description": "Number of update operations."
+          }
+        },
+        "description": "Breakdown of operations for record-oriented tasks."
+      },
+      "data-pipelines-projects_PaginationLink": {
+        "type": "object",
+        "nullable": true,
+        "required": [
+          "href"
+        ],
+        "properties": {
+          "href": {
+            "type": "string",
+            "example": "/api/data-pipelines/projects?limit=20&page=65424a71c11367914c1e659b",
+            "description": "URL of the linked page of results."
+          }
+        }
+      },
+      "data-pipelines-projects_PaginationLinks": {
+        "type": "object",
+        "properties": {
+          "next": {
+            "$ref": "#/components/schemas/data-pipelines-projects_PaginationLink"
+          },
+          "prev": {
+            "$ref": "#/components/schemas/data-pipelines-projects_PaginationLink"
+          }
+        },
+        "description": "Links to the other pages of results. `next` is returned when there are more results, and `prev` when there are earlier results. Each `href` is a relative URL that keeps the query parameters of the request and only changes `page`."
+      },
+      "data-pipelines-projects_PlatformType": {
+        "enum": [
+          "SNOWFLAKE",
+          "BIGQUERY",
+          "SYNAPSE",
+          "DATABRICKS",
+          "REDSHIFT",
+          "MSSQL",
+          "FABRIC",
+          "QLIK_QVD",
+          "QLIK_QVD_CUSTOMER_MANAGED",
+          "QLIK_OPEN_LAKEHOUSE",
+          "NONE"
+        ],
+        "type": "string",
+        "description": "The platform type of the project. Supported values: - NONE: No target platform (used for `DATA_MOVEMENT` projects) - SNOWFLAKE: Snowflake - BIGQUERY: Google BigQuery - SYNAPSE: Azure Synapse - DATABRICKS: Databricks - REDSHIFT: Amazon Redshift - MSSQL: Microsoft SQL Server - FABRIC: Microsoft Fabric (OneLake) - QLIK_QVD: Qlik-managed QVD - QLIK_QVD_CUSTOMER_MANAGED: Customer-managed QVD - QLIK_OPEN_LAKEHOUSE: Qlik Open Lakehouse\n",
+        "x-enum-varnames": [
+          "SNOWFLAKE",
+          "BIGQUERY",
+          "SYNAPSE",
+          "DATABRICKS",
+          "REDSHIFT",
+          "MSSQL",
+          "FABRIC",
+          "QLIK_QVD",
+          "QLIK_QVD_CUSTOMER_MANAGED",
+          "QLIK_OPEN_LAKEHOUSE",
+          "NONE"
+        ]
+      },
+      "data-pipelines-projects_PrepareProjectReq": {
+        "type": "object",
+        "properties": {
+          "allowRecreate": {
+            "type": "boolean",
+            "default": false,
+            "description": "Whether recreation of existing artifacts is allowed."
+          },
+          "selectedTasks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/data-pipelines-projects_ProjectOperationSelectedTask"
+            },
+            "default": [],
+            "description": "List of tasks to include in the prepare operation. Leave empty to use project-level orchestration."
+          }
+        }
+      },
+      "data-pipelines-projects_PrepareTaskReq": {
+        "type": "object",
+        "required": [
+          "allowRecreate"
+        ],
+        "properties": {
+          "allowRecreate": {
+            "type": "boolean",
+            "default": false,
+            "description": "Allow recreation of existing artifacts"
+          }
+        }
+      },
+      "data-pipelines-projects_ProjectItemRsp": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "type",
+          "platformType"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "65424a71c11367914c1e659b",
+            "description": "Identifier of the project."
+          },
+          "name": {
+            "type": "string",
+            "example": "My data project",
+            "description": "Name of the project."
+          },
+          "type": {
+            "enum": [
+              "DATA_PIPELINE",
+              "DATA_MOVEMENT"
+            ],
+            "type": "string",
+            "description": "The type of the project"
+          },
+          "ownerId": {
+            "type": "string",
+            "example": "610b5d8e9e3a5c0001a2b3c4",
+            "description": "Id of the user who owns the project."
+          },
+          "spaceId": {
+            "type": "string",
+            "example": "610b5d8e9e3a5c0001a2b3c4",
+            "description": "Id of the space that contains the project."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-03-01T09:00:00Z",
+            "description": "Timestamp indicating when the project was created."
+          },
+          "createdBy": {
+            "type": "string",
+            "example": "610b5d8e9e3a5c0001a2b3c4",
+            "description": "Id of the user who created the project."
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-03-15T14:30:00Z",
+            "description": "Timestamp indicating when the project was last updated."
+          },
+          "updatedBy": {
+            "type": "string",
+            "example": "610b5d8e9e3a5c0001a2b3c4",
+            "description": "Id of the user who last updated the project."
+          },
+          "description": {
+            "type": "string",
+            "example": "A data integration project.",
+            "description": "Description of the project."
+          },
+          "platformType": {
+            "$ref": "#/components/schemas/data-pipelines-projects_PlatformType"
+          }
+        }
+      },
+      "data-pipelines-projects_ProjectOperationSelectedTask": {
+        "type": "object",
+        "required": [
+          "taskId"
+        ],
+        "properties": {
+          "taskId": {
+            "type": "string",
+            "example": "task-cYSY",
+            "description": "Task identifier"
+          }
+        }
+      },
+      "data-pipelines-projects_RecreateTaskDatasetsReq": {
+        "type": "object",
+        "example": {},
+        "description": "Options for recreating the task datasets. No options are currently supported; send an empty object."
+      },
+      "data-pipelines-projects_ReloadRequestResponse": {
+        "type": "object",
+        "required": [
+          "success"
+        ],
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "example": true,
+            "description": "Always true when the server successfully registers the request."
+          }
+        },
+        "description": "Indicates whether the reload request was registered successfully."
+      },
+      "data-pipelines-projects_ReloadTaskReq": {
+        "type": "object",
+        "properties": {
+          "reloadStrategy": {
+            "enum": [
+              "NONE",
+              "TRUNCATE",
+              "COMPARE_AND_APPLY"
+            ],
+            "type": "string",
+            "default": "NONE",
+            "description": "Reload strategy (optional, applies to materialized SQL transformations and transformation flows tasks)."
+          },
+          "selectedDatasets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "datasetId"
+              ],
+              "properties": {
+                "datasetId": {
+                  "type": "string",
+                  "example": "dataset-123",
+                  "description": "Identifier of the dataset to reload."
+                }
+              }
+            },
+            "default": [],
+            "description": "Datasets to reload (optional, if omitted or empty, all datasets will be reloaded)."
+          }
+        }
+      },
+      "data-pipelines-projects_SearchTaskRunsRsp": {
+        "type": "object",
+        "required": [
+          "data",
+          "links"
+        ],
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/data-pipelines-projects_TaskRunItemRsp"
+            },
+            "description": "The resources on the current page of results."
+          },
+          "links": {
+            "$ref": "#/components/schemas/data-pipelines-projects_PaginationLinks"
+          }
+        }
+      },
+      "data-pipelines-projects_StartTaskReq": {
+        "type": "object",
+        "properties": {
+          "option": {
+            "enum": [
+              "PROCESS_CHANGES_FROM_TIMESTAMP",
+              "PROCESS_CHANGES_FROM_POSITION",
+              "RECOVER_USING_LOCALLY_STORED_CHECKPOINT"
+            ],
+            "type": "string",
+            "example": "PROCESS_CHANGES_FROM_TIMESTAMP",
+            "description": "How to start the task. Applies only to Replication tasks; setting it for another task type returns `400`. Omit it to start the task normally."
+          },
+          "processChangesFrom": {
+            "type": "string",
+            "example": "2024-03-01T09:00:00",
+            "description": "Where to start processing changes, depending on `option`:\n- `PROCESS_CHANGES_FROM_TIMESTAMP`: a timestamp in `yyyy-MM-ddTHH:mm:ss` format, without a time zone suffix, specified according to the source database log. It's passed to the source as is. Any other format returns `400`.\n- `PROCESS_CHANGES_FROM_POSITION`: a source-specific change position, passed to the source as is.\n- `RECOVER_USING_LOCALLY_STORED_CHECKPOINT`: not needed, and ignored.\n"
+          }
+        }
+      },
+      "data-pipelines-projects_TaskRunItemRsp": {
+        "type": "object",
+        "required": [
+          "id",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "65424a71c11367914c1e659b",
+            "description": "Unique identifier for the run instance."
+          },
+          "status": {
+            "$ref": "#/components/schemas/data-pipelines-projects_TaskRunStatus"
+          },
+          "endTime": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-03-01T09:30:00Z",
+            "description": "Timestamp indicating when the run ended."
+          },
+          "message": {
+            "type": "string",
+            "example": "Completed successfully.",
+            "description": "Status message or error summary for the run."
+          },
+          "duration": {
+            "type": "string",
+            "example": "00:30:00",
+            "description": "Duration of the run in HH:MM:SS format."
+          },
+          "startTime": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2024-03-01T09:00:00Z",
+            "description": "Timestamp indicating when the run started."
+          },
+          "subStatus": {
+            "type": "string",
+            "example": "RUN_WITH_WARNINGS",
+            "description": "Sub-status of the run, when applicable. One of `RUN_WITH_WARNINGS`, `RUN_WITH_ERRORS`, `MISFIRED_PROCESSOR_UNAVAILABLE`, `MISFIRED_PROCESSOR_LIMIT_REACHED`, `MISFIRED_TASK_ALREADY_RUNNING`, `MISFIRED_TASK_IS_PAUSED`, `MISFIRED_TASK_RESOURCE_MISSING` or `MISFIRED_PRERUN_CHECK_FAILED`."
+          },
+          "datasetsCount": {
+            "type": "integer",
+            "example": 10,
+            "description": "Total number of datasets processed in this run."
+          },
+          "datasetsErrorCount": {
+            "type": "integer",
+            "example": 0,
+            "description": "Number of datasets that encountered errors in this run."
+          }
+        }
+      },
+      "data-pipelines-projects_TaskRunStatus": {
+        "enum": [
+          "STARTING",
+          "RUNNING",
+          "COMPLETED",
+          "FAILED",
+          "CANCELED",
+          "MISFIRED",
+          "STOPPING",
+          "TERMINATED",
+          "DISCONNECTED"
+        ],
+        "type": "string",
+        "description": "Execution status of a task run instance.",
+        "x-enum-varnames": [
+          "STARTING",
+          "RUNNING",
+          "COMPLETED",
+          "FAILED",
+          "CANCELED",
+          "MISFIRED",
+          "STOPPING",
+          "TERMINATED",
+          "DISCONNECTED"
+        ]
+      },
+      "data-pipelines-projects_UpdateExportProjectVariablesReq": {
+        "type": "object",
+        "required": [
+          "variables"
+        ],
+        "properties": {
+          "variables": {
+            "type": "object",
+            "example": {
+              "myVariable": "my-value"
+            },
+            "description": "Map of variable names to their updated values.",
+            "additionalProperties": {
+              "type": "string",
+              "description": "The value of the variable"
+            }
+          }
+        }
+      },
+      "data-pipelines-projects_UpdateExportProjectVariablesRsp": {
+        "type": "object",
+        "description": "An empty object."
+      },
+      "data-pipelines-projects_ValidateProjectDefinitionsReport": {
+        "type": "object",
+        "required": [
+          "level",
+          "reason"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "example": "tasks/landing/task.yaml",
+            "description": "Path to the field or file in the project definition where the issue was found."
+          },
+          "level": {
+            "$ref": "#/components/schemas/data-pipelines-projects_ValidateProjectDefinitionsReportLevel"
+          },
+          "reason": {
+            "type": "string",
+            "example": "The field 'name' is required.",
+            "description": "Description of the validation finding."
+          }
+        }
+      },
+      "data-pipelines-projects_ValidateProjectDefinitionsReportLevel": {
+        "enum": [
+          "WARNING",
+          "ERROR"
+        ],
+        "type": "string",
+        "description": "Severity of the validation finding. `WARNING` indicates a potential issue that does not block import; `ERROR` indicates a critical issue that must be resolved before importing.",
+        "x-enum-varnames": [
+          "WARNING",
+          "ERROR"
+        ]
+      },
+      "data-pipelines-projects_ValidateProjectDefinitionsRsp": {
+        "type": "object",
+        "required": [
+          "reports"
+        ],
+        "properties": {
+          "reports": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/data-pipelines-projects_ValidateProjectDefinitionsReport"
+            },
+            "description": "List of validation findings. An empty array indicates no issues were found."
+          }
+        }
+      },
+      "data-pipelines-projects_ValidateProjectReq": {
+        "type": "object",
+        "properties": {
+          "selectedTasks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/data-pipelines-projects_ProjectOperationSelectedTask"
+            },
+            "default": [],
+            "description": "List of tasks to include in the validate operation. Leave empty to use project-level orchestration."
+          }
+        }
+      },
+      "data-pipelines-projects_ValidateTaskReq": {
+        "type": "object",
+        "example": {},
+        "description": "Options for validating the task. No options are currently supported; send an empty object."
       },
       "data-qualities_ComputationResponse": {
         "type": "object",
@@ -112596,9 +116628,13 @@
                 "example": {
                   "appId": "80c6f35f-c9d7-4488-bb5a-ad973b13ec00",
                   "weight": 5,
-                  "partial": false
+                  "partial": false,
+                  "variables": {
+                    "vRegion": "EMEA",
+                    "vMaxRows": "5000"
+                  }
                 },
-                "description": "Arguments to pass to the function. The `app.reload` function accepts:\n- `appId` (string, required): The ID of the app to reload.\n- `partial` (boolean, default `false`): Whether to perform a partial reload.\n- `weight` (integer, `1` to `10`, default `1`): How quickly the reload is picked up\n  relative to other reloads already queued for your subscription. A weight of `10`\n  starts sooner than a weight of `1`. It does not affect the reload once running.\n  Apps in personal spaces always run with weight `1`. Values outside `1` to `10` are rejected.",
+                "description": "Arguments to pass to the function. The `app.reload` function accepts:\n- `appId` (string, required): The ID of the app to reload.\n- `partial` (boolean, default `false`): Whether to perform a partial reload.\n- `weight` (integer, `1` to `10`, default `1`): How quickly the reload is picked up\n  relative to other reloads already queued for your subscription. A weight of `10`\n  starts sooner than a weight of `1`. It does not affect the reload once running.\n  Apps in personal spaces always run with weight `1`. Values outside `1` to `10` are rejected.\n- `variables` (object, optional): Script variables to set for each reload, as `name: value` pairs.\n  The reload sets them before the load script runs, so the script sees them (for example `$(vRegion)`).\n  They apply to that reload only and do not edit the load script. Rules:\n  - Every value must be a string. Send numbers and booleans as strings, for example `\"5000\"` or `\"0\"`.\n  - At most 20 variables. Each name and each value is at most 256 bytes (UTF-8).\n  - Each name must already exist in the app (variable editor or load script) and is case-sensitive.\n    Variables override existing ones and never create new ones: an unknown name fails the reload\n    with `EngineVariableError`, and the task is disabled after 5 consecutive failures.\n  - A `SET` or `LET` of the same variable in the load script replaces the value from that point on.\n  - The values are stored with the task and returned to anyone who can read it.\n    Do not put secrets or credentials in variables.\n\n  Create, update and patch reject `variables` that break these rules with `CHO-019`, except that an\n  update can keep the variables a task already has.",
                 "additionalProperties": true
               },
               "selectionSet": {
@@ -112616,7 +116652,10 @@
           "arguments": {
             "appId": "80c6f35f-c9d7-4488-bb5a-ad973b13ec00",
             "weight": 5,
-            "partial": false
+            "partial": false,
+            "variables": {
+              "vRegion": "EMEA"
+            }
           }
         },
         "description": "A reference to a function to invoke, either as a name string or a structured object."
@@ -125815,6 +129854,17 @@
         },
         "description": "ETag send in response to check if resource changed"
       },
+      "data-pipelines-projects_AsyncActionLocation": {
+        "schema": {
+          "type": "string"
+        },
+        "examples": {
+          "example": {
+            "value": "/api/data-pipelines/async-actions/9c3a4525-7df1-4d7b-a567-1b61bff13023"
+          }
+        },
+        "description": "URL to check the status of the async action"
+      },
       "di-projects_AsyncActionLocation": {
         "schema": {
           "type": "string"
@@ -125973,6 +130023,67 @@
           "description": "This is a Reload Task Demo in Serverless Workflow Spec"
         },
         "summary": "payload for creating a Task"
+      },
+      "scheduling-tasks_createTimeScheduleTaskWithVariables": {
+        "value": {
+          "name": "App1.Reload.Every5Min_WithVariables",
+          "start": {
+            "schedule": {
+              "timezone": "Europe/Stockholm",
+              "recurrence": "RRULE:FREQ=MINUTELY;INTERVAL=5",
+              "endDateTime": "2027-03-31T23:59:59",
+              "startDateTime": "2026-12-10T09:00:00"
+            }
+          },
+          "states": [
+            {
+              "name": "init_state",
+              "type": "EVENT",
+              "onEvents": [
+                {
+                  "actions": [
+                    {
+                      "name": "App1 Reload",
+                      "functionRef": {
+                        "refName": "app.reload",
+                        "arguments": {
+                          "appId": "80c6f35f-c9d7-4488-bb5a-ad973b13ec00",
+                          "weight": 5,
+                          "partial": false,
+                          "variables": {
+                            "vRegion": "EMEA",
+                            "vMaxRows": "5000",
+                            "vIncludeArchive": "0"
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "eventRefs": [
+                    "start"
+                  ]
+                }
+              ]
+            }
+          ],
+          "enabled": true,
+          "version": "1.0.0",
+          "description": "Reload App1 every 5 minutes with reload-time variables.",
+          "specVersion": "1.3.0"
+        },
+        "summary": "payload for creating a time-scheduled reload task with reload variables"
+      },
+      "scheduling-tasks_patchTaskVariables": {
+        "value": [
+          {
+            "op": "replace",
+            "path": "/states/0/onEvents/0/actions/0/functionRef/arguments/variables",
+            "value": {
+              "vRegion": "APAC"
+            }
+          }
+        ],
+        "summary": "replace the reload variables of a task; use `remove` with the same path to drop them"
       },
       "scheduling-tasks_reloadOnDatasetUpdatedRequest": {
         "value": {

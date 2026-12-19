@@ -187,6 +187,9 @@
               "examples": {
                 "objectExample": {
                   "$ref": "#/components/examples/createSingleEventTriggerTask"
+                },
+                "withVariables": {
+                  "$ref": "#/components/examples/createTimeScheduleTaskWithVariables"
                 }
               }
             }
@@ -330,6 +333,11 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/JSONPatch"
+              },
+              "examples": {
+                "replaceVariables": {
+                  "$ref": "#/components/examples/patchTaskVariables"
+                }
               }
             }
           },
@@ -1745,6 +1753,67 @@
         },
         "summary": "payload for creating a Task"
       },
+      "createTimeScheduleTaskWithVariables": {
+        "value": {
+          "name": "App1.Reload.Every5Min_WithVariables",
+          "start": {
+            "schedule": {
+              "timezone": "Europe/Stockholm",
+              "recurrence": "RRULE:FREQ=MINUTELY;INTERVAL=5",
+              "endDateTime": "2027-03-31T23:59:59",
+              "startDateTime": "2026-12-10T09:00:00"
+            }
+          },
+          "states": [
+            {
+              "name": "init_state",
+              "type": "EVENT",
+              "onEvents": [
+                {
+                  "actions": [
+                    {
+                      "name": "App1 Reload",
+                      "functionRef": {
+                        "refName": "app.reload",
+                        "arguments": {
+                          "appId": "80c6f35f-c9d7-4488-bb5a-ad973b13ec00",
+                          "weight": 5,
+                          "partial": false,
+                          "variables": {
+                            "vRegion": "EMEA",
+                            "vMaxRows": "5000",
+                            "vIncludeArchive": "0"
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "eventRefs": [
+                    "start"
+                  ]
+                }
+              ]
+            }
+          ],
+          "enabled": true,
+          "version": "1.0.0",
+          "description": "Reload App1 every 5 minutes with reload-time variables.",
+          "specVersion": "1.3.0"
+        },
+        "summary": "payload for creating a time-scheduled reload task with reload variables"
+      },
+      "patchTaskVariables": {
+        "value": [
+          {
+            "op": "replace",
+            "path": "/states/0/onEvents/0/actions/0/functionRef/arguments/variables",
+            "value": {
+              "vRegion": "APAC"
+            }
+          }
+        ],
+        "summary": "replace the reload variables of a task; use `remove` with the same path to drop them"
+      },
       "reloadOnDatasetUpdatedRequest": {
         "value": {
           "name": "Reload sales app when its data is refreshed",
@@ -2394,9 +2463,13 @@
                 "example": {
                   "appId": "80c6f35f-c9d7-4488-bb5a-ad973b13ec00",
                   "weight": 5,
-                  "partial": false
+                  "partial": false,
+                  "variables": {
+                    "vRegion": "EMEA",
+                    "vMaxRows": "5000"
+                  }
                 },
-                "description": "Arguments to pass to the function. The `app.reload` function accepts:\n- `appId` (string, required): The ID of the app to reload.\n- `partial` (boolean, default `false`): Whether to perform a partial reload.\n- `weight` (integer, `1` to `10`, default `1`): How quickly the reload is picked up\n  relative to other reloads already queued for your subscription. A weight of `10`\n  starts sooner than a weight of `1`. It does not affect the reload once running.\n  Apps in personal spaces always run with weight `1`. Values outside `1` to `10` are rejected.",
+                "description": "Arguments to pass to the function. The `app.reload` function accepts:\n- `appId` (string, required): The ID of the app to reload.\n- `partial` (boolean, default `false`): Whether to perform a partial reload.\n- `weight` (integer, `1` to `10`, default `1`): How quickly the reload is picked up\n  relative to other reloads already queued for your subscription. A weight of `10`\n  starts sooner than a weight of `1`. It does not affect the reload once running.\n  Apps in personal spaces always run with weight `1`. Values outside `1` to `10` are rejected.\n- `variables` (object, optional): Script variables to set for each reload, as `name: value` pairs.\n  The reload sets them before the load script runs, so the script sees them (for example `$(vRegion)`).\n  They apply to that reload only and do not edit the load script. Rules:\n  - Every value must be a string. Send numbers and booleans as strings, for example `\"5000\"` or `\"0\"`.\n  - At most 20 variables. Each name and each value is at most 256 bytes (UTF-8).\n  - Each name must already exist in the app (variable editor or load script) and is case-sensitive.\n    Variables override existing ones and never create new ones: an unknown name fails the reload\n    with `EngineVariableError`, and the task is disabled after 5 consecutive failures.\n  - A `SET` or `LET` of the same variable in the load script replaces the value from that point on.\n  - The values are stored with the task and returned to anyone who can read it.\n    Do not put secrets or credentials in variables.\n\n  Create, update and patch reject `variables` that break these rules with `CHO-019`, except that an\n  update can keep the variables a task already has.",
                 "additionalProperties": true
               },
               "selectionSet": {
@@ -2414,7 +2487,10 @@
           "arguments": {
             "appId": "80c6f35f-c9d7-4488-bb5a-ad973b13ec00",
             "weight": 5,
-            "partial": false
+            "partial": false,
+            "variables": {
+              "vRegion": "EMEA"
+            }
           }
         },
         "description": "A reference to a function to invoke, either as a name string or a structured object."

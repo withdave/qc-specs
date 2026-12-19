@@ -90,19 +90,19 @@
             "$ref": "#/components/parameters/TargetEntityTypeInQuery"
           },
           {
-            "$ref": "#/components/parameters/PageOptionalInQuery"
+            "$ref": "#/components/parameters/FieldsOptionalInQuery"
           },
           {
-            "$ref": "#/components/parameters/RuleIdSortOptionalInQuery"
+            "$ref": "#/components/parameters/FilterOptionalInQuery"
           },
           {
             "$ref": "#/components/parameters/LimitOptionalInQuery"
           },
           {
-            "$ref": "#/components/parameters/FieldsOptionalInQuery"
+            "$ref": "#/components/parameters/PageOptionalInQuery"
           },
           {
-            "$ref": "#/components/parameters/FilterOptionalInQuery"
+            "$ref": "#/components/parameters/RuleIdSortOptionalInQuery"
           }
         ],
         "description": "Lists the Mappings applied to the target entity identified by `targetEntityId` and\n`targetEntityType`.\n\nRead access to the target entity is required: the dataset for `targetEntityType=dataset`,\nor the sprint for `targetEntityType=sprint`. Read access to each associated rule is not\nrequired to list its mappings on that entity.\n\n`filter` supports a single equality predicate on `field` using the Qlik filter grammar\n`field eq \"<fieldName>\"` (single or double quotes); only mappings that bind a rule parameter\nto that dataset field (a `FIELD`-type mapping item whose value equals `<fieldName>`) are\nreturned. Any other `filter` expression is rejected with `400`.\n\n`fields` is a comma-delimited list of top-level properties to keep on each returned item\n(for example `fields=id,ruleId,mappings`). Unselected properties are omitted from the\nresponse; unknown field names are rejected with `400`. Nested paths are not supported.\n",
@@ -589,19 +589,19 @@
         },
         "parameters": [
           {
-            "$ref": "#/components/parameters/TargetEntityTypeOptionalInQuery"
-          },
-          {
             "$ref": "#/components/parameters/RuleIdPath"
-          },
-          {
-            "$ref": "#/components/parameters/PageQuery"
           },
           {
             "$ref": "#/components/parameters/LimitQuery"
           },
           {
+            "$ref": "#/components/parameters/PageQuery"
+          },
+          {
             "$ref": "#/components/parameters/SortQuery"
+          },
+          {
+            "$ref": "#/components/parameters/TargetEntityTypeOptionalInQuery"
           }
         ],
         "description": "Lists the Mappings for the Data Quality Rule identified by `ruleId`. Mappings targeting a\ndataset or sprint the caller is not authorized to read are excluded from the response. When\n`targetEntityType` is provided, only mappings whose target entity matches that type are\nreturned.\n\nPagination is applied to the rule's mappings before filtering by `targetEntityType`\nand read permissions. This is the intended behavior: a page may contain fewer items\nthan `limit` or be empty even when matching, accessible mappings exist on later pages.\nPages are not filled with results from subsequent pages.\n\nThe requested offset, `(page - 1) * limit`, must not exceed 10000. Requests beyond\nthis limit return `400 Bad Request` to prevent excessively expensive database reads,\neven when more mappings exist. `links.next` is omitted when the next page's offset\nwould exceed 10000, even if more mappings exist.\n\nFollow `links.next.href` when present to retrieve the next numbered page, including\nafter an empty page. The next link indicates that more unfiltered mappings exist,\nnot that another matching, accessible mapping is guaranteed. Ordering uses `createdAt`\nand mapping ID; concurrent changes can shift page boundaries between requests.\n",

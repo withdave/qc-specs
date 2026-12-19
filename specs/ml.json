@@ -51,13 +51,13 @@
             "$ref": "#/components/parameters/deploymentsFilter"
           },
           {
-            "$ref": "#/components/parameters/deploymentsSort"
-          },
-          {
             "$ref": "#/components/parameters/limit"
           },
           {
             "$ref": "#/components/parameters/offset"
+          },
+          {
+            "$ref": "#/components/parameters/deploymentsSort"
           }
         ],
         "operationId": "getDeployments",
@@ -181,10 +181,10 @@
         },
         "parameters": [
           {
-            "$ref": "#/components/parameters/booleanFieldsApiVersion"
+            "$ref": "#/components/parameters/deploymentId"
           },
           {
-            "$ref": "#/components/parameters/deploymentId"
+            "$ref": "#/components/parameters/booleanFieldsApiVersion"
           }
         ],
         "operationId": "getDeployment",
@@ -468,10 +468,10 @@
         },
         "parameters": [
           {
-            "$ref": "#/components/parameters/aliasesFilter"
+            "$ref": "#/components/parameters/deploymentId"
           },
           {
-            "$ref": "#/components/parameters/aliasesSort"
+            "$ref": "#/components/parameters/aliasesFilter"
           },
           {
             "$ref": "#/components/parameters/limit"
@@ -480,7 +480,7 @@
             "$ref": "#/components/parameters/offset"
           },
           {
-            "$ref": "#/components/parameters/deploymentId"
+            "$ref": "#/components/parameters/aliasesSort"
           }
         ],
         "description": "Retrieves a list of aliases based on filter parameters for a deployment.",
@@ -603,10 +603,10 @@
         },
         "parameters": [
           {
-            "$ref": "#/components/parameters/deploymentId"
+            "$ref": "#/components/parameters/aliasId"
           },
           {
-            "$ref": "#/components/parameters/aliasId"
+            "$ref": "#/components/parameters/deploymentId"
           }
         ],
         "description": "Retrieves an alias that exists on the deployment.",
@@ -655,10 +655,10 @@
         },
         "parameters": [
           {
-            "$ref": "#/components/parameters/deploymentId"
+            "$ref": "#/components/parameters/aliasId"
           },
           {
-            "$ref": "#/components/parameters/aliasId"
+            "$ref": "#/components/parameters/deploymentId"
           }
         ],
         "description": "Updates an alias for a deployment.",
@@ -716,10 +716,10 @@
         },
         "parameters": [
           {
-            "$ref": "#/components/parameters/deploymentId"
+            "$ref": "#/components/parameters/aliasId"
           },
           {
-            "$ref": "#/components/parameters/aliasId"
+            "$ref": "#/components/parameters/deploymentId"
           }
         ],
         "description": "Delete an alias from a deployment.",
@@ -810,10 +810,10 @@
             "description": "The name of the feature in the source data to use as an index in the\nresponse data. The column will be included with its original name\nand values. This is intended to allow the caller to join results\nwith source data.\n"
           },
           {
-            "$ref": "#/components/parameters/deploymentId"
+            "$ref": "#/components/parameters/aliasName"
           },
           {
-            "$ref": "#/components/parameters/aliasName"
+            "$ref": "#/components/parameters/deploymentId"
           }
         ],
         "operationId": "predictRealtimeWithAlias",
@@ -886,13 +886,13 @@
             "$ref": "#/components/parameters/batchPredictionsFilter"
           },
           {
-            "$ref": "#/components/parameters/batchPredictionsSort"
-          },
-          {
             "$ref": "#/components/parameters/limit"
           },
           {
             "$ref": "#/components/parameters/offset"
+          },
+          {
+            "$ref": "#/components/parameters/batchPredictionsSort"
           }
         ],
         "operationId": "getBatchPredictions",
@@ -1024,10 +1024,10 @@
         },
         "parameters": [
           {
-            "$ref": "#/components/parameters/deploymentId"
+            "$ref": "#/components/parameters/batchPredictionId"
           },
           {
-            "$ref": "#/components/parameters/batchPredictionId"
+            "$ref": "#/components/parameters/deploymentId"
           },
           {
             "$ref": "#/components/parameters/booleanFieldsApiVersion"
@@ -1078,10 +1078,10 @@
         },
         "parameters": [
           {
-            "$ref": "#/components/parameters/deploymentId"
+            "$ref": "#/components/parameters/batchPredictionId"
           },
           {
-            "$ref": "#/components/parameters/batchPredictionId"
+            "$ref": "#/components/parameters/deploymentId"
           }
         ],
         "operationId": "patchBatchPrediction",
@@ -1138,10 +1138,10 @@
         },
         "parameters": [
           {
-            "$ref": "#/components/parameters/deploymentId"
+            "$ref": "#/components/parameters/batchPredictionId"
           },
           {
-            "$ref": "#/components/parameters/batchPredictionId"
+            "$ref": "#/components/parameters/deploymentId"
           }
         ],
         "operationId": "deleteBatchPrediction",
@@ -1217,13 +1217,13 @@
         },
         "parameters": [
           {
-            "$ref": "#/components/parameters/booleanFieldsApiVersion"
+            "$ref": "#/components/parameters/batchPredictionId"
           },
           {
             "$ref": "#/components/parameters/deploymentId"
           },
           {
-            "$ref": "#/components/parameters/batchPredictionId"
+            "$ref": "#/components/parameters/booleanFieldsApiVersion"
           }
         ],
         "operationId": "predictBatchPrediction",
@@ -1280,10 +1280,10 @@
         },
         "parameters": [
           {
-            "$ref": "#/components/parameters/deploymentId"
+            "$ref": "#/components/parameters/batchPredictionId"
           },
           {
-            "$ref": "#/components/parameters/batchPredictionId"
+            "$ref": "#/components/parameters/deploymentId"
           }
         ],
         "description": "Retrieves the schedule for a batch prediction.",
@@ -1332,10 +1332,10 @@
         },
         "parameters": [
           {
-            "$ref": "#/components/parameters/deploymentId"
+            "$ref": "#/components/parameters/batchPredictionId"
           },
           {
-            "$ref": "#/components/parameters/batchPredictionId"
+            "$ref": "#/components/parameters/deploymentId"
           }
         ],
         "description": "Updates the schedule for a batch prediction.",
@@ -1400,10 +1400,10 @@
         },
         "parameters": [
           {
-            "$ref": "#/components/parameters/deploymentId"
+            "$ref": "#/components/parameters/batchPredictionId"
           },
           {
-            "$ref": "#/components/parameters/batchPredictionId"
+            "$ref": "#/components/parameters/deploymentId"
           }
         ],
         "description": "Adds a schedule to a batch prediction.",
@@ -1461,10 +1461,10 @@
         },
         "parameters": [
           {
-            "$ref": "#/components/parameters/deploymentId"
+            "$ref": "#/components/parameters/batchPredictionId"
           },
           {
-            "$ref": "#/components/parameters/batchPredictionId"
+            "$ref": "#/components/parameters/deploymentId"
           }
         ],
         "description": "Deletes the schedule from a batch prediction.",
@@ -1742,13 +1742,13 @@
             "$ref": "#/components/parameters/experimentsFilter"
           },
           {
-            "$ref": "#/components/parameters/experimentsSort"
-          },
-          {
             "$ref": "#/components/parameters/limit"
           },
           {
             "$ref": "#/components/parameters/offset"
+          },
+          {
+            "$ref": "#/components/parameters/experimentsSort"
           }
         ],
         "description": "Retrieves a list of experiments based on provided filter and sort\nparameters.\nUse `filter=useCase pr` to return only experiments that have a use\ncase (experimental).\n",
@@ -2085,13 +2085,13 @@
             "$ref": "#/components/parameters/modelsFilter"
           },
           {
-            "$ref": "#/components/parameters/modelsSort"
-          },
-          {
             "$ref": "#/components/parameters/limit"
           },
           {
             "$ref": "#/components/parameters/offset"
+          },
+          {
+            "$ref": "#/components/parameters/modelsSort"
           }
         ],
         "operationId": "getExperimentModels",
@@ -2150,13 +2150,13 @@
         },
         "parameters": [
           {
-            "$ref": "#/components/parameters/booleanFieldsApiVersion"
-          },
-          {
             "$ref": "#/components/parameters/experimentId"
           },
           {
             "$ref": "#/components/parameters/modelId"
+          },
+          {
+            "$ref": "#/components/parameters/booleanFieldsApiVersion"
           }
         ],
         "operationId": "getExperimentModel",
@@ -2224,22 +2224,22 @@
         },
         "parameters": [
           {
-            "$ref": "#/components/parameters/experimentVersionApiVersion"
-          },
-          {
             "$ref": "#/components/parameters/experimentId"
           },
           {
             "$ref": "#/components/parameters/experimentVersionsFilter"
           },
           {
-            "$ref": "#/components/parameters/experimentVersionsSort"
-          },
-          {
             "$ref": "#/components/parameters/limit"
           },
           {
             "$ref": "#/components/parameters/offset"
+          },
+          {
+            "$ref": "#/components/parameters/experimentVersionsSort"
+          },
+          {
+            "$ref": "#/components/parameters/experimentVersionApiVersion"
           }
         ],
         "operationId": "getExperimentVersions",
@@ -2305,10 +2305,10 @@
         },
         "parameters": [
           {
-            "$ref": "#/components/parameters/experimentVersionApiVersion"
+            "$ref": "#/components/parameters/experimentId"
           },
           {
-            "$ref": "#/components/parameters/experimentId"
+            "$ref": "#/components/parameters/experimentVersionApiVersion"
           }
         ],
         "description": "Creates an experiment version.\nPoll this version and check its `status` field to determine when models\nare finished training.\n",
@@ -2386,13 +2386,13 @@
         },
         "parameters": [
           {
-            "$ref": "#/components/parameters/experimentVersionApiVersion"
-          },
-          {
             "$ref": "#/components/parameters/experimentId"
           },
           {
             "$ref": "#/components/parameters/experimentVersionId"
+          },
+          {
+            "$ref": "#/components/parameters/experimentVersionApiVersion"
           }
         ],
         "operationId": "getExperimentVersion",
@@ -2544,10 +2544,10 @@
         },
         "parameters": [
           {
-            "$ref": "#/components/parameters/corrType"
+            "$ref": "#/components/parameters/corrId"
           },
           {
-            "$ref": "#/components/parameters/corrId"
+            "$ref": "#/components/parameters/corrType"
           }
         ],
         "description": "Cancels jobs for an experiment version or batch prediction.",
@@ -2720,16 +2720,16 @@
             "description": "The optional experimentVersionId query parameter for profile-insights\nGET requests. When provided after a version has been trained, it gets\nthe profile insights snapshot used in previous versions rather than\nnew results.\n"
           },
           {
-            "$ref": "#/components/parameters/booleanFieldsApiVersion"
+            "$ref": "#/components/parameters/dataSetId"
           },
           {
-            "$ref": "#/components/parameters/dataSetId"
+            "$ref": "#/components/parameters/experimentType"
           },
           {
             "$ref": "#/components/parameters/target"
           },
           {
-            "$ref": "#/components/parameters/experimentType"
+            "$ref": "#/components/parameters/booleanFieldsApiVersion"
           }
         ],
         "description": "Retrieves profile insights for the specified dataset. If you received a\n`202 Accepted` response from `POST /ml/profile-insights`, poll this\nendpoint until a `200 OK` response with `ready` status is returned.\n",

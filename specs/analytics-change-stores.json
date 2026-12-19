@@ -32,22 +32,22 @@
         },
         "parameters": [
           {
-            "$ref": "#/components/parameters/JWTAuthHeader"
-          },
-          {
-            "$ref": "#/components/parameters/PageParam"
-          },
-          {
-            "$ref": "#/components/parameters/LimitParam"
+            "$ref": "#/components/parameters/SpaceIdParam"
           },
           {
             "$ref": "#/components/parameters/FilterParamChangeStores"
           },
           {
+            "$ref": "#/components/parameters/LimitParam"
+          },
+          {
+            "$ref": "#/components/parameters/PageParam"
+          },
+          {
             "$ref": "#/components/parameters/SortParamChangeStores"
           },
           {
-            "$ref": "#/components/parameters/SpaceIdParam"
+            "$ref": "#/components/parameters/JWTAuthHeader"
           }
         ],
         "description": "Returns a list of change-stores, accessible to the user.",
@@ -89,10 +89,10 @@
         },
         "parameters": [
           {
-            "$ref": "#/components/parameters/JWTAuthHeader"
+            "$ref": "#/components/parameters/StoreId"
           },
           {
-            "$ref": "#/components/parameters/StoreId"
+            "$ref": "#/components/parameters/JWTAuthHeader"
           }
         ],
         "description": "Returns detailed information about a specific change store, such as its configuration and associated charts.",
@@ -134,22 +134,22 @@
         },
         "parameters": [
           {
-            "$ref": "#/components/parameters/JWTAuthHeader"
-          },
-          {
             "$ref": "#/components/parameters/StoreId"
-          },
-          {
-            "$ref": "#/components/parameters/PageParam"
-          },
-          {
-            "$ref": "#/components/parameters/LimitParam"
           },
           {
             "$ref": "#/components/parameters/FilterParamChanges"
           },
           {
+            "$ref": "#/components/parameters/LimitParam"
+          },
+          {
+            "$ref": "#/components/parameters/PageParam"
+          },
+          {
             "$ref": "#/components/parameters/SortParamChanges"
+          },
+          {
+            "$ref": "#/components/parameters/JWTAuthHeader"
           }
         ],
         "description": "Returns a list of changes within the specified change-store.",
@@ -200,19 +200,19 @@
             "description": "When set to true, the records returned by this endpoint will include the latest change (if available) for each editable column in the record. This parameter should be used in combination with a filter on updatedAt for use cases that require all editable columns to be included in each response."
           },
           {
-            "$ref": "#/components/parameters/JWTAuthHeader"
-          },
-          {
             "$ref": "#/components/parameters/StoreId"
           },
           {
-            "$ref": "#/components/parameters/PageParam"
+            "$ref": "#/components/parameters/FilterParamChanges"
           },
           {
             "$ref": "#/components/parameters/LimitParam"
           },
           {
-            "$ref": "#/components/parameters/FilterParamChanges"
+            "$ref": "#/components/parameters/PageParam"
+          },
+          {
+            "$ref": "#/components/parameters/JWTAuthHeader"
           }
         ],
         "description": "Returns changes in tabular format, showing modified rows with optional expansion to include all columns.",
@@ -254,22 +254,22 @@
         },
         "parameters": [
           {
-            "$ref": "#/components/parameters/JWTAuthHeader"
-          },
-          {
             "$ref": "#/components/parameters/StoreId"
-          },
-          {
-            "$ref": "#/components/parameters/PageParam"
-          },
-          {
-            "$ref": "#/components/parameters/LimitParam"
           },
           {
             "$ref": "#/components/parameters/FilterParamEditableColumns"
           },
           {
+            "$ref": "#/components/parameters/LimitParam"
+          },
+          {
+            "$ref": "#/components/parameters/PageParam"
+          },
+          {
             "$ref": "#/components/parameters/SortParamEditableColumns"
+          },
+          {
+            "$ref": "#/components/parameters/JWTAuthHeader"
           }
         ],
         "description": "Returns a paginated list of editable-columns that belong to the specified change store, supporting optional filtering and sorting.",

@@ -285,6 +285,16 @@
             },
             "description": "The input request conflicts with the current state of the resource."
           },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The data product is a published copy and cannot be changed (code `DP-105`). Change the main data product and republish it instead."
+          },
           "500": {
             "content": {
               "application/json": {
@@ -926,6 +936,16 @@
             },
             "description": "The input request conflicts with the current state of the resource."
           },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The data product is a published copy and cannot be changed (code `DP-105`). Change the main data product and republish it instead."
+          },
           "500": {
             "content": {
               "application/json": {
@@ -1066,10 +1086,10 @@
             "$ref": "#/components/parameters/DataProductIdPath"
           },
           {
-            "$ref": "#/components/parameters/PageOptionalInQuery"
+            "$ref": "#/components/parameters/LimitOptionalInQuery"
           },
           {
-            "$ref": "#/components/parameters/LimitOptionalInQuery"
+            "$ref": "#/components/parameters/PageOptionalInQuery"
           },
           {
             "$ref": "#/components/parameters/SortOptionalInQuery"
@@ -1778,7 +1798,8 @@
         "type": "object",
         "properties": {
           "code": {
-            "type": "string"
+            "type": "string",
+            "description": "Error code. Generic errors use the status name (for example `CONFLICT`). `DP-1xx` codes identify specific errors: `DP-105` means the request tried to change a published copy of a data product (`mainId` set), which only the activation flow can change."
           },
           "meta": {
             "type": "object",

@@ -87,9 +87,6 @@
         },
         "parameters": [
           {
-            "$ref": "#/components/parameters/IfNoneMatchHeader"
-          },
-          {
             "$ref": "#/components/parameters/FieldsFilterQuery"
           },
           {
@@ -97,6 +94,9 @@
           },
           {
             "$ref": "#/components/parameters/ParentIdsListQuery"
+          },
+          {
+            "$ref": "#/components/parameters/IfNoneMatchHeader"
           }
         ],
         "description": "Retrieves all semantic types for a tenant. Supports conditional requests via the `If-None-Match` header.\n",
@@ -323,10 +323,10 @@
         },
         "parameters": [
           {
-            "$ref": "#/components/parameters/FieldsFilterQuery"
+            "$ref": "#/components/parameters/SemanticTypeIdPath"
           },
           {
-            "$ref": "#/components/parameters/SemanticTypeIdPath"
+            "$ref": "#/components/parameters/FieldsFilterQuery"
           }
         ],
         "description": "Returns the definition of a single semantic type identified by its ID, including its configuration (regex, dictionary, or compound rules).\n",
@@ -613,10 +613,10 @@
             "$ref": "#/components/parameters/SemanticTypeIdPath"
           },
           {
-            "$ref": "#/components/parameters/PageQuery"
+            "$ref": "#/components/parameters/LimitQuery"
           },
           {
-            "$ref": "#/components/parameters/LimitQuery"
+            "$ref": "#/components/parameters/PageQuery"
           },
           {
             "$ref": "#/components/parameters/SortQuery"
