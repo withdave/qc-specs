@@ -3,7 +3,7 @@
   "info": {
     "title": "Qlik Cloud",
     "description": "Consolidated OpenAPI specification for published Qlik Cloud APIs.\n\nSee [withdave/qc-specs](https://github.com/withdave/qc-specs) for detailed configuration steps.\n\n## Authentication\n\nEndpoints on the `/api` path in this collection support authentication via API key or OAuth2. Use API key authentication if you want to get started fast or access content as your interactive user, or OAuth2 Machine-to-Machine authentication for the best security and deeper integration.",
-    "version": "1.0.90",
+    "version": "1.0.91",
     "contact": {
       "name": "Dave Channon",
       "url": "https://github.com/withdave/qc-specs"
@@ -25490,7 +25490,7 @@
                 }
               }
             },
-            "description": "Per-item results are returned. Individual items may have succeeded or failed. Per-item error codes (`code`, with `updateStatus: ERROR`):\n\n  - DCI-001: activation or reactivation of an unavailable Trust Score dimension.\n  - DCI-002: Trust Score service unavailable on activation.\n  - DCI-003: unknown expectation name; an update of an expectation that was never activated.\n  - DCI-005: unexpected error; also returned for every item submitted to a transaction rolled back by an unresolved write conflict, after any retries finish.\n  - DCI-009: Catalog service unavailable on a `dataProfile` activation or reactivation.\n  - DCI-010: no Trust Score computed for the dataset on activation.\n  - DCI-017: data-quality service unavailable on a `schema` activation or reactivation; nothing is created."
+            "description": "Per-item results are returned. Individual items may have succeeded or failed. Per-item error codes (`code`, with `updateStatus: ERROR`):\n\n  - DCI-001: activation or reactivation of an unavailable Trust Score dimension.\n  - DCI-002: Trust Score service unavailable on activation.\n  - DCI-003: unknown expectation name; an update of an expectation that was never activated; a field already deleted.\n  - DCI-005: unexpected error; also returned for every item submitted to a transaction rolled back by an unresolved write conflict, after any retries finish.\n  - DCI-009: Catalog service unavailable on a `dataProfile` activation or reactivation.\n  - DCI-010: no Trust Score computed for the dataset on activation."
           },
           "400": {
             "content": {
@@ -29099,7 +29099,7 @@
             "$ref": "#/components/parameters/data-governance-semantic-types_SortQuery"
           }
         ],
-        "description": "Returns a paginated list of datasets and their field names that are associated with the specified semantic type. Data is pre-computed from the dataset relationship collection and populated lazily when data quality events are processed.\n",
+        "description": "Returns a paginated list of datasets and their field names that are associated with the specified semantic type. Data is pre-computed from the dataset relationship collection and populated lazily when data quality events are processed. Only datasets the caller currently has permission to read are included. Access checks are applied before pagination, including pagination links.\n",
         "operationId": "data-governance-semantic-types_getDatasetFields",
         "x-qlik-stability": "stable",
         "x-qlik-visibility": "public",
@@ -79554,7 +79554,6 @@
                   "type": "object",
                   "required": [
                     "type",
-                    "connectorGuid",
                     "rxBytes",
                     "txBytes"
                   ],
@@ -79562,7 +79561,8 @@
                     "type": {
                       "enum": [
                         "snippetBlock",
-                        "endpointBlock"
+                        "endpointBlock",
+                        "baseBlock"
                       ],
                       "type": "string",
                       "example": "endpointBlock",
@@ -79601,7 +79601,7 @@
                   },
                   "description": "Information of the ended execution per block."
                 },
-                "description": "List of blocks used during execution. Note: this list currently only contains endpointBlocks and snippetBlocks"
+                "description": "List of blocks used during execution."
               },
               "network": {
                 "type": "object",
@@ -126953,7 +126953,6 @@
                   "type": "object",
                   "required": [
                     "type",
-                    "connectorGuid",
                     "rxBytes",
                     "txBytes"
                   ],
@@ -126961,7 +126960,8 @@
                     "type": {
                       "enum": [
                         "snippetBlock",
-                        "endpointBlock"
+                        "endpointBlock",
+                        "baseBlock"
                       ],
                       "type": "string",
                       "example": "endpointBlock",
@@ -127000,7 +127000,7 @@
                   },
                   "description": "Information of the ended execution per block."
                 },
-                "description": "List of blocks used during execution. Note: this list currently only contains endpointBlocks and snippetBlocks"
+                "description": "List of blocks used during execution."
               },
               "network": {
                 "type": "object",
