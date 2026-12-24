@@ -1,7 +1,8 @@
 {
   "info": {
     "title": "data-governance/semantic-types",
-    "version": ""
+    "version": "2026-11+708d5f2ce1acfee02f3b770bb2fe9758",
+    "description": "The Semantic types API enables you to manage semantic type definitions programmatically."
   },
   "paths": {
     "/api/data-governance/semantic-types": {
@@ -622,7 +623,7 @@
             "$ref": "#/components/parameters/SortQuery"
           }
         ],
-        "description": "Returns a paginated list of datasets and their field names that are associated with the specified semantic type. Data is pre-computed from the dataset relationship collection and populated lazily when data quality events are processed.\n",
+        "description": "Returns a paginated list of datasets and their field names that are associated with the specified semantic type. Data is pre-computed from the dataset relationship collection and populated lazily when data quality events are processed. Only datasets the caller currently has permission to read are included. Access checks are applied before pagination, including pagination links.\n",
         "operationId": "getDatasetFields",
         "x-qlik-stability": "stable",
         "x-qlik-visibility": "public",

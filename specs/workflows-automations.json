@@ -1,7 +1,8 @@
 {
   "info": {
     "title": "workflows/automations",
-    "version": ""
+    "version": "2026-11+9cf61aad00b31af36ffae2c34da313e7",
+    "description": "Automations in Qlik Automate are no-code workflows which connect applications together."
   },
   "paths": {
     "/api/workflows/automations": {
@@ -2217,7 +2218,6 @@
                   "type": "object",
                   "required": [
                     "type",
-                    "connectorGuid",
                     "rxBytes",
                     "txBytes"
                   ],
@@ -2225,7 +2225,8 @@
                     "type": {
                       "enum": [
                         "snippetBlock",
-                        "endpointBlock"
+                        "endpointBlock",
+                        "baseBlock"
                       ],
                       "type": "string",
                       "example": "endpointBlock",
@@ -2264,7 +2265,7 @@
                   },
                   "description": "Information of the ended execution per block."
                 },
-                "description": "List of blocks used during execution. Note: this list currently only contains endpointBlocks and snippetBlocks"
+                "description": "List of blocks used during execution."
               },
               "network": {
                 "type": "object",
